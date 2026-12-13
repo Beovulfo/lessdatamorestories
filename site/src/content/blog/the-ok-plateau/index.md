@@ -25,6 +25,8 @@ So one day I asked myself a dangerous question: *what if the notes did something
 
 I built an agent to act as the **program manager** of the initiative. After every meeting it updates the minutes, creates the tickets for each task and keeps everything in sync. I can schedule it and forget about it (well, almost).
 
+*Funny side note: some colleagues complained that my agent was too chatty on Slack. Plot twist: the agent wasn't the problem. The action points were piling up because not everyone was closing them on time, so the agent kept reminding us. Don't shoot the messenger. Especially if the messenger is a bot.*
+
 And because I wanted *anyone* to be able to change it, not only developers, I had a slightly crazy idea: I wrote the agent's instructions directly on wiki pages. Transparent, editable by anyone. Very proud. Again.
 
 Plateau number two.
