@@ -1,0 +1,123 @@
+---
+/**
+ * Interactive before/after chart for blog posts (use in .mdx):
+ *   import Makeover from '../../../components/Makeover.astro';
+ *   <Makeover kind="axis" caption="Figure 1. …" />
+ * kinds: pie | axis | line | sowhat | dates (chart speed dating)
+ */
+import { draw, DATES, W, H, type Kind } from '../lib/makeovers';
+interface Props { kind: Kind; caption?: string; before?: string; after?: string; illustrative?: boolean }
+const { kind, caption, before = 'before', after = 'after', illustrative = true } = Astro.props;
+const isDates = kind === 'dates';
+---
+<figure class="mk" data-kind={kind} data-state="0">
+  <div class="bar">
+    {isDates ? (
+      <span class="mono lbl">// chart speed dating</span>
+    ) : (
+      <span class="mono lbl"><span class="b">{before}</span><span class="a">{after}</span></span>
+    )}
+    <button class="go mono" type="button" aria-pressed="false">
+      {isDates ? <span class="next">next date →</span> : <><span class="b">fix it ✦</span><span class="a">show the before</span></>}
+    </button>
+  </div>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={caption ?? 'Interactive before and after chart'} set:html={draw(kind, 0)} />
+  {isDates && <p class="verdict mono" aria-live="polite">{DATES[0].verdict}</p>}
+  {(caption || illustrative) && (
+    <figcaption class="mono">
+      {caption && <span>{caption}</span>}
+      {illustrative && <span class="ill">illustrative data · click the button</span>}
+    </figcaption>
+  )}
+</figure>
+
+<script>
+  import { draw, DATES, type Kind } from '../lib/makeovers';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('figure.mk').forEach((fig) => {
+    const kind = fig.dataset.kind as Kind;
+    const svg = fig.querySelector('svg')!;
+    const btn = fig.querySelector<HTMLButtonElement>('.go')!;
+    const verdict = fig.querySelector('.verdict');
+    let t = 0, busy = false;
+    const animate = (from: number, to: number, ms = 1300) => new Promise<void>((done) => {
+      if (reduce) { svg.innerHTML = draw(kind, to); return done(); }
+      const t0 = performance.now();
+      const step = (now: number) => {
+        const p = Math.min(1, (now - t0) / ms);
+        svg.innerHTML = draw(kind, from + (to - from) * p);
+        p < 1 ? requestAnimationFrame(step) : done();
+      };
+      requestAnimationFrame(step);
+    });
+    btn.addEventListener('click', async () => {
+      if (busy) return; busy = true;
+      if (kind === 'dates') {
+        const last = DATES.length - 1;
+        if (t >= last) { svg.innerHTML = draw(kind, 0); t = 0; }
+        else { await animate(t, t + 1, 900); t += 1; }
+        if (verdict) verdict.textContent = DATES[t].verdict;
+        fig.dataset.state = t >= last ? '1' : '0';
+        btn.querySelector('.next')!.textContent = t >= last ? 'start over ↺' : 'next date →';
+      } else {
+        const to = t < 0.5 ? 1 : 0;
+        fig.dataset.state = String(to);
+        btn.setAttribute('aria-pressed', String(to === 1));
+        await animate(t, to); t = to;
+      }
+      busy = false;
+    });
+  });
+</script>
+
+<style>
+  .mk { margin: 2.25rem 0; background: var(--card); border: 2px solid var(--ink); border-radius: 16px; padding: 0.9rem 1rem 0.8rem; box-shadow: 6px 6px 0 var(--ink); max-width: 640px; }
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; }
+  .lbl { font-size: 0.72rem; color: var(--mute); }
+  .go { font-size: 0.78rem; font-weight: 700; border: 2px solid var(--ink); background: var(--hl); color: var(--on-hl); border-radius: 999px; padding: 0.4rem 0.85rem; cursor: pointer; transition: transform 0.15s; }
+  .go:hover { transform: rotate(-2deg) scale(1.04); }
+  .a { display: none; }
+  .mk[data-state='1'] .a { display: inline; }
+  .mk[data-state='1'] .b { display: none; }
+  .mk[data-state='1'] .go { background: transparent; color: var(--ink); }
+  .mk[data-kind='dates'][data-state='1'] .go { background: var(--hl); color: var(--on-hl); }
+  svg { width: 100%; height: auto; display: block; overflow: visible; font-family: var(--f-mono); }
+  .verdict { margin: 0.35rem 0 0; font-size: 0.85rem; font-weight: 600; color: var(--ink); min-height: 1.3em; }
+  figcaption { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: 0.72rem; color: var(--mute); margin-top: 0.5rem; }
+  .ill { opacity: 0.8; }
+
+  svg :global(text) { fill: var(--ink-2); }
+  svg :global(.t-before) { font-family: 'Times New Roman', serif; font-size: 17px; font-weight: 700; fill: var(--ink); }
+  svg :global(.t-after) { font-size: 17px; font-weight: 700; letter-spacing: -0.04em; fill: var(--ink); }
+  svg :global(.sub) { font-size: 11px; fill: var(--mute); }
+  svg :global(.em) { fill: var(--hl-ink); font-weight: 700; }
+  svg :global(.lbl) { font-size: 11.5px; }
+  svg :global(.tick) { font-size: 10.5px; fill: var(--mute); }
+  svg :global(.val) { font-size: 12.5px; font-weight: 700; }
+  svg :global(.note) { font-size: 11px; fill: var(--ink-2); }
+  svg :global(.big) { font-size: 22px; font-weight: 700; }
+  svg :global(.grid) { stroke: var(--mute); stroke-width: 1; stroke-dasharray: 3 2; }
+  svg :global(.grid.soft) { stroke: var(--line); stroke-dasharray: none; }
+  svg :global(.axis) { stroke: var(--ink); stroke-width: 1.5; }
+  svg :global(.pline) { fill: none; stroke: var(--hl); stroke-width: 2.5; stroke-linejoin: round; }
+  svg :global(.pline.grey) { stroke: var(--mute); stroke-width: 2; }
+  svg :global(.pline.thick) { stroke-width: 4; }
+  svg :global(.marker) { stroke: var(--ink); stroke-dasharray: 4 3; }
+  svg :global(.zone) { fill: var(--hl-soft); }
+  svg :global(.hl) { fill: var(--hl); }
+  svg :global(.hlstroke) { stroke: var(--hl) !important; stroke-width: 4 !important; }
+  svg :global(.bar) { fill: var(--line); }
+  svg :global(.dot) { fill: var(--mute); }
+  svg :global(.slope) { stroke: var(--mute); stroke-width: 2; }
+  svg :global(.heat) { fill: #2f6fdb; }
+  svg :global(.slice) { stroke: var(--card); stroke-width: 1.5; }
+  @media (max-width: 600px) {
+    .mk { padding: 0.75rem 0.7rem 0.7rem; box-shadow: 4px 4px 0 var(--ink); }
+    svg :global(.t-before), svg :global(.t-after) { font-size: 18px; }
+    svg :global(.sub), svg :global(.note), svg :global(.tick) { font-size: 15px; }
+    svg :global(.lbl) { font-size: 16px; }
+    svg :global(.val) { font-size: 17px; }
+  }
+  svg :global(.r0) { fill: #e6194b; } svg :global(.r1) { fill: #3cb44b; } svg :global(.r2) { fill: #4363d8; }
+  svg :global(.r3) { fill: #f58231; } svg :global(.r4) { fill: #911eb4; }
+</style>
