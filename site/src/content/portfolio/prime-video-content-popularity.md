@@ -1,6 +1,6 @@
 ---
 title: "Predicting which shows people will watch"
-org: "Amazon Prime Video · via YouGov"
+org: "YouGov Signal · client: Amazon Prime Video"
 role: "Lead Data Scientist"
 sector: "Media"
 summary: "Predictive models that estimated the popularity of new TV shows and movies before release."
@@ -15,7 +15,7 @@ A streaming catalogue is huge and tastes move fast. Before a title is released, 
 
 ## The approach
 
-As Lead Data Scientist at YouGov, I worked for Amazon Prime Video on models that forecast the popularity of new content from historical data and factors such as genre, cast and audience profile.
+As Lead Data Scientist at YouGov Signal, I worked for Amazon Prime Video on models that forecast the popularity of new content from historical data and factors such as genre, cast and audience profile.
 
 ## The outcome
 

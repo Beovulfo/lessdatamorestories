@@ -19,7 +19,7 @@ export const TO = 2027;
 export const PATH: Step[] = [
   { id: 'tomtom', short: 'TomTom', lane: 'Industry', org: 'TomTom', mono: 'TT', role: 'Senior Staff Engineer, Data Science · Advanced Analytics leadership team', start: 2022.58, end: null, dates: 'Aug 2022 – now', weight: 3,
     line: 'Multi-agent workflows in production, a GenAI platform for marketing and sales, global ML for map data, and the AI transformation of my unit. AI Committee board member.', link: '/portfolio/tomtom-location-intelligence/' },
-  { id: 'primevideo', short: 'Prime Video', lane: 'Industry', org: 'Amazon Prime Video', mono: 'PV', role: 'Lead Data Scientist · via YouGov', start: 2021.67, end: 2022.58, dates: 'Sep 2021 – Jul 2022', weight: 3,
+  { id: 'primevideo', short: 'YouGov Signal', lane: 'Industry', org: 'YouGov Signal', mono: 'YG', role: 'Lead Data Scientist · client: Prime Video', start: 2021.67, end: 2022.58, dates: 'Sep 2021 – Jul 2022', weight: 3,
     line: 'Owned the Prime Video engagement end to end: forecasting models, a client-facing dashboard, and the pitch that sold the product.', link: '/portfolio/prime-video-content-popularity/' },
   { id: 'amadeus', short: 'Amadeus', lane: 'Industry', org: 'Amadeus', mono: 'AM', role: 'Senior Data Engineer → Senior Data Scientist', start: 2017.75, end: 2021.67, dates: 'Oct 2017 – Sep 2021', weight: 3,
     line: 'Big-data pipelines and choice modelling for airline marketing. Led the American Airlines project as primary client spokesperson, and the airline signed the data product.', link: '/portfolio/american-airlines-choice-modelling/' },

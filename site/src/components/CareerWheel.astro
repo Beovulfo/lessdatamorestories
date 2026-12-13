@@ -12,25 +12,27 @@ const LOGOS: Record<string, { src: string; dark?: boolean }> = {
   tomtom: { src: '/logos/tomtom.svg' }, primevideo: { src: '/logos/yougov.svg' }, amadeus: { src: '/logos/amadeus.png' },
   airnostrum: { src: '/logos/airnostrum.svg' }, aug: { src: '/logos/aug.svg', dark: true },
   upv: { src: '/logos/upv.svg' }, viu: { src: '/logos/viu.svg' },
+  phd: { src: '/logos/uc3m.png', dark: true }, 'phd-research': { src: '/logos/uc3m.png', dark: true }, 'uc3m-teach': { src: '/logos/uc3m.png', dark: true },
+  'uv-physics': { src: '/logos/uv.svg', dark: true }, uiuc: { src: '/logos/illinois.png' }, 'dasca-cert': { src: '/logos/dasca.png', dark: true },
 };
 const FROM = 2003;
 const TO = 2027;
-type Item = { id: string; kind: string; key: number; start: number; title: string; sub: string; years: string; mono?: string; live?: boolean; wins: string[] };
+type Item = { id: string; kind: string; key: number; start: number; title: string; sub: string; years: string; mono?: string; live?: boolean; wins: { t: string; y: number }[] };
 const PARENT: Record<string, string> = {
   'promo-tt': 'tomtom', pilot: 'tomtom', wth: 'tomtom', patent: 'tomtom',
   podcast: 'amadeus', 'promo-am': 'amadeus',
   etc: 'phd-research', jfm: 'phd-research', pci: 'phd-research', cumlaude: 'phd',
   bancaja: 'thesis', fyi: 'upv', esa: 'uv-physics',
 };
-const winsOf = (id: string) => MILESTONES.filter((m) => PARENT[m.id] === id).sort((a, b) => b.year - a.year).map((m) => m.title.replace(/ at (TomTom|Amadeus)$/, '').replace('TomTom’s ', ''));
+const winsOf = (id: string) => MILESTONES.filter((m) => PARENT[m.id] === id).sort((a, b) => b.year - a.year).map((m) => ({ t: m.title.replace(/ at (TomTom|Amadeus)$/, '').replace('TomTom’s ', ''), y: m.year }));
 // headlines only: a short name + one short line
 const HEAD: Record<string, [string, string]> = {
-  tomtom: ['TomTom', 'Senior Staff Engineer, Data Science'], primevideo: ['YouGov', 'Lead Data Scientist, for Prime Video'],
+  tomtom: ['TomTom', 'Senior Staff Engineer, Data Science'], primevideo: ['YouGov Signal', 'Lead Data Scientist, client: Prime Video'],
   amadeus: ['Amadeus', 'Senior Data Scientist'], airnostrum: ['Air Nostrum', 'Flight safety data'],
   thesis: ['Comet Ingeniería', 'Research Engineer (FEM)'], phd: ['PhD, UC3M', 'Fluid mechanics, cum laude'], 'phd-research': ['PhD research, UC3M', 'Turbulent flows and combustion'],
   aug: ['AUG Global Campus', 'Co-Program Director'], kschool: ['KSchool', 'Data science teacher'],
-  upv: ['UPV', 'Aerospace engineering'], 'uv-physics': ['Universitat de València', 'Physics'],
-  uiuc: ['Illinois (UIUC)', 'Aerospace, final semester'], 'uc3m-msc': ['UC3M', 'MSc Industrial Engineering'],
+  upv: ['UPV', 'Aerospace engineering, BSc + MSc'], 'uv-physics': ['Universitat de València', 'Physics'],
+  uiuc: ['Illinois (UIUC)', 'Univ. of Illinois: final semester abroad'], 'uc3m-msc': ['UC3M', 'MSc Industrial Engineering'],
   viu: ['VIU', 'MA Creative Writing'], 'dasca-cert': ['DASCA certification', 'Principal Data Scientist'], 'uc3m-teach': ['Teaching at UC3M', 'Engineering classes, during my PhD'],
 };
 const ABBR: Record<string, string> = { tomtom: 'TomTom', primevideo: 'YouGov', amadeus: 'Amadeus', airnostrum: 'Air Nostrum', thesis: 'Comet',
@@ -66,16 +68,16 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
         {items.map((i) => (
           <article class={`card k-${i.kind}${i.live ? ' live' : ''}`} data-id={i.id} data-start={i.start.toFixed(3)} data-end={i.key.toFixed(3)} hidden={i.kind !== 'industry'}>
             <div class="head">
-              {LOGOS[i.id] ? <span class={`ico logo${LOGOS[i.id].dark ? ' dark' : ''}`}><img src={LOGOS[i.id].src} alt="" loading="lazy" /></span> : <span class="ico badge mono">{i.mono}</span>}
+              {LOGOS[i.id] ? <span class={`ico logo${LOGOS[i.id].dark ? ' dark' : ''}`}><img src={LOGOS[i.id].src} alt={i.title} loading="lazy" /></span> : <span class="ico badge mono">{i.mono}</span>}
               <div class="txt">
                 <p class="meta mono">{i.years}</p>
-                <h3>{i.title}</h3>
+                <h3 class={LOGOS[i.id] ? 'named' : ''}>{i.title}</h3>
                 <b class="abbr mono">{ABBR[i.id] ?? i.mono}</b>
                 {i.sub && <p class="sub">{i.sub}</p>}
               </div>
             </div>
-            {i.wins.length > 0 && <button type="button" class="more mono" aria-expanded="false">✦ {i.wins.length} highlight{i.wins.length > 1 ? 's' : ''}</button>}
-            {i.wins.length > 0 && <ul class="wins" hidden>{i.wins.map((w) => <li>{w}</li>)}</ul>}
+            {LOGOS[i.id] && <img class={`wm${LOGOS[i.id].dark ? ' inv' : ''}`} src={LOGOS[i.id].src} alt="" aria-hidden="true" loading="lazy" />}
+            {i.wins.length > 0 && <ul class="marks">{i.wins.map((w) => <li data-y={w.y}><i>✦</i><span>{w.t}</span></li>)}</ul>}
           </article>
         ))}
       </div>
@@ -108,11 +110,8 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
         c.style.height = 'auto'; c.classList.remove('short', 'shorter', 'narrow', 'spill');
         if (allMode) { c.classList.add('narrow'); c.style.width = 'calc(33.3% - 6px)'; } else c.style.width = '100%';
         const s = Number(c.dataset.start), e = Number(c.dataset.end), span = Math.max(PX * 0.5, (e - s) * PX - GAP);
-        if (c.classList.contains('open')) { if (c.offsetHeight > span + 2) c.classList.add('spill'); } // opened highlights float over, never push
-        else {
-          if (c.offsetHeight > span + 2) c.classList.add('short');
-          if (c.offsetHeight > span + 2) c.classList.add('shorter');
-        }
+        if (c.offsetHeight > span + 2) c.classList.add('short');
+        if (c.offsetHeight > span + 2) c.classList.add('shorter');
         return { c, top: yOf(e) + GAP / 2, h: span };
       });
       // 'all' = one column per kind; inside a column, overlapping chapters share it side by side
@@ -135,7 +134,7 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
           g.forEach((b) => {
             const k = lane.get(b.c)!;
             b.c.classList.toggle('narrow', all || n > 1); b.c.classList.toggle('tiny', all && n > 1);
-            b.c.style.top = b.top + 'px'; b.c.style.height = b.c.classList.contains('spill') ? 'auto' : b.h + 'px'; b.c.style.minHeight = b.h + 'px';
+            b.c.style.top = b.top + 'px'; b.c.style.height = b.h + 'px';
             b.c.style.left = `calc(${x0 + (k * w) / n}% + 3px)`; b.c.style.width = `calc(${w / n}% - 6px)`;
           });
         });
@@ -143,6 +142,23 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
       if (all) COLS.forEach((k, i) => place(boxes.filter((b) => b.c.classList.contains('k-' + k)), (i * 100) / 3, 100 / 3));
       else place(boxes, 0, 100);
       wrap.classList.toggle('multi', multi);
+      boxes.forEach((b) => b.c.classList.toggle('tall', !allMode && b.h > 260 && !b.c.querySelector('.marks li')));
+      // milestones sit on the box at their own date
+      boxes.forEach((b) => {
+        const marks = [...b.c.querySelectorAll<HTMLElement>('.marks li')];
+        if (!marks.length) return;
+        const head = b.c.querySelector<HTMLElement>('.head')!;
+        const s0 = Number(b.c.dataset.start), e0 = Number(b.c.dataset.end);
+        let last = head.offsetTop + head.offsetHeight + 4;
+        marks.forEach((m) => {
+          const yr = Math.min(e0, Math.max(s0, Number(m.dataset.y)));
+          const want = yOf(yr) - b.top - 9;
+          const top = Math.max(want, last);
+          m.style.top = top + 'px'; last = top + 22;
+        });
+        b.c.classList.toggle('overfull', last > b.h + 2);
+        b.c.classList.toggle('tall', !allMode && b.h - last > 140);
+      });
       const minStart = Math.min(...vis.map((c) => Number(c.dataset.start)));
       const bottom = Math.max(...boxes.map((b) => b.top + b.h));
       track.style.height = Math.max(yOf(minStart), bottom) + col.clientHeight * 0.7 + 'px';
@@ -172,11 +188,7 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
     col.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
     addEventListener('resize', layout);
     const go = (c?: HTMLElement) => { if (c) col.scrollTo({ top: Math.max(0, c.offsetTop - focusY() + 8), behavior: 'smooth' }); };
-    cards.forEach((c) => c.addEventListener('click', () => {
-      const btn = c.querySelector<HTMLButtonElement>('.more'), list = c.querySelector<HTMLElement>('.wins');
-      if (btn && list) { const open = list.hidden; list.hidden = !open; btn.setAttribute('aria-expanded', String(open)); c.classList.toggle('open', open); layout(); }
-      go(c);
-    }));
+    cards.forEach((c) => c.addEventListener('click', () => { c.classList.toggle('open'); go(c); }));
     col.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
       e.preventDefault();
@@ -240,8 +252,9 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
   .k-milestone .star { font-size: 1.25rem; }
   .badge { display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 5px; border-radius: 10px; font-weight: 700; font-size: 0.75rem;
     background: var(--paper); color: var(--ink); border: 1.5px solid currentColor; }
-  .logo { display: grid; place-items: center; width: 150px; height: 60px; padding: 8px 12px; border-radius: 10px; background: #fff; border: 1.5px solid var(--line); }
-  .logo.dark { background: #1a1a1a; border-color: #1a1a1a; }
+  .logo { display: grid; place-items: center; width: 180px; height: 68px; padding: 10px 14px; border-radius: 10px; background: #fff; border: 1.5px solid var(--line); }
+  .logo.dark { background: #1d1d1d; border-color: #1d1d1d; }
+  :global([data-theme='dark']) .logo.dark { border-color: #4a4a4a; background: #262626; }
   .logo img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
   .live .badge { background: var(--hl); color: var(--on-hl); border-color: var(--hl); }
   .star { color: var(--hl); font-size: 1.7rem; line-height: 1; width: 44px; text-align: center; }
@@ -259,14 +272,39 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
   .narrow h3 { font-size: 0.95rem; }
   .narrow .sub { font-size: 0.72rem; }
   @media (max-width: 760px) { .colheads { grid-template-columns: 70px repeat(3, minmax(0, 1fr)); font-size: 0.62rem; } .cp-wrap[data-filter='all'] .colheads i { margin-right: 0.7rem; } .multi .narrow .ico, .multi .narrow .wins, .multi .narrow .more, .multi .narrow .sub, .multi .narrow .meta, .multi .narrow h3 { display: none; } .multi .narrow .abbr { display: block; font-size: 0.68rem; line-height: 1.2; overflow-wrap: normal; } .multi .tiny .abbr { writing-mode: vertical-rl; } .multi .narrow { padding: 0.4rem; border-left-width: 4px; } }
-  .short .sub, .short .more, .short .ico { display: none; }
-  .shorter .meta { display: none; }
+  .short .meta { display: none; }
+  .narrow.short .badge { display: none; }
+  .narrow.short .head { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+  .narrow.short .logo { width: auto; height: 32px; padding: 3px 5px; }
+  .narrow.short .logo img { max-height: 24px; height: auto; width: auto; max-width: 90px; }
+  .narrow.short .sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0; }
+  .short .logo { height: 44px; width: 130px; padding: 6px 10px; }
+  .short .head { gap: 0.7rem; }
+  .shorter .txt { min-width: 0; }
+  .shorter .sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0; }
+  .shorter .logo { height: 34px; width: 110px; padding: 4px 8px; }
+  .shorter .badge { height: 34px; min-width: 34px; }
   .card { overflow: clip; }
   .card.spill { overflow: visible; z-index: 3; box-shadow: 6px 6px 0 var(--hl), 0 12px 30px rgba(0,0,0,0.18); }
   .abbr { display: none; }
   .tiny h3, .tiny .meta, .tiny .ico, .tiny .sub, .tiny .more { display: none; }
   .tiny .abbr { display: block; font-size: 0.75rem; }
   .short { padding-top: 0.6rem; padding-bottom: 0.6rem; }
+  .named { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .wm { position: absolute; right: 1.4rem; bottom: 1.2rem; width: min(42%, 320px); max-height: 38%; object-fit: contain; object-position: right bottom; opacity: 0.07; filter: grayscale(1); pointer-events: none; display: none; }
+  .tall .wm { display: block; }
+  .wm.inv { filter: grayscale(1) invert(1); opacity: 0.1; }
+  :global([data-theme='dark']) .wm { filter: grayscale(1) invert(1); opacity: 0.08; }
+  :global([data-theme='dark']) .wm.inv { filter: grayscale(1); }
+  .marks { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; pointer-events: none; }
+  .marks li { position: absolute; left: 1.1rem; right: 0.8rem; display: flex; align-items: center; gap: 0.5rem; height: 20px; font-size: 0.8rem; line-height: 1.2; white-space: nowrap; }
+  .marks i { font-style: normal; color: var(--hl); font-size: 0.95rem; flex: none; }
+  .marks span { overflow: hidden; text-overflow: ellipsis; opacity: 0; transform: translateX(-4px); transition: opacity 0.25s, transform 0.25s; }
+  .card.on .marks span, .card.open .marks span, .card:hover .marks span { opacity: 1; transform: none; }
+  .card.on.overfull, .card.open.overfull, .card.overfull:hover { overflow: visible; z-index: 4; }
+  .overfull .marks span { background: var(--card); padding: 0 0.35rem; border-radius: 6px; }
+  .narrow .marks li { left: 0.7rem; font-size: 0.72rem; }
+  .short .marks, .tiny .marks { display: none; }
   .wins { list-style: none; margin: 0; padding: 0.5rem 0 0; border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); display: grid; gap: 0.2rem; }
   .wins li { font-size: 0.85rem; line-height: 1.35; padding-left: 1.2rem; position: relative; }
   .wins li::before { content: '✦'; position: absolute; left: 0; color: var(--hl); }
