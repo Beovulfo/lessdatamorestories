@@ -1,6 +1,6 @@
 ---
 title: "Homework is dead, long live homework"
-description: "Every student has AI now. I didn't change my exercises. I changed what I expect: go one step further, go deeper, try five approaches instead of one."
+description: "Every student (and every colleague) has AI now. I didn't change the exercises. I changed what I expect: one step further, deeper, five approaches instead of one."
 pubDate: 2027-01-07
 categories: ["Data science"]
 tags: ["ai", "teaching", "learning"]
@@ -28,11 +28,17 @@ I didn't throw my exercises away. I changed the **expectation**. The question ca
 
 AI makes the first answer cheap. So the first answer is no longer the work. The work is everything after it: comparing, questioning, choosing. That's exactly the part AI can't do for you, and exactly the part your future job will pay for.
 
+### Same at work
+
+This isn't only about students. If you manage people, the same thing happens. A report that took a week now takes an afternoon with AI. Don't just say thanks and move on: raise the bar. Ask for three options instead of one, the risks of each, and a recommendation. The first draft is free now. The thinking is what you're paying for.
+
 This is part 4 of five posts on **learning with AI**. Next up: the checklist to tick before you hand anything in.
 
 ### So what?
 
 If you teach: keep your exercise. Raise the bar. Add one line: *"Now go one step further."*
+
+If you manage: same move. When the work comes back faster, ask for one step further.
 
 If you learn: do it even when nobody asks. The time AI saves you is for going further, not for finishing earlier.
 
