@@ -30,6 +30,9 @@ Today any student can upload an exercise to an AI and get a correct answer in se
 2. **You sound like everyone else.** Same AI, same structure, same vague sentences. When ten students hand in the same answer, nobody stands out.
 3. **It shows.** It's obvious when someone isn't taking their own education seriously. Teachers notice. Later, so do managers.
 
+![Top row: five identical grey cats, one per student using the same AI answer. Bottom row: five different cats, a tiger, a tall Egyptian cat, a lion, a round cat and a small kitten, one per student thinking for themselves.](./cats.png)
+*Figure 2. Same AI, same cat. Boring.*
+
 ### Ask for hints, not answers
 
 Try first. Then, when you get stuck, steal this prompt:
