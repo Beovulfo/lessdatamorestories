@@ -22,6 +22,14 @@ A second group used a tutor that gave **hints instead of answers**. In the exam,
 
 Learning needs a bit of struggle. Psychologists call it a *desirable difficulty* ([Bjork & Bjork, 2011](https://bjorklab.psych.ucla.edu/wp-content/uploads/sites/13/2016/04/EBjork_RBjork_2011.pdf)): if it feels very easy, you are often learning less. An answer from AI is a spoiler. You know how the film ends, but you never watched it.
 
+### The shortcut has three problems
+
+Today any student can upload an exercise to an AI and get a correct answer in seconds. A correct, *average* answer. As a teacher, I see three problems with that:
+
+1. **You learn nothing.** The AI did the thinking and the reasoning. You did the copy-paste.
+2. **You sound like everyone else.** Same AI, same structure, same vague sentences. When ten students hand in the same answer, nobody stands out.
+3. **It shows.** It's obvious when someone isn't taking their own education seriously. Teachers notice. Later, so do managers.
+
 ### Ask for hints, not answers
 
 Try first. Then, when you get stuck, steal this prompt:
