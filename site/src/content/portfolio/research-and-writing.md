@@ -11,7 +11,7 @@ featured: false
 
 ## The engineer
 
-I studied **Aerospace Engineering** at the Universitat Politècnica de València, with my final semester at the **University of Illinois Urbana-Champaign** in the USA. Before finishing, I was already doing research: my master's thesis used the **finite element method**, and it won an award.
+I studied **Aerospace Engineering** at the Universitat Politècnica de València, with my final semester at the **University of Illinois Urbana-Champaign** in the USA. Before finishing, I was already doing research: nine months in 2010 on my master's thesis with the **finite element method**, and it won an award.
 
 ## The PhD
 

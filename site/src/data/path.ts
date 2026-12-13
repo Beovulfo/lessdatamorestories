@@ -26,8 +26,8 @@ export const PATH: Step[] = [
   { id: 'airnostrum', short: 'Air Nostrum', lane: 'Industry', org: 'Air Nostrum', mono: 'AN', role: 'Flight Operations Quality Assurance (FOQA) Coordinator', start: 2010.67, end: 2012.42, dates: 'Sep 2010 – Jun 2012', weight: 2,
     line: 'Flight data and safety statistics: kept the flight database, built the safety stats and automated the reporting to the board.', link: '/portfolio/air-nostrum-flight-safety/' },
 
-  { id: 'thesis', short: 'Thesis award', lane: 'Research', org: 'Master’s thesis', mono: 'FEM', role: 'Researcher · finite element method', start: 2010.0, end: 2010.67, dates: '2010', weight: 1,
-    line: 'Research with the finite element method before finishing my degree. The thesis won an award.' },
+  { id: 'thesis', short: 'Thesis award', lane: 'Research', org: 'Master’s thesis', mono: 'FEM', role: 'Researcher · finite element method', start: 2010.0, end: 2010.7, dates: 'Jan – Sep 2010', weight: 1,
+    line: 'Nine months of research with the finite element method before finishing my degree. The thesis won an award.' },
   { id: 'phd', short: 'PhD · UC3M', lane: 'Research', org: 'Universidad Carlos III de Madrid', mono: 'UC3M', role: 'PhD in Fluid Mechanics · doctoral researcher', start: 2012.42, end: 2017.95, dates: 'Jun 2012 – Dec 2017', weight: 3,
     line: 'Computational fluid mechanics on supercomputers, published in peer-reviewed journals.', link: '/portfolio/research-and-writing/' },
 
