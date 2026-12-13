@@ -1,0 +1,120 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Logo from '../../components/Logo.astro';
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { SOCIAL } from '../../consts';
+import toni from '../../assets/toni.jpeg';
+
+const projects = (await getCollection('portfolio')).sort((a, b) => a.data.order - b.data.order);
+const sectors = [...new Set(projects.map((p) => p.data.sector))];
+const path = [
+  { k: 'now', t: 'TomTom', d: 'Senior Staff Data Scientist / Engineer · Location Intelligence' },
+  { k: 'now', t: 'American University of Greece', d: 'Co-Program Director · MS in Data Science (online)' },
+  { k: 'then', t: 'Amadeus', d: 'Senior Data Engineer · big data for airlines' },
+  { k: 'then', t: 'YouGov Signal', d: 'Data Scientist · audience & content prediction' },
+  { k: 'then', t: 'KSchool', d: 'Data Science instructor · five years' },
+  { k: 'study', t: 'PhD in Fluid Mechanics', d: 'Madrid · scientific computing & a lot of data' },
+  { k: 'study', t: "Master's in Creative Writing", d: 'VIU · 2018 · because stories matter' },
+];
+---
+<Base title="Portfolio" description="Toni Almagro — data scientist, engineer, teacher and storyteller. Selected work in mobility, aviation, media, education and AI engineering.">
+  <section class="wrap hero">
+    <div class="who">
+      <span class="kicker">&lt;portfolio /&gt;</span>
+      <h1>Hi, I'm Toni.<br />I turn <span class="strike">data</span> <span class="hl">into decisions</span>.</h1>
+      <p class="lede">
+        Data scientist and engineer with a PhD, a soft spot for stories and an improv background.
+        I build data and AI products, teach data science, and write about making numbers mean something.
+        More of a black swan than a unicorn.
+      </p>
+      <div class="ctas">
+        <a class="btn" href={SOCIAL.linkedin} target="_blank" rel="noopener me">linkedin <span class="arrow">↗</span></a>
+        <a class="btn ghost" href={SOCIAL.github} target="_blank" rel="noopener me">github <span class="arrow">↗</span></a>
+      </div>
+    </div>
+    <figure class="photo">
+      <Image src={toni} alt="Portrait of Toni Almagro" widths={[360, 540, 720]} sizes="(max-width: 860px) 70vw, 380px" loading="eager" />
+      <span class="badge"><Logo kind="icon" height={46} /></span>
+    </figure>
+  </section>
+
+  <section class="wrap pillars reveal">
+    <div><span class="mono n">01</span><h3>Build</h3><p>Data &amp; AI products that answer business questions — from geospatial ML to agentic engineering.</p></div>
+    <div><span class="mono n">02</span><h3>Teach</h3><p>Master's programmes, courses and workshops on data science and data storytelling.</p></div>
+    <div><span class="mono n">03</span><h3>Tell</h3><p>Clear charts, short stories and presentations that end with a "so what?".</p></div>
+  </section>
+
+  <section class="wrap section" id="work">
+    <div class="section-head">
+      <div><span class="kicker">// case studies</span><h2>Selected work</h2></div>
+      <div class="chips" role="group" aria-label="Filter by sector">
+        <button class="chip" aria-pressed="true" data-s="all">all</button>
+        {sectors.map((s) => <button class="chip" aria-pressed="false" data-s={s}>{s.toLowerCase()}</button>)}
+      </div>
+    </div>
+    <div class="grid3">
+      {projects.map((p) => <ProjectCard project={p} />)}
+    </div>
+    <p class="note mono mute">Client names appear only where the work is already public. Models, metrics and internal details stay confidential.</p>
+  </section>
+
+  <section class="wrap section" id="path">
+    <span class="kicker">// path</span>
+    <h2>Along the way</h2>
+    <ol class="path">
+      {path.map((p) => (
+        <li class="reveal"><span class:list={['k mono', p.k]}>{p.k}</span><b>{p.t}</b><span class="d">{p.d}</span></li>
+      ))}
+    </ol>
+  </section>
+</Base>
+
+<script>
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-s]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('.proj')];
+  chips.forEach((c) => c.addEventListener('click', () => {
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+    cards.forEach((k) => { k.hidden = c.dataset.s !== 'all' && k.dataset.sector !== c.dataset.s; });
+  }));
+</script>
+
+<style>
+  .hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+  h1 { font-size: clamp(2.4rem, 5.6vw, 4.4rem); }
+  .strike { color: var(--mute); text-decoration: line-through; text-decoration-color: var(--hl); text-decoration-thickness: 0.12em; }
+  .lede { font-size: 1.2rem; color: var(--ink-2); max-width: 50ch; margin: 1.5rem 0 1.75rem; }
+  .ctas { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .photo { position: relative; margin: 0; justify-self: center; max-width: 380px; }
+  .photo :global(img) { border-radius: 22px; border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); aspect-ratio: 4/5; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: filter 0.4s; }
+  .photo:hover :global(img) { filter: none; }
+  .badge { position: absolute; left: -18px; bottom: -18px; background: var(--hl); color: var(--on-hl); border: 2px solid var(--ink); border-radius: 16px; padding: 0.7rem; }
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+  .pillars div { padding: 1.75rem 1.5rem 1.75rem 0; }
+  .pillars div + div { border-left: 1px solid var(--line); padding-left: 1.5rem; }
+  .pillars h3 { font-size: 1.8rem; margin: 0.4rem 0 0.6rem; }
+  .pillars p { margin: 0; color: var(--ink-2); }
+  .n { color: var(--hl-ink); font-weight: 700; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  :global(.proj[hidden]) { display: none !important; }
+  @media (min-width: 961px) { .grid3 > :global(.proj:last-child:nth-child(3n + 1)) { grid-column: 1 / -1; } }
+  .note { font-size: 0.75rem; margin-top: 1.5rem; }
+  #path h2 { font-size: clamp(2rem, 4.5vw, 3.25rem); margin-bottom: 2rem; }
+  .path { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--ink); }
+  .path li { position: relative; display: grid; grid-template-columns: 5rem 1fr; column-gap: 1rem; padding: 0.9rem 0 0.9rem 1.5rem; border-bottom: 1px dashed var(--line); }
+  .path li::before { content: ''; position: absolute; left: -7px; top: 1.3rem; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); }
+  .path li:has(.now)::before { background: var(--hl); }
+  .path b { font-family: var(--f-display); letter-spacing: -0.03em; font-size: 1.15rem; }
+  .path .d { grid-column: 2; color: var(--mute); font-size: 0.98rem; }
+  .k { grid-row: span 2; font-size: 0.72rem; font-weight: 700; padding-top: 0.25rem; color: var(--mute); }
+  .k.now { color: var(--hl-ink); }
+  @media (max-width: 960px) { .grid3 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; }
+    .photo { justify-self: start; max-width: 280px; }
+    .pillars { grid-template-columns: 1fr; }
+    .pillars div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+    .grid3 { grid-template-columns: 1fr; }
+  }
+</style>

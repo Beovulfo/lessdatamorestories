@@ -1,0 +1,66 @@
+---
+/**
+ * Designer logo system for Less Data, More Stories.
+ *  - kind="icon": the <d s> mark
+ *  - kind="wordmark": one of the five glitch variants (less_d/ta, l=ss_data…)
+ *    variant: 0-4, or "random" to rotate on every page load (and on hover).
+ * The swapped code symbols get the highlight colour.
+ */
+import brand from '../assets/brand.json';
+
+interface Props {
+  kind?: 'icon' | 'wordmark';
+  variant?: number | 'random';
+  height?: number;
+  class?: string;
+  label?: string;
+}
+const { kind = 'wordmark', variant = 1, height = 40, class: cls = '', label = 'Less Data, More Stories' } = Astro.props;
+const icon = brand.icon;
+const [, , iw, ih] = icon.viewBox.split(' ').map(Number);
+const rotating = variant === 'random';
+const shown = typeof variant === 'number' ? variant : 1;
+---
+{kind === 'icon' ? (
+  <svg class={`ldms-icon ${cls}`} viewBox={icon.viewBox} height={height} width={(height * iw) / ih} role="img" aria-label={label} fill="currentColor">
+    <path class="g-lt" d={icon.lt} />
+    <path d={icon.d} />
+    <path d={icon.s} />
+    <path class="g-gt" d={icon.gt} />
+  </svg>
+) : (
+  <span class={`ldms-word ${cls}`} data-rotate={rotating ? '' : undefined} data-shown={shown} role="img" aria-label={label} style={`--h:${height}px`}>
+    {brand.variants.map((v, i) => {
+      const [, , w, h] = v.viewBox.split(' ').map(Number);
+      return (
+        <svg viewBox={v.viewBox} height={height} width={(height * w) / h} fill="currentColor" aria-hidden="true" class:list={[{ on: i === shown }]} data-i={i}>
+          {v.paths.map((p) => <path d={p.d} class:list={[{ g: p.g }]} />)}
+        </svg>
+      );
+    })}
+  </span>
+)}
+
+<script>
+  // rotate the wordmark: random variant per page, next one on hover
+  document.querySelectorAll<HTMLElement>('.ldms-word[data-rotate]').forEach((el) => {
+    const svgs = [...el.querySelectorAll('svg')];
+    let i = Math.floor(Math.random() * svgs.length);
+    const show = (n: number) => svgs.forEach((s, k) => s.classList.toggle('on', k === n));
+    show(i);
+    const host = el.closest('a') ?? el;
+    host.addEventListener('mouseenter', () => { i = (i + 1) % svgs.length; show(i); });
+  });
+</script>
+
+<style>
+  .ldms-icon { display: block; }
+  .ldms-icon path { transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), fill 0.2s; }
+  :global(a:hover) > .ldms-icon .g-lt { transform: translateX(-28px); fill: var(--hl); }
+  :global(a:hover) > .ldms-icon .g-gt { transform: translateX(28px); fill: var(--hl); }
+
+  .ldms-word { display: inline-grid; height: var(--h); }
+  .ldms-word svg { grid-area: 1 / 1; display: block; opacity: 0; visibility: hidden; }
+  .ldms-word svg.on { opacity: 1; visibility: visible; }
+  .ldms-word .g { fill: var(--hl); }
+</style>

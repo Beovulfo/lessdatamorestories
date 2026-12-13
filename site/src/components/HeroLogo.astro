@@ -1,0 +1,45 @@
+---
+// The designer's animated wordmark (Lottie), with the GIF as fallback.
+// Shapes are recoloured with the theme ink, so it works in light and dark.
+---
+<div class="hero-logo" aria-label="less data, more stories — animated logo" role="img">
+  <img class="fallback light" src="/brand/lessDmoreS_B.gif" alt="" width="1766" height="511" />
+  <img class="fallback dark" src="/brand/lessDmoreS_W.gif" alt="" width="1766" height="511" />
+  <div class="player" aria-hidden="true"></div>
+</div>
+
+<script>
+  import lottie from 'lottie-web/build/player/lottie_light';
+  const host = document.querySelector<HTMLElement>('.hero-logo');
+  const box = host?.querySelector<HTMLElement>('.player');
+  let anim: ReturnType<typeof lottie.loadAnimation> | null = null;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function play() {
+    if (!host || !box) return;
+    anim?.destroy();
+    anim = lottie.loadAnimation({
+      container: box,
+      renderer: 'svg',
+      loop: !reduce,
+      autoplay: !reduce,
+      path: '/brand/lessDmoreS_logoB.json',
+      rendererSettings: { preserveAspectRatio: 'xMinYMid meet' },
+    });
+    anim.addEventListener('DOMLoaded', () => host.classList.add('ready'));
+  }
+  play();
+  // click to "glitch" again
+  host?.addEventListener('click', () => anim?.goToAndPlay(0, true));
+</script>
+
+<style>
+  .hero-logo { position: relative; width: 100%; aspect-ratio: 1766 / 511; cursor: pointer; }
+  .fallback, .player { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .fallback { object-fit: contain; object-position: left center; }
+  .fallback.dark { display: none; }
+  :global([data-theme='dark']) .fallback.light { display: none; }
+  :global([data-theme='dark']) .fallback.dark { display: block; }
+  /* recolour the designer's shapes with the theme ink */
+  .player :global(path) { fill: var(--ink) !important; transition: fill 0.25s; }
+  .hero-logo.ready .fallback { visibility: hidden; }
+</style>

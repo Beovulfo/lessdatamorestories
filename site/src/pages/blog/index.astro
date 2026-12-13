@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPosts, categoryCounts, slugify } from '../../lib/posts';
+const posts = await getPosts();
+const cats = categoryCounts(posts);
+const years = [...new Set(posts.map((p) => p.data.pubDate.getFullYear()))];
+---
+<Base title="Blog" description="All posts on data storytelling, visualization, writing and AI.">
+  <section class="wrap head">
+    <span class="kicker">&lt;blog /&gt;</span>
+    <h1>Stories, <span class="strike">data</span> &amp; pills</h1>
+    <p class="lede">Short, practical posts on making data mean something. {posts.length} posts and counting. Press <kbd class="mono">/</kbd> to search.</p>
+    <div class="chips" id="topics" role="group" aria-label="Filter by topic">
+      <button class="chip" aria-pressed="true" data-topic="all">all<span class="n">{posts.length}</span></button>
+      {cats.map(([c, n]) => <button class="chip" aria-pressed="false" data-topic={slugify(c)}>{c}<span class="n">{n}</span></button>)}
+    </div>
+  </section>
+
+  <section class="wrap list">
+    {years.map((y) => (
+      <div class="year" data-year={y}>
+        <h2 class="y mono">{y}</h2>
+        <div class="grid3">
+          {posts.filter((p) => p.data.pubDate.getFullYear() === y).map((p) => <PostCard post={p} />)}
+        </div>
+      </div>
+    ))}
+    <p class="empty mono mute" hidden>nothing here yet. less data, indeed.</p>
+  </section>
+</Base>
+
+<script>
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('#topics .chip')];
+  const cards = [...document.querySelectorAll<HTMLElement>('.list .card')];
+  const years = [...document.querySelectorAll<HTMLElement>('.year')];
+  function apply(topic: string) {
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.topic === topic)));
+    cards.forEach((c) => { c.hidden = topic !== 'all' && !(c.dataset.cats ?? '').split(' ').includes(topic); });
+    years.forEach((y) => { y.hidden = !y.querySelector('.card:not([hidden])'); });
+    (document.querySelector('.empty') as HTMLElement).hidden = cards.some((c) => !c.hidden);
+    const u = new URL(location.href);
+    topic === 'all' ? u.searchParams.delete('topic') : u.searchParams.set('topic', topic);
+    history.replaceState(null, '', u);
+  }
+  chips.forEach((c) => c.addEventListener('click', () => apply(c.dataset.topic!)));
+  const t = new URL(location.href).searchParams.get('topic');
+  if (t && chips.some((c) => c.dataset.topic === t)) apply(t);
+</script>
+
+<style>
+  .head { padding-block: clamp(2.5rem, 6vw, 4.5rem) 2rem; }
+  h1 { font-size: clamp(2.8rem, 8vw, 6rem); }
+  .strike { color: var(--mute); text-decoration: line-through; text-decoration-color: var(--hl); text-decoration-thickness: 0.12em; }
+  .lede { font-size: 1.2rem; color: var(--ink-2); max-width: 52ch; margin: 1.25rem 0 2rem; }
+  kbd { border: 1.5px solid var(--line); border-radius: 5px; padding: 0 0.35rem; font-size: 0.85rem; }
+  .year { margin-top: 2.5rem; }
+  .y { font-size: 0.9rem; color: var(--mute); border-bottom: 1px solid var(--line); padding-bottom: 0.5rem; margin-bottom: 1.25rem; letter-spacing: 0; }
+  .y::before { content: '// '; color: var(--hl-ink); }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  :global(.card[hidden]), .year[hidden] { display: none !important; }
+  .empty { padding: 3rem 0; }
+  @media (max-width: 960px) { .grid3 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .grid3 { grid-template-columns: 1fr; } }
+</style>

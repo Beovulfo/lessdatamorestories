@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Not found">
+  <section class="wrap nf">
+    <p class="code mono">4<span>0</span>4</p>
+    <h1>No data, no story.</h1>
+    <p class="mute">This page doesn't exist — or it was decluttered.</p>
+    <div class="ctas">
+      <a class="btn" href="/">go home <span class="arrow">→</span></a>
+      <button class="btn ghost search-open" type="button">search instead</button>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { padding-block: clamp(4rem, 12vw, 9rem); text-align: center; }
+  .code { font-size: clamp(5rem, 20vw, 12rem); font-weight: 700; line-height: 1; margin: 0; letter-spacing: -0.06em; }
+  .code span { color: var(--hl); }
+  h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin: 1rem 0; }
+  .ctas { display: flex; gap: 0.75rem; justify-content: center; margin-top: 2rem; }
+  button.btn { cursor: pointer; font: inherit; font-family: var(--f-mono); font-size: 0.875rem; font-weight: 600; }
+</style>

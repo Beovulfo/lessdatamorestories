@@ -1,0 +1,82 @@
+---
+// Full-text search powered by Pagefind (index built after `astro build`).
+---
+<dialog class="search" aria-label="Search">
+  <div class="box">
+    <div class="field">
+      <span class="mono prompt">&gt;_</span>
+      <input type="search" placeholder="search posts & projects…" autocomplete="off" spellcheck="false" />
+      <button class="close mono" type="button" aria-label="Close">esc</button>
+    </div>
+    <ul class="results" role="listbox"></ul>
+    <p class="hint mono mute">type to search · ↵ to open</p>
+  </div>
+</dialog>
+
+<script>
+  type PF = { search: (q: string) => Promise<{ results: { data: () => Promise<any> }[] }>; init?: () => void };
+  const dlg = document.querySelector<HTMLDialogElement>('dialog.search')!;
+  const input = dlg.querySelector('input')!;
+  const list = dlg.querySelector('.results')!;
+  const hint = dlg.querySelector('.hint')!;
+  let pf: PF | null = null;
+
+  async function load() {
+    if (pf) return pf;
+    try {
+      const url = '/pagefind/pagefind.js';
+      pf = await import(/* @vite-ignore */ url);
+      pf!.init?.();
+    } catch {
+      hint.textContent = 'search index is built on `npm run build`';
+    }
+    return pf;
+  }
+  function open() { dlg.showModal(); input.focus(); load(); }
+  document.querySelectorAll('.search-open').forEach((b) => b.addEventListener('click', open));
+  addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); dlg.open ? dlg.close() : open(); }
+    if (e.key === '/' && !dlg.open && !(e.target as HTMLElement).closest('input,textarea')) { e.preventDefault(); open(); }
+  });
+  dlg.querySelector('.close')!.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+
+  let t: number | undefined;
+  input.addEventListener('input', () => {
+    clearTimeout(t);
+    t = window.setTimeout(async () => {
+      const q = input.value.trim();
+      const p = await load();
+      if (!p || !q) { list.innerHTML = ''; return; }
+      const r = await p.search(q);
+      const items = await Promise.all(r.results.slice(0, 8).map((x) => x.data()));
+      list.innerHTML = items.length
+        ? items.map((d) => `<li><a href="${d.url}"><span class="t">${d.meta?.title ?? d.url}</span><span class="x">${d.excerpt}</span></a></li>`).join('')
+        : `<li class="none mono">no stories found for “${q.replace(/</g, '&lt;')}”. less data indeed.</li>`;
+    }, 120);
+  });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') (list.querySelector('a') as HTMLAnchorElement | null)?.click();
+  });
+</script>
+
+<style>
+  dialog.search {
+    border: 0; padding: 0; background: transparent; width: min(680px, 92vw); margin-top: 12vh; max-height: 76vh;
+  }
+  dialog.search::backdrop { background: rgb(11 11 11 / 0.55); backdrop-filter: blur(4px); }
+  .box { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 18px; box-shadow: 8px 8px 0 var(--hl); overflow: hidden; }
+  .field { display: flex; align-items: center; gap: 0.75rem; padding: 1rem 1.2rem; border-bottom: 1px solid var(--line); }
+  .prompt { color: var(--hl-ink); font-weight: 700; }
+  input::-webkit-search-cancel-button { display: none; }
+  input { flex: 1; border: 0; background: transparent; color: var(--ink); font: 600 1.15rem var(--f-mono); outline: none; }
+  .close { border: 1.5px solid var(--line); background: transparent; color: var(--mute); border-radius: 6px; padding: 0.15rem 0.45rem; cursor: pointer; font-size: 0.7rem; }
+  .results { list-style: none; margin: 0; padding: 0.5rem; max-height: 52vh; overflow-y: auto; }
+  .results :global(a) { display: block; padding: 0.8rem 0.9rem; border-radius: 10px; text-decoration: none; }
+  .results :global(a:hover), .results :global(a:focus) { background: var(--paper-2); outline: none; }
+  .results :global(.t) { display: block; font: 700 1rem var(--f-display); letter-spacing: -0.02em; }
+  .results :global(.x) { display: block; font-size: 0.9rem; color: var(--mute); margin-top: 0.2rem; }
+  .results :global(mark) { background: var(--hl); color: var(--on-hl); padding: 0 2px; }
+  .results :global(.none) { padding: 1rem; color: var(--mute); font-size: 0.85rem; }
+  .hint { font-size: 0.7rem; padding: 0.6rem 1.2rem; margin: 0; border-top: 1px solid var(--line); }
+</style>

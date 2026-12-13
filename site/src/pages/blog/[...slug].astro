@@ -1,0 +1,124 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import { getPosts, readingTime, fmtDate, slugify, type Post } from '../../lib/posts';
+import { SITE } from '../../consts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, prev: posts[i + 1], next: posts[i - 1], all: posts },
+  }));
+}
+interface Props { post: Post; prev?: Post; next?: Post; all: Post[] }
+const { post, prev, next, all } = Astro.props;
+const { Content } = await render(post);
+const { title, description, pubDate, updatedDate, categories, tags, cover, coverAlt } = post.data;
+const mins = readingTime(post.body);
+const url = new URL(`/blog/${post.id}/`, SITE.url).toString();
+const related = all
+  .filter((p) => p.id !== post.id)
+  .map((p) => ({ p, score: p.data.categories.filter((c) => categories.includes(c)).length * 2 + p.data.tags.filter((t) => tags.includes(t)).length }))
+  .sort((a, b) => b.score - a.score || b.p.data.pubDate.valueOf() - a.p.data.pubDate.valueOf())
+  .slice(0, 3)
+  .map((x) => x.p);
+---
+<Base title={title} description={description} image={cover} type="article" published={pubDate}>
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <article class="post" data-pagefind-body>
+    <header class="wrap ph">
+      <a href="/blog/" class="back mono">← all posts</a>
+      <div class="cats">
+        {categories.map((c) => <a class="tag" href={`/blog/?topic=${slugify(c)}`}>{c}</a>)}
+      </div>
+      <h1 data-pagefind-meta="title">{title}</h1>
+      <p class="desc">{description}</p>
+      <p class="meta mono mute">
+        <span>by Toni Almagro</span> · <time datetime={pubDate.toISOString()}>{fmtDate(pubDate)}</time>
+        {updatedDate && <> · updated {fmtDate(updatedDate)}</>} · {mins} min read
+      </p>
+    </header>
+    {cover && (
+      <div class="wrap cover">
+        <Image src={cover} alt={coverAlt ?? ''} widths={[640, 960, 1280]} sizes="(max-width: 900px) 100vw, 900px" loading="eager" />
+      </div>
+    )}
+    <div class="wrap body">
+      <div class="prose"><Content /></div>
+      <aside class="share mono" data-pagefind-ignore>
+        <span class="mute">share</span>
+        <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} target="_blank" rel="noopener">linkedin</a>
+        <a href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}&via=AlmagroDS`} target="_blank" rel="noopener">x</a>
+        <button type="button" class="copy" data-url={url}>copy link</button>
+      </aside>
+    </div>
+    {tags.length > 0 && (
+      <div class="wrap tags" data-pagefind-ignore>
+        {tags.map((t) => <span class="tag">{t}</span>)}
+      </div>
+    )}
+  </article>
+
+  <nav class="wrap pn" aria-label="More posts" data-pagefind-ignore>
+    {prev ? <a href={`/blog/${prev.id}/`} class="prev"><span class="mono mute">← older</span><b>{prev.data.title}</b></a> : <span />}
+    {next ? <a href={`/blog/${next.id}/`} class="next"><span class="mono mute">newer →</span><b>{next.data.title}</b></a> : <span />}
+  </nav>
+
+  <section class="wrap related" data-pagefind-ignore>
+    <span class="kicker">// keep reading</span>
+    <div class="grid3">{related.map((p) => <PostCard post={p} />)}</div>
+  </section>
+</Base>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('.progress span');
+  const art = document.querySelector<HTMLElement>('.post');
+  const upd = () => {
+    if (!bar || !art) return;
+    const r = art.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+    bar.style.transform = `scaleX(${p})`;
+  };
+  addEventListener('scroll', upd, { passive: true }); upd();
+  document.querySelector<HTMLButtonElement>('.copy')?.addEventListener('click', async (e) => {
+    const b = e.currentTarget as HTMLButtonElement;
+    try { await navigator.clipboard.writeText(b.dataset.url!); b.textContent = 'copied ✓'; } catch { b.textContent = 'copy failed'; }
+    setTimeout(() => (b.textContent = 'copy link'), 1800);
+  });
+</script>
+
+<style>
+  .progress { position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 60; }
+  .progress span { display: block; height: 100%; background: var(--hl); transform-origin: left; transform: scaleX(0); }
+  .ph { max-width: 900px; padding-block: clamp(2rem, 5vw, 3.5rem) 2rem; }
+  .back { font-size: 0.8rem; text-decoration: none; color: var(--mute); }
+  .back:hover { color: var(--ink); }
+  .cats { display: flex; gap: 0.75rem; margin: 1.75rem 0 1rem; flex-wrap: wrap; }
+  h1 { font-size: clamp(2.4rem, 6.5vw, 4.6rem); }
+  .desc { font-size: clamp(1.15rem, 1.6vw, 1.35rem); color: var(--ink-2); margin: 1.25rem 0; max-width: 60ch; }
+  .meta { font-size: 0.78rem; }
+  .cover { max-width: 900px; }
+  .cover :global(img) { width: 100%; max-height: 520px; object-fit: cover; border-radius: var(--r); border: 1.5px solid var(--line); }
+  .body { max-width: 900px; display: grid; grid-template-columns: 1fr auto; gap: 2rem; margin-top: 2.75rem; }
+  .share { position: sticky; top: 96px; align-self: start; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.75rem; }
+  .share a, .share button { color: var(--ink); text-decoration: none; background: none; border: 1.5px solid var(--line); border-radius: 999px; padding: 0.3rem 0.7rem; cursor: pointer; font: inherit; text-align: center; }
+  .share a:hover, .share button:hover { border-color: var(--ink); background: var(--hl); color: var(--on-hl); }
+  .tags { max-width: 900px; display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .pn { max-width: 900px; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3rem; }
+  .pn a { display: flex; flex-direction: column; gap: 0.4rem; padding: 1.2rem; border: 1.5px solid var(--line); border-radius: var(--r); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s; }
+  .pn a:hover { border-color: var(--ink); box-shadow: 4px 4px 0 var(--hl); }
+  .pn .next { text-align: right; }
+  .pn b { font-family: var(--f-display); letter-spacing: -0.03em; font-size: 1.1rem; }
+  .pn span { font-size: 0.75rem; }
+  .related { margin-top: 4.5rem; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  @media (max-width: 860px) {
+    .body { grid-template-columns: 1fr; }
+    .share { position: static; flex-direction: row; flex-wrap: wrap; align-items: center; }
+    .grid3 { grid-template-columns: 1fr; }
+    .pn { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,25 @@
+# CLAUDE.md: lessdatamorestories.com
+
+Astro static site: Toni Almagro's **blog + portfolio**. No services pages, ever.
+
+## Commands
+- `npm run dev`: local dev at :4321 (search only works after a build)
+- `npm run build`: astro build + pagefind index. Must pass before any commit.
+- `npm run new -- "Title" "Category"`: scaffold a draft post
+
+## Content
+- Posts: `src/content/blog/<slug>/index.md`, with images in the same folder and relative paths (`./img.png`).
+  Schema in `src/content.config.ts`. Categories: Data storytelling, Visualization, Writing, Data science.
+- Portfolio: `src/content/portfolio/*.md`. **Never add confidential details**: no client metrics, model internals, internal product names or NDA work. Client names only if the work is already public. No headcounts or big numbers like "1,000+ engineers".
+- Voice: English, first person, short, practical, a bit playful. Titles are puns or pop-culture nods.
+
+## Design rules
+- Black & white from the designer's logo + ONE highlight colour (`--hl`). Don't add other colours.
+- Headings: Roboto Mono 700, tight tracking. Body: Source Serif 4. UI labels: mono, lowercase, `<tag />` style.
+- Logos come only from `site/public/brand/` / `src/assets/brand.json` (designer files). Don't redraw or restyle the letterforms;
+  the only allowed change is colouring the swapped code symbols with `--hl`.
+- The home hero must keep the designer's animated logo (Lottie, GIF fallback).
+- Check light + dark mode and a 390px-wide viewport after visual changes.
+
+## Deploy
+Push to `main` → GitHub Actions (`.github/workflows/deploy.yml` at the repo root) → GitHub Pages (custom domain via `site/public/CNAME`). The site lives in `site/`; run all npm commands there. `notebooks/`, `data/` and `src/` at the repo root are the Python analysis behind the posts: leave them alone unless asked.

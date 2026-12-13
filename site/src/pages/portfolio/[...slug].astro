@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('portfolio')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((project) => ({ params: { slug: project.id }, props: { project, all } }));
+}
+interface Props { project: CollectionEntry<'portfolio'>; all: CollectionEntry<'portfolio'>[] }
+const { project, all } = Astro.props;
+const { Content } = await render(project);
+const d = project.data;
+const others = all.filter((p) => p.id !== project.id).slice(0, 3);
+---
+<Base title={d.title} description={d.summary}>
+  <article class="wrap case" data-pagefind-body>
+    <a href="/portfolio/" class="back mono">← portfolio</a>
+    <header>
+      <span class="kicker">&lt;{d.sector.toLowerCase()} /&gt;{d.current && ' · now'}</span>
+      <h1 data-pagefind-meta="title">{d.title}</h1>
+      <p class="sum">{d.summary}</p>
+      <dl class="facts mono">
+        <div><dt>where</dt><dd>{d.org}</dd></div>
+        <div><dt>role</dt><dd>{d.role}</dd></div>
+        <div><dt>toolkit</dt><dd>{d.skills.join(' · ')}</dd></div>
+      </dl>
+      {d.link && <a class="btn" href={d.link} target="_blank" rel="noopener">{d.linkLabel ?? 'visit'} <span class="arrow">↗</span></a>}
+    </header>
+    <div class="prose"><Content /></div>
+  </article>
+  <section class="wrap more" data-pagefind-ignore>
+    <span class="kicker">// more work</span>
+    <div class="grid3">{others.map((p) => <ProjectCard project={p} />)}</div>
+  </section>
+</Base>
+
+<style>
+  .case { max-width: 900px; padding-top: clamp(2rem, 5vw, 3.5rem); }
+  .back { font-size: 0.8rem; text-decoration: none; color: var(--mute); }
+  header { margin: 1.75rem 0 2.75rem; padding-bottom: 2rem; border-bottom: 2px solid var(--ink); }
+  h1 { font-size: clamp(2.3rem, 6vw, 4.2rem); }
+  .sum { font-size: 1.3rem; color: var(--ink-2); max-width: 55ch; margin: 1.25rem 0 1.75rem; }
+  .facts { display: grid; gap: 0.6rem; margin: 0 0 1.75rem; font-size: 0.82rem; }
+  .facts div { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; }
+  dt { color: var(--hl-ink); font-weight: 700; }
+  dd { margin: 0; color: var(--ink-2); }
+  .more { margin-top: 5rem; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  @media (max-width: 860px) { .grid3 { grid-template-columns: 1fr; } }
+</style>

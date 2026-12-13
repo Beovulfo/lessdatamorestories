@@ -1,0 +1,126 @@
+---
+/**
+ * A tiny data-storytelling toy: the same chart, cluttered vs. decluttered.
+ * Data = real number of posts per category on this blog.
+ */
+interface Props { data: [string, number][] }
+const { data } = Astro.props;
+const W = 520, H = 330, padL = 46, padB = 52, padT = 64, padR = 16;
+const max = Math.max(...data.map((d) => d[1]));
+const yMax = Math.ceil((max + 1) / 2) * 2;
+const n = data.length;
+const slot = (W - padL - padR) / n;
+const bw = slot * 0.62;
+const y = (v: number) => padT + (H - padT - padB) * (1 - v / yMax);
+const alpha = [...data].sort((a, b) => a[0].localeCompare(b[0]));        // cluttered order
+const sorted = [...data].sort((a, b) => b[1] - a[1]);                       // story order
+const rainbow = ['#e6194b', '#3cb44b', '#4363d8', '#f58231', '#911eb4', '#46f0f0', '#f032e6'];
+const ticks = Array.from({ length: yMax * 2 + 1 }, (_, i) => i / 2);
+const top = sorted[0];
+---
+<figure class="declutter" data-state="clutter">
+  <div class="top">
+    <span class="mono lbl">// how this blog splits its posts</span>
+    <button class="toggle mono" type="button" aria-pressed="false">
+      <span class="a">declutter it ✦</span><span class="b">clutter it back</span>
+    </button>
+  </div>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Posts per category. ${top[0]} has the most, with ${top[1]} posts.`}>
+    <!-- cluttered title / story title -->
+    <text class="t-clutter" x={padL} y="24">Figure 1: Count of Posts by Category (n)</text>
+    <text class="t-clutter sub" x={padL} y="42">Source: blog CMS export. All categories shown.</text>
+    <text class="t-story" x="0" y="26"><tspan class="em">{top[0]}</tspan> is what this blog is about</text>
+    <text class="t-story sub" x="0" y="46">number of posts per category</text>
+
+    <g class="grid">
+      {ticks.map((t) => (
+        <g>
+          <line x1={padL} x2={W - padR} y1={y(t)} y2={y(t)} />
+          <text x={padL - 8} y={y(t) + 4} text-anchor="end">{t.toFixed(2)}</text>
+        </g>
+      ))}
+      <text x="12" y={(padT + H - padB) / 2} transform={`rotate(-90 12 ${(padT + H - padB) / 2})`} text-anchor="middle">Number of posts (count)</text>
+    </g>
+    <line class="axis" x1={padL} x2={W - padR} y1={H - padB} y2={H - padB} />
+
+    {data.map(([name, v]) => {
+      const iA = alpha.findIndex((d) => d[0] === name);
+      const iS = sorted.findIndex((d) => d[0] === name);
+      const xA = padL + iA * slot + (slot - bw) / 2;
+      const xS = padL + iS * slot + (slot - bw) / 2;
+      const isTop = name === top[0];
+      return (
+        <g class:list={['bar', { top: isTop }]} style={`--xa:${xA}px; --xs:${xS}px; --c:${rainbow[iA % rainbow.length]}`}>
+          <rect x="0" y={y(v)} width={bw} height={H - padB - y(v)} rx="2" />
+          <text class="val" x={bw / 2} y={y(v) - 8} text-anchor="middle">{v}</text>
+          <text class="name" x={bw / 2} y={H - padB + 18} text-anchor="middle">{name.split(' ')[0]}</text>
+          {name.split(' ')[1] && <text class="name" x={bw / 2} y={H - padB + 32} text-anchor="middle">{name.split(' ').slice(1).join(' ')}</text>}
+        </g>
+      );
+    })}
+    <g class="legend">
+      <rect x={W - 150} y={padT - 4} width="134" height={14 * n + 12} />
+      {alpha.map(([name], i) => (
+        <g>
+          <rect x={W - 142} y={padT + 4 + i * 14} width="9" height="9" fill={rainbow[i % rainbow.length]} />
+          <text x={W - 128} y={padT + 12 + i * 14}>{name}</text>
+        </g>
+      ))}
+    </g>
+  </svg>
+  <figcaption class="mono mute">same data, same chart type. less ink, more story.</figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.declutter').forEach((fig) => {
+    const btn = fig.querySelector('.toggle')!;
+    btn.addEventListener('click', () => {
+      const on = fig.dataset.state === 'clutter';
+      fig.dataset.state = on ? 'story' : 'clutter';
+      btn.setAttribute('aria-pressed', String(on));
+    });
+    // auto-play once when it scrolls into view
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { setTimeout(() => { if (fig.dataset.state === 'clutter') (btn as HTMLButtonElement).click(); }, 1400); io.disconnect(); }
+    }, { threshold: 0.6 });
+    io.observe(fig);
+  });
+</script>
+
+<style>
+  .declutter { margin: 0; background: var(--card); border: 2px solid var(--ink); border-radius: 18px; padding: 1rem 1.1rem 0.9rem; box-shadow: 8px 8px 0 var(--ink); }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem; }
+  .lbl { font-size: 0.72rem; color: var(--mute); }
+  .toggle { font-size: 0.78rem; font-weight: 700; border: 2px solid var(--ink); background: var(--hl); color: var(--on-hl); border-radius: 999px; padding: 0.4rem 0.8rem; cursor: pointer; transition: transform 0.15s; }
+  .toggle:hover { transform: rotate(-2deg) scale(1.04); }
+  .toggle .b { display: none; }
+  [data-state='story'] .toggle { background: transparent; color: var(--ink); }
+  [data-state='story'] .toggle .a { display: none; }
+  [data-state='story'] .toggle .b { display: inline; }
+  svg { width: 100%; height: auto; display: block; font-family: var(--f-mono); overflow: visible; }
+  svg text { fill: var(--ink-2); font-size: 11px; transition: opacity 0.5s, fill 0.5s; }
+  .t-clutter { font-family: 'Times New Roman', serif; font-size: 15px; font-weight: 700; fill: var(--ink); }
+  .t-clutter.sub { font-size: 11px; font-weight: 400; font-style: italic; }
+  .t-story { font-family: var(--f-display); font-size: 19px; font-weight: 700; letter-spacing: -0.04em; fill: var(--ink); opacity: 0; }
+  .t-story.sub { font-size: 12px; font-weight: 400; letter-spacing: 0; fill: var(--mute); }
+  .t-story .em { fill: var(--hl-ink); }
+  .grid line { stroke: var(--mute); stroke-width: 1; stroke-dasharray: 3 2; transition: opacity 0.5s; }
+  .grid text { font-size: 9px; }
+  .axis { stroke: var(--ink); stroke-width: 1.5; }
+  .bar { transform: translateX(var(--xa)); transition: transform 0.9s cubic-bezier(0.6, 0, 0.2, 1); }
+  .bar rect { fill: var(--c); stroke: #000; stroke-width: 1.5; transition: fill 0.6s, stroke-width 0.6s; }
+  .bar .val { opacity: 0; font-weight: 700; font-size: 13px; }
+  .bar .name { font-size: 9.5px; }
+  .legend rect:first-child { fill: var(--card); stroke: var(--ink); }
+  .legend text { font-size: 9px; }
+  .legend { transition: opacity 0.5s; }
+
+  [data-state='story'] .t-clutter, [data-state='story'] .grid, [data-state='story'] .legend { opacity: 0; }
+  [data-state='story'] .t-story { opacity: 1; transition-delay: 0.5s; }
+  [data-state='story'] .bar { transform: translateX(var(--xs)); }
+  [data-state='story'] .bar rect { fill: var(--line); stroke-width: 0; }
+  [data-state='story'] .bar.top rect { fill: var(--hl); }
+  [data-state='story'] .bar .val { opacity: 1; transition-delay: 0.6s; }
+  [data-state='story'] .bar:not(.top) .val { fill: var(--mute); }
+  figcaption { font-size: 0.72rem; margin-top: 0.4rem; text-align: right; }
+</style>

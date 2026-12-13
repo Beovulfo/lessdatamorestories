@@ -1,0 +1,139 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroLogo from '../components/HeroLogo.astro';
+import Logo from '../components/Logo.astro';
+import PostCard from '../components/PostCard.astro';
+import Declutter from '../components/Declutter.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getPosts, categoryCounts, slugify } from '../lib/posts';
+import { getCollection } from 'astro:content';
+
+const posts = await getPosts();
+const [latest, ...rest] = posts;
+const cats = categoryCounts(posts);
+const projects = (await getCollection('portfolio')).filter((p) => p.data.featured).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+---
+<Base>
+  <!-- HERO: the designer's animated logo is the star -->
+  <section class="hero wrap">
+    <div class="hero-top">
+      <span class="kicker">&lt;blog + portfolio /&gt; by toni almagro</span>
+      <HeroLogo />
+    </div>
+    <div class="hero-grid">
+      <div class="intro">
+        <p class="lede">
+          Tips and pills about <span class="hl">data storytelling</span>, visualization and building with AI.
+          Written by a data scientist who'd rather show you one good chart than ten mediocre ones.
+        </p>
+        <div class="ctas">
+          <a class="btn" href="/blog/">read the blog <span class="arrow">→</span></a>
+          <a class="btn ghost" href="/portfolio/">see my work <span class="arrow">→</span></a>
+        </div>
+        <ul class="facts mono">
+          <li><span>now</span> Senior Staff Data Scientist · TomTom</li>
+          <li><span>also</span> Co-Program Director · MS Data Science, AUG</li>
+          <li><span>before</span> PhD, creative writing, improv</li>
+        </ul>
+      </div>
+      <Declutter data={cats} />
+    </div>
+  </section>
+
+  <!-- MARQUEE of logo variants -->
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      {[0, 1, 2, 3, 4, 0, 1, 2, 3, 4].map((v) => <Logo kind="wordmark" variant={v} height={46} />)}
+    </div>
+  </div>
+
+  <!-- LATEST -->
+  <section class="section wrap">
+    <div class="section-head">
+      <div>
+        <span class="kicker">// latest stories</span>
+        <h2>Fresh from the blog</h2>
+      </div>
+      <a class="link-more" href="/blog/">all {posts.length} posts →</a>
+    </div>
+    {latest && <PostCard post={latest} big />}
+    <div class="grid3">
+      {rest.slice(0, 6).map((p) => <PostCard post={p} />)}
+    </div>
+  </section>
+
+  <!-- TOPICS -->
+  <section class="topics wrap reveal">
+    <span class="kicker">// pick a topic</span>
+    <div class="chips">
+      {cats.map(([c, n]) => <a class="chip" href={`/blog/?topic=${slugify(c)}`}>{c}<span class="n">{n}</span></a>)}
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="section work">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">// selected work</span>
+          <h2>Data, products<br />&amp; classrooms</h2>
+        </div>
+        <a class="link-more" href="/portfolio/">full portfolio →</a>
+      </div>
+      <div class="grid3">
+        {projects.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ICON / CLOSER -->
+  <section class="closer wrap reveal">
+    <a href="/blog/" class="big-icon" aria-label="Read the blog"><Logo kind="icon" height={180} /></a>
+    <div>
+      <h2>Less data.<br /><span class="hl">More stories.</span></h2>
+      <p class="mute">New posts by RSS. No newsletter, no tracking, no pop-ups.</p>
+      <a class="btn" href="/rss.xml">subscribe via rss <span class="arrow">→</span></a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-top: clamp(1.5rem, 4vw, 3rem); }
+  .hero-top { max-width: 900px; }
+  .hero-top .kicker { margin-bottom: 1.25rem; }
+  /* the designer's canvas has built-in margins: pull it flush with the text column */
+  .hero-top :global(.hero-logo) { margin-left: -5.5%; width: 105.5%; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; margin-top: clamp(1.5rem, 4vw, 3rem); }
+  .lede { font-size: clamp(1.2rem, 1.8vw, 1.45rem); line-height: 1.5; margin: 0; color: var(--ink-2); max-width: 34ch; }
+  .ctas { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.75rem; }
+  .facts { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 0.45rem; font-size: 0.8rem; color: var(--ink-2); }
+  .facts li { display: grid; grid-template-columns: 4.5rem 1fr; }
+  .facts span { color: var(--hl-ink); font-weight: 600; }
+
+  .marquee { overflow: hidden; border-block: 2px solid var(--ink); margin-top: clamp(3rem, 7vw, 5rem); padding-block: 1.1rem; background: var(--ink); color: var(--paper); }
+  .track { display: flex; gap: 4rem; width: max-content; animation: slide 40s linear infinite; }
+  .marquee:hover .track { animation-play-state: paused; }
+  .marquee :global(.ldms-word .g) { fill: var(--hl); }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 1.25rem; }
+  .topics { padding-bottom: 1rem; }
+  .work { background: var(--paper-2); border-block: 1px solid var(--line); margin-top: clamp(3rem, 6vw, 5rem); }
+
+  .closer { display: grid; grid-template-columns: auto 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; padding-block: clamp(4rem, 9vw, 7rem); }
+  .big-icon { color: var(--ink); display: block; padding: 2.5rem; border: 2px solid var(--ink); border-radius: 28px; background: var(--card); box-shadow: 10px 10px 0 var(--hl); transition: transform 0.2s; }
+  .big-icon:hover { transform: rotate(-3deg); }
+  .closer h2 { font-size: clamp(2.4rem, 6vw, 4.5rem); margin-bottom: 1rem; }
+  .closer p { margin: 0 0 1.5rem; }
+
+  @media (max-width: 960px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .grid3 { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .grid3 { grid-template-columns: 1fr; }
+    .closer { grid-template-columns: 1fr; }
+    .big-icon { justify-self: start; padding: 1.5rem; }
+    .big-icon :global(svg) { height: 110px; width: auto; }
+  }
+</style>

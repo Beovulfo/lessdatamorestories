@@ -1,0 +1,43 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'portfolio'> }
+const { project } = Astro.props;
+const { title, org, sector, summary, skills, current } = project.data;
+const glyph: Record<string, string> = {
+  Mobility: '<geo/>', Aviation: '<fly/>', Media: '<tv/>', Education: '<learn/>', 'AI engineering': '<agents/>', Research: '<phd/>',
+};
+---
+<article class="proj reveal" data-sector={sector}>
+  <a href={`/portfolio/${project.id}/`} class="hit" aria-label={title}></a>
+  <div class="row">
+    <span class="glyph mono">{glyph[sector]}</span>
+    {current && <span class="now mono">● now</span>}
+  </div>
+  <p class="org mono">{org}</p>
+  <h3>{title}</h3>
+  <p class="sum">{summary}</p>
+  <ul class="skills">
+    {skills.slice(0, 4).map((s) => <li class="mono">{s}</li>)}
+  </ul>
+  <span class="go mono">read case →</span>
+</article>
+
+<style>
+  .proj {
+    position: relative; display: flex; flex-direction: column; gap: 0.6rem;
+    background: var(--card); border: 1.5px solid var(--line); border-radius: var(--r);
+    padding: 1.4rem 1.4rem 1.2rem; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  }
+  .proj:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--hl); border-color: var(--ink); }
+  .hit { position: absolute; inset: 0; z-index: 2; }
+  .row { display: flex; justify-content: space-between; align-items: center; }
+  .glyph { font-size: 1.15rem; font-weight: 700; color: var(--ink); background: var(--paper-2); padding: 0.3rem 0.55rem; border-radius: 8px; }
+  .proj:hover .glyph { background: var(--hl); color: var(--on-hl); }
+  .now { font-size: 0.7rem; color: var(--hl-ink); font-weight: 700; }
+  .org { margin: 0.4rem 0 0; font-size: 0.75rem; color: var(--mute); }
+  h3 { font-size: 1.35rem; }
+  .sum { margin: 0; color: var(--ink-2); font-size: 1rem; }
+  .skills { list-style: none; padding: 0; margin: 0.3rem 0 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .skills li { font-size: 0.68rem; border: 1px solid var(--line); border-radius: 999px; padding: 0.15rem 0.5rem; color: var(--mute); }
+  .go { margin-top: auto; padding-top: 0.6rem; font-size: 0.78rem; font-weight: 700; }
+</style>

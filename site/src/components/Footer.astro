@@ -1,0 +1,52 @@
+---
+import Logo from './Logo.astro';
+import { SOCIAL, SITE } from '../consts';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap grid">
+    <div class="brand">
+      <a href="/" aria-label="Home"><Logo kind="wordmark" variant="random" height={64} /></a>
+      <p class="mute">{SITE.description}</p>
+    </div>
+    <nav aria-label="Footer" class="cols mono">
+      <div>
+        <span class="h">read</span>
+        <a href="/blog/">All posts</a>
+        <a href="/blog/#topics">Topics</a>
+        <a href="/rss.xml">RSS feed</a>
+      </div>
+      <div>
+        <span class="h">work</span>
+        <a href="/portfolio/">Portfolio</a>
+        <a href="/portfolio/#path">Path</a>
+      </div>
+      <div>
+        <span class="h">connect</span>
+        <a href={SOCIAL.linkedin} rel="me noopener" target="_blank">LinkedIn ↗</a>
+        <a href={SOCIAL.github} rel="me noopener" target="_blank">GitHub ↗</a>
+        <a href={SOCIAL.x} rel="me noopener" target="_blank">X / Twitter ↗</a>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap base mono mute">
+    <span>© {year} Toni Almagro</span>
+    <span>built with open source · <a href="https://astro.build" target="_blank" rel="noopener">astro</a> + <a href="https://pagefind.app" target="_blank" rel="noopener">pagefind</a> · logo by a human designer</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer { border-top: 1px solid var(--line); margin-top: 4rem; padding-top: 3.5rem; background: var(--paper-2); }
+  .grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; padding-bottom: 3rem; }
+  .brand a { color: var(--ink); display: inline-block; }
+  .brand p { max-width: 36ch; margin-top: 1.25rem; font-size: 1rem; }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; font-size: 0.875rem; }
+  .cols div { display: flex; flex-direction: column; gap: 0.55rem; }
+  .cols a { text-decoration: none; color: var(--ink-2); }
+  .cols a:hover { color: var(--hl-ink); }
+  .h { color: var(--mute); font-size: 0.75rem; margin-bottom: 0.3rem; }
+  .h::before { content: '// '; color: var(--hl-ink); }
+  .base { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-top: 1px solid var(--line); padding-block: 1.25rem 2rem; font-size: 0.75rem; }
+  .base a { color: inherit; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+</style>

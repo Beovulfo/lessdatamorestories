@@ -10,3 +10,8 @@ images/*
 *.pptx
 *.DS_Store
 *.pdf
+
+# website (Astro)
+site/node_modules/
+site/dist/
+site/.astro/

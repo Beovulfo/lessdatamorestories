@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lessdatamorestories.com/sitemap-index.xml
