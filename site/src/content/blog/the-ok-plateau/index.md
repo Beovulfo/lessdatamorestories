@@ -1,12 +1,12 @@
 ---
 title: "The OK plateau"
 description: "AI was summarising my meeting notes and I was happy. That was the problem. A short story about getting stuck at “good enough”, twice."
-pubDate: 2026-12-17
+pubDate: 2027-02-01
 categories: ["Writing"]
 tags: ["ai", "agents", "claude", "productivity"]
 cover: ./cover.png
 coverAlt: "A blackboard with 0 K written in chalk, underlined, with zero killed written below and a small chalk aeroplane"
-draft: true
+draft: false
 ---
 
 Once upon a time (like, a few months ago), I was very proud of myself. I was leading an initiative across my unit at work, and AI was writing my meeting minutes. Paste the notes, get a clean summary, update the wiki page. Done. Next meeting.
