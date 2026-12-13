@@ -1,7 +1,7 @@
 ---
 title: "Homework is dead, long live homework"
 description: "Every student has AI now. I didn't change my exercises. I changed what I expect: go one step further, go deeper, try five approaches instead of one."
-pubDate: 2027-01-14
+pubDate: 2027-01-07
 categories: ["Data science"]
 tags: ["ai", "teaching", "learning"]
 cover: ./cover.png
@@ -29,6 +29,8 @@ I didn't throw my exercises away. I changed the **expectation**. The question ca
 AI makes the first answer cheap. So the first answer is no longer the work. The work is everything after it: comparing, questioning, choosing. That's exactly the part AI can't do for you, and exactly the part your future job will pay for.
 
 It also fixes the [average answer problem](/blog/no-spoilers-please/). When ten students hand in one model each, they all look the same. When each of them compares five, every story is different.
+
+This is part 4 of five posts on **learning with AI**. Next up: the checklist to tick before you hand anything in.
 
 ### So what?
 

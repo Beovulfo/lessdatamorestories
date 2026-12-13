@@ -41,7 +41,7 @@ Try first. Then, when you get stuck, steal this prompt:
 
 Too lazy to type that every time? Fair. Turn on **Learning mode** in Claude or **Study mode** in ChatGPT, and they will do it for you.
 
-This is part 2 of four posts on **learning with AI**. Next up: how to make AI quiz you, so the knowledge actually sticks.
+This is part 2 of five posts on **learning with AI**. Next up: how to make AI quiz you, so the knowledge actually sticks.
 
 ### So what?
 
