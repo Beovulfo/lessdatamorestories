@@ -15,9 +15,9 @@ const items: Item[] = [
   ...MILESTONES.map((m) => ({ id: m.id, kind: 'milestone', anchor: m.year - 0.001, start: m.year, end: m.year, title: m.title, sub: '', when: m.when, line: m.line, link: m.link, linkLabel: m.linkLabel, h: 96 })),
 ].sort((a, b) => b.anchor - a.anchor || LANES.indexOf(a.kind.replace(/^./, (c) => c.toUpperCase()) as any) - LANES.indexOf(b.kind.replace(/^./, (c) => c.toUpperCase()) as any));
 const KIND: Record<string, string> = { industry: 'experience', research: 'research', teaching: 'teaching', education: 'education', milestone: 'milestone' };
-const rail = (y: number) => ((NOW - y) / (NOW - FROM)) * 100; // 0% = now (top), 100% = 2005
 const laneX: Record<string, number> = { industry: 0, research: 1, teaching: 2, education: 3 };
 const fmtY = (y: number) => String(Math.floor(y));
+const YEARS = Array.from({ length: 2027 - FROM + 1 }, (_, k) => FROM + k);
 ---
 <div class="cw-top">
   <div class="chips filt" role="group" aria-label="Filter the path">
@@ -31,16 +31,19 @@ const fmtY = (y: number) => String(Math.floor(y));
     <p class="kind mono" data-panel="kind">experience</p>
     <p class="years" data-panel="years">2022 → now</p>
     <p class="org" data-panel="org">TomTom</p>
-    <div class="rail" aria-label="Timeline overview: click to jump">
-      <span class="ry mono" style="top:0">now</span>
-      {[2020, 2015, 2010, 2005].map((y) => <span class="ry mono" style={`top:${rail(y)}%`}>{y}</span>)}
-      {items.filter((i) => i.kind !== 'milestone').map((i) => (
-        <button type="button" class={`rs k-${i.kind}`} data-go={i.id} aria-label={`${i.title}, ${i.when}`}
-          style={`top:${rail(i.end)}%;height:${Math.max(rail(i.start) - rail(i.end), 1.2)}%;left:calc(2.6rem + ${laneX[i.kind]} * 22px)`} />
-      ))}
-      {items.filter((i) => i.kind === 'milestone').map((i) => (
-        <button type="button" class="rm" data-go={i.id} aria-label={i.title} style={`top:${rail(i.start)}%`}>✦</button>
-      ))}
+    <div class="tl" aria-label="Timeline: moves as you scroll the wheel; click to jump">
+      <div class="tl-strip">
+        {YEARS.map((y) => <span class="tk" data-yr={y} style={`--p:${y - FROM}`}><b class="mono">{y}</b></span>)}
+        {items.filter((i) => i.kind !== 'milestone').map((i) => (
+          <button type="button" class={`rs k-${i.kind}`} data-go={i.id} aria-label={`${i.title}, ${i.when}`}
+            style={`--a:${i.start - FROM};--b:${i.end - FROM};--l:${laneX[i.kind]}`} />
+        ))}
+        {items.filter((i) => i.kind === 'milestone').map((i) => (
+          <button type="button" class="rm" data-go={i.id} aria-label={i.title} style={`--p:${i.start - FROM}`}>✦</button>
+        ))}
+      </div>
+      <i class="tl-play" aria-hidden="true"></i>
+      <span class="tl-now mono" aria-hidden="true">2026</span>
     </div>
     <div class="legend mono">
       <span><i class="sw k-industry"></i>experience</span><span><i class="sw k-research"></i>research</span>
@@ -52,7 +55,7 @@ const fmtY = (y: number) => String(Math.floor(y));
   <div class="wheel" tabindex="0" aria-label="Career wheel. Scroll or use the arrow keys.">
     <div class="pad"></div>
     {items.map((i) => (
-      <article class={`it k-${i.kind}${i.live ? ' live' : ''}`} data-id={i.id} data-kind={KIND[i.kind]}
+      <article class={`it k-${i.kind}${i.live ? ' live' : ''}`} data-id={i.id} data-y={((i.start + i.end) / 2).toFixed(3)} data-kind={KIND[i.kind]}
         data-years={i.kind === 'milestone' ? i.when : `${fmtY(i.start)} → ${i.live ? 'now' : fmtY(i.end)}`} data-org={i.title} style={`--h:${i.h}px`}>
         {i.kind === 'milestone' ? (
           <div class="ms"><b class="star">✦</b><div><p class="when mono">{i.when}</p><h3>{i.title}</h3><p class="line">{i.line}</p>{i.link && <a class="lk mono" href={i.link} target="_blank" rel="noopener">{i.linkLabel} ↗</a>}</div></div>
@@ -80,6 +83,32 @@ const fmtY = (y: number) => String(Math.floor(y));
     const its = [...cw.querySelectorAll<HTMLElement>('.it')];
     const set = (k: string, v: string) => { const el = cw.querySelector(`[data-panel=${k}]`); if (el) el.textContent = v; };
     let active = -1, raf = 0;
+    const tl = cw.querySelector<HTMLElement>('.tl')!;
+    const strip = cw.querySelector<HTMLElement>('.tl-strip')!;
+    const nowEl = cw.querySelector<HTMLElement>('.tl-now')!;
+    const ticks = [...cw.querySelectorAll<HTMLElement>('.tk')];
+    const FROM = 2005, SPAN = 2027 - 2005;
+    let lastYr = '';
+    const moveTime = (mid: number) => {
+      const vis = its.filter((x) => !x.hidden);
+      const cs = vis.map((x) => { const b = x.getBoundingClientRect(); return b.top + b.height / 2; });
+      let y = Number(vis[0]?.dataset.y ?? 2026);
+      for (let k = 0; k < vis.length; k++) {
+        if (cs[k] >= mid) {
+          if (k === 0) { y = Number(vis[0].dataset.y); break; }
+          const t = (mid - cs[k - 1]) / (cs[k] - cs[k - 1]);
+          y = Number(vis[k - 1].dataset.y) + (Number(vis[k].dataset.y) - Number(vis[k - 1].dataset.y)) * t; break;
+        }
+        y = Number(vis[k].dataset.y);
+      }
+      const vert = !matchMedia('(max-width: 860px)').matches;
+      const len = vert ? strip.offsetHeight : strip.offsetWidth;
+      const pos = vert ? (1 - (y - FROM) / SPAN) * len : ((y - FROM) / SPAN) * len;
+      const box = vert ? tl.clientHeight : tl.clientWidth;
+      strip.style.transform = vert ? `translateY(${box / 2 - pos}px)` : `translateX(${box / 2 - pos}px)`;
+      const yr = String(Math.min(2026, Math.floor(y)));
+      if (yr !== lastYr) { lastYr = yr; nowEl.textContent = yr; ticks.forEach((t) => t.classList.toggle('cur', t.dataset.yr === yr)); }
+    };
     const update = () => {
       raf = 0;
       const r = wheel.getBoundingClientRect(), mid = r.top + r.height / 2;
@@ -93,6 +122,7 @@ const fmtY = (y: number) => String(Math.floor(y));
         el.style.setProperty('--ry', `${Math.max(-35, Math.min(35, d * 50))}deg`);
         if (a < bestD) { bestD = a; best = i; }
       });
+      moveTime(mid);
       if (best !== active) {
         active = best; const el = its[best];
         its.forEach((x, i) => x.classList.toggle('on', i === best));
@@ -144,12 +174,19 @@ const fmtY = (y: number) => String(Math.floor(y));
   .cw.is-ms .org { font-family: var(--f-mono); font-size: 0.85rem; color: var(--mute); }
   .years { margin: 0.3rem 0 0; font: 700 clamp(2rem, 4.2vw, 3.1rem)/1 var(--f-display); letter-spacing: -0.06em; }
   .org { margin: 0.5rem 0 1rem; font-weight: 600; color: var(--ink-2); min-height: 2.6em; }
-  .rail { position: relative; flex: 1; min-height: 260px; margin: 0.5rem 0 1rem; border-left: 2px solid var(--ink); margin-left: 2.2rem; }
-  .ry { position: absolute; left: -2.6rem; transform: translateY(-50%); font-size: 0.66rem; color: var(--mute); }
-  .rs { position: absolute; width: 16px; padding: 0; border-radius: 4px; cursor: pointer; transform: translateX(-2.3rem); transition: transform 0.2s, box-shadow 0.2s; }
+  /* moving time ruler: vertical on desktop, horizontal on phones */
+  .tl { --px: 58px; position: relative; flex: 1; min-height: 300px; margin: 0.4rem 0 1rem; overflow: hidden; border-radius: 12px; background: var(--paper-2);
+    -webkit-mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent); }
+  .tl-strip { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--px) * 22); transition: transform 0.18s ease-out; will-change: transform; }
+  .tk { position: absolute; left: 0; right: 0; top: calc((22 - var(--p)) * var(--px)); border-top: 1px solid var(--line); }
+  .tk b { position: absolute; left: 0.7rem; top: -0.6em; font-size: 0.78rem; font-weight: 600; color: var(--mute); background: var(--paper-2); padding: 0 0.3rem; transition: color 0.2s, font-size 0.2s; }
+  .tk.cur b { color: var(--ink); font-size: 1rem; }
+  .rs { position: absolute; left: calc(4.6rem + var(--l) * 26px); width: 18px; top: calc((22 - var(--b)) * var(--px)); height: max(8px, calc((var(--b) - var(--a)) * var(--px))); padding: 0; border-radius: 5px; cursor: pointer; }
   .rs.on, .rs:hover { box-shadow: 0 0 0 3px var(--hl); }
-  .rm { position: absolute; left: -0.62rem; transform: translateY(-50%); background: none; border: 0; padding: 0; color: var(--hl); font-size: 1rem; line-height: 1; cursor: pointer; }
-  .rm.on { transform: translateY(-50%) scale(1.5); }
+  .rm { position: absolute; right: 1rem; top: calc((22 - var(--p)) * var(--px)); transform: translateY(-50%); background: none; border: 0; padding: 0; color: var(--hl); font-size: 1.1rem; line-height: 1; cursor: pointer; transition: transform 0.2s; }
+  .rm.on { transform: translateY(-50%) scale(1.7); }
+  .tl-play { position: absolute; left: 0; right: 0; top: 50%; border-top: 2px solid var(--hl); pointer-events: none; }
+  .tl-now { position: absolute; right: 0.6rem; top: 50%; transform: translateY(-50%); background: var(--hl); color: var(--on-hl); font-weight: 700; font-size: 0.85rem; padding: 0.15rem 0.5rem; border-radius: 999px; pointer-events: none; }
   .legend { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; font-size: 0.68rem; color: var(--mute); }
   .legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
   .sw { display: inline-block; width: 14px; height: 10px; border-radius: 3px; }
@@ -187,8 +224,18 @@ const fmtY = (y: number) => String(Math.floor(y));
 
   @media (max-width: 860px) {
     .cw { grid-template-columns: 1fr; }
+    .tl { --px: 40px; flex: none; min-height: 0; height: 84px; margin: 0.2rem 0 0.8rem;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
+    .tl-strip { top: 0; bottom: 0; left: 0; right: auto; height: auto; width: calc(var(--px) * 22); }
+    .tk { top: 0; bottom: 0; right: auto; left: calc(var(--p) * var(--px)); border-top: 0; border-left: 1px solid var(--line); }
+    .tk b { left: 0.25rem; top: 0.3rem; font-size: 0.7rem; padding: 0; }
+    .tk.cur b { font-size: 0.8rem; }
+    .rs { top: calc(1.9rem + var(--l) * 11px); height: 8px; left: calc(var(--a) * var(--px)); width: max(8px, calc((var(--b) - var(--a)) * var(--px))); }
+    .rm { right: auto; top: auto; bottom: 0.25rem; left: calc(var(--p) * var(--px)); transform: translateX(-50%); font-size: 0.9rem; }
+    .rm.on { transform: translateX(-50%) scale(1.6); }
+    .tl-play { top: 0; bottom: 0; right: auto; left: 50%; border-top: 0; border-left: 2px solid var(--hl); }
+    .tl-now { top: auto; bottom: 0.3rem; right: auto; left: 50%; transform: translateX(-50%); font-size: 0.72rem; }
     .panel { min-height: 0; padding: 1rem 1.1rem; box-shadow: 5px 5px 0 var(--ink); }
-    .rail { display: none; }
     .years { font-size: 2.1rem; }
     .org { min-height: 0; margin-bottom: 0.6rem; }
     .wheel { height: 72vh; }
