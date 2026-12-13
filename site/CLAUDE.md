@@ -16,6 +16,9 @@ Astro static site: Toni Almagro's **blog + portfolio**. No services pages, ever.
 ## Path (/path/)
 - Timeline data: `src/data/path.ts` (chapters + milestones). Click-through details: `src/data/details.ts` (public facts only). Logos: `public/logos/`, mapped in `src/components/CareerWheel.astro`.
 
+## Scheduling posts
+- Set `draft: false` and a future `pubDate`: the post stays hidden until the daily scheduled deploy (05:17 UTC) on or after that date.
+
 ## Design rules
 - Black & white from the designer's logo + ONE highlight colour (`--hl`). Don't add other colours.
 - Headings: Roboto Mono 700, tight tracking. Body: Source Serif 4. UI labels: mono, lowercase, `<tag />` style.
