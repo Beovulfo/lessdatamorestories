@@ -29,7 +29,7 @@ My new deal with my agents is simple:
 
 The work moved. Less time reading at the end, more time thinking at the start. And thinking at the start is the part I actually enjoy.
 
-The surprise? I'm faster, and I trust the result *more*, not less. Before, I was skimming walls of text and hoping. Now the harness proves that what I defined at the start actually happens.
+The surprise? I trust the result *more*, not less. Before, I was skimming walls of text and hoping. Now the harness proves that what I defined at the start actually happens. And trust is what makes you fast: when you trust the proof, you don't need to read the novel.
 
 ### It works for analysis too
 
