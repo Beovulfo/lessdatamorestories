@@ -13,7 +13,7 @@ export interface Step {
 }
 
 export const LANES: Lane[] = ['Industry', 'Research', 'Teaching', 'Education'];
-export const FROM = 2005;
+export const FROM = 2003;
 export const TO = 2027;
 
 export const PATH: Step[] = [
@@ -38,6 +38,8 @@ export const PATH: Step[] = [
 
   { id: 'upv', short: 'Aerospace Eng.', lane: 'Education', org: 'Universitat Politècnica de València', mono: 'UPV', role: 'BSc + MSc Aerospace Engineering', start: 2005.67, end: 2010.67, dates: 'Sep 2005 – Sep 2010', weight: 2,
     line: 'Aerospace engineering: aircraft, structures, fluids, and a lot of maths.' },
+  { id: 'uv-physics', short: 'Physics', lane: 'Education', org: 'Universitat de València', mono: 'UV', role: 'Physics (two years)', start: 2003.67, end: 2005.67, dates: '2003 – 2005', weight: 1,
+    line: 'Two years of physics before switching to aerospace engineering.' },
   { id: 'uiuc', short: 'UIUC (USA)', lane: 'Education', org: 'University of Illinois Urbana-Champaign', mono: 'UIUC', role: 'M.Sc. in Aerospace Engineering (USA), grade A', start: 2009.4, end: 2009.9, dates: '2009', weight: 1,
     line: 'My final semester, in the USA: a master’s in aerospace engineering, graded A.' },
   { id: 'uc3m-msc', short: 'MSc · UC3M', lane: 'Education', org: 'Universidad Carlos III de Madrid', mono: 'UC3M', role: 'MSc Industrial Engineering', start: 2012.67, end: 2013.55, dates: 'Sep 2012 – Jul 2013', weight: 1,
@@ -54,7 +56,7 @@ export const MILESTONES: Milestone[] = [
   { id: 'dasca', year: 2025.67, when: 'Sep 2025', title: 'Principal Data Scientist certification (DASCA)', line: 'Certified Principal Data Scientist (PDS) by the Data Science Council of America.' },
   { id: 'promo-tt', year: 2025.2, when: 'Mar 2025', title: 'Promoted to Senior Staff Engineer at TomTom', line: 'Senior manager level, as part of the Advanced Analytics leadership team.' },
   { id: 'pilot', year: 2025.1, when: '2025', title: 'Led TomTom’s AI coding agents pilot', line: 'Built the use cases, measured the impact and made the case to leadership, which backed rolling out AI coding agents across engineering.' },
-  { id: 'podcast', year: 2020.5, when: '2020', title: 'Guest on the Data Ex Machina podcast', line: 'Talking data science, careers and storytelling.' },
+  { id: 'podcast', year: 2020.5, when: '2020', title: 'Co-created and hosted the Data Ex Machina podcast', line: 'We started our own data science podcast during the pandemic, and I hosted it.' },
   { id: 'promo-am', year: 2019.5, when: '2019', title: 'Promoted to Senior Data Scientist at Amadeus', line: 'From Senior Data Engineer, as my work moved into client-facing analytics and ML design.' },
   { id: 'pci', year: 2019.0, when: '2019', title: 'Paper in the Proceedings of the Combustion Institute', line: '“Effects of differential diffusion on nonpremixed-flame temperature”, with O. Flores, M. Vera, A. Liñán, A. L. Sánchez and F. A. Williams.' },
   { id: 'cumlaude', year: 2017.96, when: 'Dec 2017', title: 'PhD, cum laude', line: 'Doctorate in Fluid Mechanics at Universidad Carlos III de Madrid, awarded cum laude.' },
@@ -62,4 +64,5 @@ export const MILESTONES: Milestone[] = [
   { id: 'etc', year: 2015.65, when: 'Aug 2015', title: 'Talk at the European Turbulence Conference', line: 'Presented my PhD research in Delft, one of several international conferences.' },
   { id: 'bancaja', year: 2010.72, when: '2010', title: 'Bancaja prize for the best master’s thesis', line: 'For my research at Comet Ingeniería on composite bondings, before I even had my degree.' },
   { id: 'fyi', year: 2009.46, when: 'Jun 2009', title: 'Airbus Fly Your Ideas: finalist', line: 'Finalist with the UPV “Big Bang Team” and a windowless cabin concept for a greener aircraft, presented at the Paris Air Show.' },
+  { id: 'esa', year: 2005.4, when: '2005', title: 'ESA SUCCESS student contest: finalist', line: 'In my second year of physics, our team reached the final of the European Space Agency’s SUCCESS contest, with a trip to the Netherlands for the final.' },
 ];
