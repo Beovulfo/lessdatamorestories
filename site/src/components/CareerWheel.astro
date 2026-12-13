@@ -100,18 +100,25 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
       PX = parseFloat(getComputedStyle(wrap).getPropertyValue('--px')) || 120;
       const vis = cards.filter((c) => !c.hidden);
       // natural height of each card, then its time-true box (never shorter than its content)
+      const allMode = wrap.dataset.filter === 'all';
+      wrap.classList.toggle('multi', allMode);
+      // every box is exactly as tall as its dates; content that doesn't fit is trimmed to the headline
       const boxes = vis.map((c) => {
-        c.style.height = 'auto'; c.classList.remove('short', 'narrow');
-        if (wrap.dataset.filter === 'all') { c.classList.add('narrow'); c.style.width = 'calc(33.3% - 6px)'; } else c.style.width = '100%';
-        const s = Number(c.dataset.start), e = Number(c.dataset.end), span = (e - s) * PX - GAP;
-        if (c.offsetHeight > span + 2 && !c.classList.contains('open')) c.classList.add('short'); // short stints: headline only
-        const top = yOf(e) + GAP / 2, h = Math.max(span, c.offsetHeight);
-        return { c, top, h };
+        c.style.height = 'auto'; c.classList.remove('short', 'shorter', 'narrow', 'spill');
+        if (allMode) { c.classList.add('narrow'); c.style.width = 'calc(33.3% - 6px)'; } else c.style.width = '100%';
+        const s = Number(c.dataset.start), e = Number(c.dataset.end), span = Math.max(30, (e - s) * PX - GAP);
+        if (c.classList.contains('open')) { if (c.offsetHeight > span + 2) c.classList.add('spill'); } // opened highlights float over, never push
+        else {
+          if (c.offsetHeight > span + 2) c.classList.add('short');
+          if (c.offsetHeight > span + 2) c.classList.add('shorter');
+        }
+        return { c, top: yOf(e) + GAP / 2, h: span };
       });
       // 'all' = one column per kind; inside a column, overlapping chapters share it side by side
       const all = wrap.dataset.filter === 'all';
       const COLS = ['industry', 'teaching', 'education'];
       let multi = all;
+      const boxesForBottom = boxes;
       const place = (list: typeof boxes, x0: number, w: number) => {
         list.sort((a, b) => a.top - b.top);
         const groups: typeof boxes[] = []; let gEnd = -Infinity;
@@ -127,7 +134,7 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
           g.forEach((b) => {
             const k = lane.get(b.c)!;
             b.c.classList.toggle('narrow', all || n > 1); b.c.classList.toggle('tiny', all && n > 1);
-            b.c.style.top = b.top + 'px'; b.c.style.height = b.h + 'px';
+            b.c.style.top = b.top + 'px'; b.c.style.height = b.c.classList.contains('spill') ? 'auto' : b.h + 'px'; b.c.style.minHeight = b.h + 'px';
             b.c.style.left = `calc(${x0 + (k * w) / n}% + 3px)`; b.c.style.width = `calc(${w / n}% - 6px)`;
           });
         });
@@ -246,7 +253,10 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
   .narrow h3 { font-size: 0.95rem; }
   .narrow .sub { font-size: 0.72rem; }
   @media (max-width: 760px) { .multi .narrow .ico, .multi .narrow .wins, .multi .narrow .more, .multi .narrow .sub, .multi .narrow .meta, .multi .narrow h3 { display: none; } .multi .narrow .abbr { display: block; font-size: 0.68rem; line-height: 1.2; overflow-wrap: normal; } .multi .tiny .abbr { writing-mode: vertical-rl; } .multi .narrow { padding: 0.4rem; border-left-width: 4px; } }
-  .short .sub, .short .more, .narrow.short .ico { display: none; }
+  .short .sub, .short .more, .short .ico { display: none; }
+  .shorter .meta { display: none; }
+  .card { overflow: clip; }
+  .card.spill { overflow: visible; z-index: 3; box-shadow: 6px 6px 0 var(--hl), 0 12px 30px rgba(0,0,0,0.18); }
   .abbr { display: none; }
   .tiny h3, .tiny .meta, .tiny .ico, .tiny .sub, .tiny .more { display: none; }
   .tiny .abbr { display: block; font-size: 0.75rem; }
