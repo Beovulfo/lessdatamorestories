@@ -21,8 +21,10 @@ const extra = more.map((s) => bySlug.get(s)).filter((p) => p !== undefined);
     <span class="kicker">&lt;start here /&gt;</span>
     <h1>New here? Read these <span class="hl">three</span> first.</h1>
     <p class="lede">
-      This blog is about one idea: show less data and tell a clearer story. These three posts are the shortest way in.
-      Each one takes a couple of minutes.
+      This blog is about one idea: show less data and tell a clearer story. Not to make prettier charts, but to
+      <strong>convince people and move them to act</strong>. A data story that changes nothing is just a nice picture.
+    </p>
+    <p class="lede">These three posts are the shortest way in. Each one takes a couple of minutes.
     </p>
   </section>
 
@@ -51,6 +53,7 @@ const extra = more.map((s) => bySlug.get(s)).filter((p) => p !== undefined);
   .head { padding-block: clamp(2.5rem, 6vw, 4.5rem) 1.5rem; max-width: 900px; }
   h1 { font-size: clamp(2.4rem, 6.5vw, 4.6rem); }
   .lede { font-size: 1.2rem; color: var(--ink-2); max-width: 55ch; margin: 1.25rem 0 0; }
+  .lede strong { color: var(--ink); background: linear-gradient(transparent 70%, var(--hl) 70%, var(--hl) 96%, transparent 96%); }
   .steps { display: grid; gap: 1.5rem; margin-top: 2rem; }
   .step { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(1.25rem, 4vw, 3rem); align-items: center; padding: 1.5rem 0; border-top: 2px solid var(--ink); }
   .num { font-size: clamp(3rem, 8vw, 5.5rem); font-weight: 700; line-height: 1; color: var(--hl); letter-spacing: -0.06em; display: block; }
