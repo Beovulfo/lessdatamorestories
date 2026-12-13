@@ -4,7 +4,7 @@
  * The same code renders on the server (t = 0) and animates in the browser.
  * Colours come from CSS classes (theme-aware): .ink .mute .line .hl .grid .r0-.r4 (rainbow "before" colours).
  */
-export type Kind = 'pie' | 'axis' | 'line' | 'sowhat' | 'dates';
+export type Kind = 'pie' | 'axis' | 'line' | 'sowhat' | 'dates' | 'count';
 export const W = 520;
 export const H = 320;
 
@@ -185,7 +185,33 @@ function dates(t: number) {
   return out;
 }
 
+/* ---------- 6. count rows -> count distinct (real EMT Madrid open data) ---------- */
+function count(t: number) {
+  let out = titles(t, 'How many buses does EMT Madrid run? (2025)', '<tspan class="em">2,210</tspan> buses, not 3,856: one bus, many rows',
+    'quick AI answer: count the rows of the fleet file', 'EMT fleet history, open data · official figure ≈ 2,215');
+  const x0 = 170, maxW = 300, bh = 38, scale = maxW / 3856;
+  const a = seg(t, 0.3, 1);
+  // the rows bar: bold at first, then greys out
+  const y1 = lerp(150, 100, a);
+  out += txt(x0 - 12, y1 + bh / 2 + 5, a < 0.5 ? 'buses in 2025' : 'rows in the file', 'lbl', 1, 'end');
+  out += `<rect x="${x0}" y="${f(y1)}" width="${f(3856 * scale)}" height="${bh}" rx="3" class="${a < 0.5 ? 'r0' : 'bar'}"/>`;
+  out += txt(x0 + 3856 * scale + 8, y1 + bh / 2 + 6, '3,856', a < 0.5 ? 'val' : 'val mute', 1);
+  // the distinct bar grows in
+  if (a > 0.01) {
+    const y2 = 168, w = 2210 * scale * a;
+    out += txt(x0 - 12, y2 + bh / 2 + 5, 'distinct buses', 'lbl em', a, 'end');
+    out += `<rect x="${x0}" y="${y2}" width="${f(w)}" height="${bh}" rx="3" class="hl"/>`;
+    out += txt(x0 + w + 8, y2 + bh / 2 + 6, '2,210', 'val em', a);
+    // official figure marker
+    const xo = x0 + 2215 * scale;
+    out += `<line x1="${f(xo)}" y1="88" x2="${f(xo)}" y2="230" style="stroke:var(--ink)" stroke-dasharray="4 4" stroke-width="1.5" opacity="${f(a)}"/>`;
+    out += txt(xo, 250, 'official ≈ 2,215', 'sub', a, 'middle');
+    out += txt(0, 300, 'same file · vehicle IDs repeat, so count each bus once', 'sub', seg(t, 0.7, 1));
+  }
+  return out;
+}
+
 export function draw(kind: Kind, t: number): string {
-  const body = kind === 'pie' ? pie(t) : kind === 'axis' ? axis(t) : kind === 'line' ? line(t) : kind === 'sowhat' ? sowhat(t) : dates(t);
+  const body = kind === 'count' ? count(t) : kind === 'pie' ? pie(t) : kind === 'axis' ? axis(t) : kind === 'line' ? line(t) : kind === 'sowhat' ? sowhat(t) : dates(t);
   return body;
 }

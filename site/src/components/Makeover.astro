@@ -3,7 +3,7 @@
  * Interactive before/after chart for blog posts (use in .mdx):
  *   import Makeover from '../../../components/Makeover.astro';
  *   <Makeover kind="axis" caption="Figure 1. …" />
- * kinds: pie | axis | line | sowhat | dates (chart speed dating)
+ * kinds: pie | axis | line | sowhat | dates (chart speed dating) | count (rows vs distinct)
  */
 import { draw, DATES, W, H, type Kind } from '../lib/makeovers';
 interface Props { kind: Kind; caption?: string; before?: string; after?: string; illustrative?: boolean }
@@ -107,6 +107,7 @@ const isDates = kind === 'dates';
   svg :global(.hl) { fill: var(--hl); }
   svg :global(.hlstroke) { stroke: var(--hl) !important; stroke-width: 4 !important; }
   svg :global(.bar) { fill: var(--line); }
+  svg :global(.val.mute) { fill: var(--mute); }
   svg :global(.dot) { fill: var(--mute); }
   svg :global(.slope) { stroke: var(--mute); stroke-width: 2; }
   svg :global(.heat) { fill: #2f6fdb; }

@@ -1,0 +1,44 @@
+---
+title: "Don't count on it"
+description: "A quick AI analysis said Madrid runs 3,856 buses. The real number is 2,210. A short story about learning with AI without switching your brain off."
+pubDate: 2026-12-22
+categories: ["Data science"]
+tags: ["ai", "learning", "teaching", "data quality"]
+cover: ./cover.png
+coverAlt: "The number 3,856 crossed out, with 2,210 written next to it in blue"
+draft: false
+---
+
+import Makeover from '../../../components/Makeover.astro';
+
+Once upon a time (like, last month), I was preparing a data storytelling workshop for the IE Sustainability Datathon. The challenge: help EMT, Madrid's bus company, reach zero emissions. So I did what every student would do first. I gave the public fleet file to an AI and asked a very innocent question:
+
+> Me: "How many buses does EMT run in 2025?"
+>
+> AI (confident, fast, polite): "3,856."
+
+Official figures say about **2,215**. Oops.
+
+### One bus, many rows
+
+The file has one row every time something about a bus changes. Same bus, new row. So counting rows gives you **ghost buses**. Count each vehicle once and you get **2,210**. Click the button and watch 1,646 buses disappear:
+
+<Makeover kind="count" before="rows" after="buses" illustrative={false} caption="Figure 1. Same file, same question. The only difference: someone checked." />
+
+The AI did the counting perfectly. It just counted the wrong thing. And noticing that a number *smells* wrong? That's still your job.
+
+### My one rule
+
+**You do the thinking. AI does what you ask, never the other way round.** For numbers, that means:
+
+- **Sniff test first.** Does it make sense? 3,856 buses for one city's network should make you raise an eyebrow.
+- **Ask how.** *"How did you count this?"* is the most underrated prompt in data science.
+- **Recompute the ones that matter** yourself, before they land on a slide.
+
+This is the first of three posts on **learning with AI**. Next week: why getting answers feels like learning, but isn't.
+
+### So what?
+
+Next time AI gives you a number, ask it one more question: *"How did you calculate this, and what in the data could make it wrong?"* Ten seconds. It saves you 1,646 imaginary buses.
+
+Now if you'll excuse me, I'm off to count the buses on my street. One at a time. 🚌

@@ -33,8 +33,8 @@ Whenever a post teaches how to do something better (a chart, a title, a prompt, 
 interactive before/after: the reader sees the bad version, clicks "fix it ✦" and watches it become the good one.
 Use it when it fits (about one post a month), not in story or opinion posts.
 - Component `src/components/Makeover.astro`, drawing code in `src/lib/makeovers.ts` (each `kind` = `draw(t)`, t 0 → 1).
-- Kinds: `pie`, `axis`, `line`, `sowhat`, `dates`. Add a new kind for a new idea: before = the common mistake,
-  after = grey + ONE orange highlight + a title that states the insight.
+- Kinds: `pie`, `axis`, `line`, `sowhat`, `dates`, `count`. Add a new kind for a new idea: before = the common mistake,
+  after = grey + ONE blue highlight (`--hl`) + a title that states the insight.
 - Posts using it are `.mdx`. Made-up numbers keep the "illustrative data" label.
 
 ## Deploy
