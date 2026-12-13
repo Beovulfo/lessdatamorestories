@@ -32,6 +32,8 @@ AI makes the first answer cheap. So the first answer is no longer the work. The 
 
 This isn't only about students. If you manage people, the same thing happens. A report that took a week now takes an afternoon with AI. Don't just say thanks and move on: raise the bar. Ask for three options instead of one, the risks of each, and a recommendation. The first draft is free now. The thinking is what you're paying for.
 
+AI is not only about doing things faster. If you cash in the speed every single time, you're getting the cheapest part of AI and leaving the best part on the table. Spend some of that saved time on doing it *better*.
+
 This is part 4 of five posts on **learning with AI**. Next up: the checklist to tick before you hand anything in.
 
 ### So what?
