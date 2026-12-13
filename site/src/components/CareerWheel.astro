@@ -18,7 +18,25 @@ const KIND: Record<string, string> = { industry: 'experience', research: 'resear
 const rail = (y: number) => ((NOW - y) / (NOW - FROM)) * 100; // 0% = now (top), 100% = 2005
 const laneX: Record<string, number> = { industry: 0, research: 1, teaching: 2, education: 3 };
 const fmtY = (y: number) => String(Math.floor(y));
+const HIGHLIGHTS = [
+  { go: 'aug', title: 'Co-director of an online MS in Data Science and AI', when: '2025 – now' },
+  { go: 'primevideo', title: 'Lead Data Scientist for Amazon Prime Video', when: '2021 – 2022' },
+  { go: 'amadeus', title: 'Led analytics for a major US airline at Amadeus', when: '2017 – 2021' },
+  ...MILESTONES.map((m) => ({ go: m.id, title: m.title, when: m.when })),
+];
 ---
+<div class="cw-top">
+  <div class="hl-wall" aria-label="Highlights">
+    {HIGHLIGHTS.map((m) => (
+      <button type="button" class="hw" data-go={m.go}><b class="star">✦</b><span class="hw-t">{m.title}</span><span class="hw-y mono">{m.when}</span></button>
+    ))}
+  </div>
+  <div class="chips filt" role="group" aria-label="Filter the path">
+    {[['all','all'],['industry','experience'],['research','research'],['teaching','teaching'],['education','education'],['milestone','✦ milestones']].map(([k, l]) => (
+      <button type="button" class="chip" data-filter={k} aria-pressed={k === 'all' ? 'true' : 'false'}>{l}</button>
+    ))}
+  </div>
+</div>
 <div class="cw">
   <aside class="panel">
     <p class="kind mono" data-panel="kind">experience</p>
@@ -82,6 +100,7 @@ const fmtY = (y: number) => String(Math.floor(y));
       const r = wheel.getBoundingClientRect(), mid = r.top + r.height / 2;
       let best = 0, bestD = Infinity;
       its.forEach((el, i) => {
+        if (el.hidden) return;
         const b = el.getBoundingClientRect(), d = (b.top + b.height / 2 - mid) / r.height;
         const a = Math.abs(d);
         el.style.setProperty('--s', String(1 - Math.min(0.14, a * 0.22)));
@@ -96,20 +115,47 @@ const fmtY = (y: number) => String(Math.floor(y));
         cw.querySelectorAll('[data-go]').forEach((b) => b.classList.toggle('on', (b as HTMLElement).dataset.go === el.dataset.id));
       }
     };
-    const go = (i: number) => { const el = its[Math.max(0, Math.min(its.length - 1, i))]; wheel.scrollTo({ top: el.offsetTop - wheel.clientHeight / 2 + el.offsetHeight / 2, behavior: 'smooth' }); };
+    const vis = () => its.filter((x) => !x.hidden);
+    const step = (d: number) => { const v = vis(); const cur = v.indexOf(its[active]); const n = v[Math.max(0, Math.min(v.length - 1, cur + d))]; if (n) go(its.indexOf(n)); };
+    const go = (i: number) => { const el = its[Math.max(0, Math.min(its.length - 1, i))]; if (!el || el.hidden) return; wheel.scrollTo({ top: el.offsetTop - wheel.clientHeight / 2 + el.offsetHeight / 2, behavior: 'smooth' }); };
     wheel.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
     addEventListener('resize', update);
     wheel.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); go(active + (e.key === 'ArrowDown' ? 1 : -1)); }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); step(e.key === 'ArrowDown' ? 1 : -1); }
     });
-    cw.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => go(active + Number(b.dataset.step))));
-    cw.querySelectorAll<HTMLElement>('[data-go]').forEach((b) => b.addEventListener('click', () => go(its.findIndex((x) => x.dataset.id === b.dataset.go))));
+    cw.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => step(Number(b.dataset.step))));
+    const top = cw.previousElementSibling as HTMLElement | null;
+    const filt = (k: string) => {
+      top?.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === k)));
+      its.forEach((el) => { el.hidden = k !== 'all' && !el.classList.contains('k-' + k); });
+      active = -1; wheel.scrollTop = 0;
+      const first = its.findIndex((el) => !el.hidden); requestAnimationFrame(() => { go(first); update(); });
+    };
+    top?.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((c) => c.addEventListener('click', () => filt(c.dataset.filter!)));
+    const jump = (id: string) => {
+      const i = its.findIndex((x) => x.dataset.id === id);
+      if (its[i]?.hidden) filt('all');
+      requestAnimationFrame(() => go(i));
+    };
+    cw.querySelectorAll<HTMLElement>('[data-go]').forEach((b) => b.addEventListener('click', () => jump(b.dataset.go!)));
+    top?.querySelectorAll<HTMLElement>('[data-go]').forEach((b) => b.addEventListener('click', () => { jump(b.dataset.go!); if (innerWidth < 860) wheel.scrollIntoView({ behavior: 'smooth', block: 'center' }); }));
     its.forEach((el, i) => el.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('a') && i !== active) go(i); }));
     update();
   });
 </script>
 
 <style>
+  .cw-top { margin-bottom: 1.6rem; }
+  .hl-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.8rem; margin-bottom: 1.2rem; }
+  .hw { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 0.7rem; align-items: center; text-align: left;
+    padding: 0.9rem 1rem; border: 2px solid var(--ink); border-radius: 14px; background: var(--card); color: var(--ink); cursor: pointer; font: inherit;
+    transition: transform 0.15s, box-shadow 0.15s; }
+  .hw:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--hl); }
+  .hw .star { grid-row: span 2; font-size: 1.6rem; }
+  .hw-t { font: 700 0.98rem/1.2 var(--f-display); letter-spacing: -0.03em; }
+  .hw-y { font-size: 0.7rem; color: var(--mute); margin-top: 0.15rem; }
+  .filt .chip { font-size: 0.78rem; }
+  .it[hidden] { display: none !important; }
   .cw { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: stretch; }
   .panel { position: relative; display: flex; flex-direction: column; border: 2px solid var(--ink); border-radius: 18px; padding: 1.4rem; background: var(--card); box-shadow: 8px 8px 0 var(--ink); min-height: 560px; }
   .kind { margin: 0; font-size: 0.78rem; color: var(--hl-ink); font-weight: 700; }
