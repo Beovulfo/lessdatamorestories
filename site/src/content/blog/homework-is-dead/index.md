@@ -1,35 +1,39 @@
 ---
 title: "Homework is dead, long live homework"
-description: "Every student has AI now. What changes in data science exercises and grading, and what stays the same."
+description: "Every student has AI now. I didn't change my exercises. I changed what I expect: go one step further, go deeper, try five approaches instead of one."
 pubDate: 2027-02-02
 categories: ["Data science"]
 tags: ["ai", "teaching", "learning"]
 cover: ./cover.png
 coverAlt: "A homework notebook wearing a small crown"
-draft: true
+draft: false
 ---
 
-> **[TONI: your story here.]** What are you changing in exercises or grading in your teaching? One concrete before and after from a course (no student names).
+Any student can now paste an exercise into AI and get a correct, average answer in seconds. So the old homework is dead: "build a model to predict churn" takes one prompt.
 
-Any student can now paste an exercise into AI and get a correct, average answer in seconds. So the old homework is dead. "Compute the mean of this column" tests nothing anymore.
+Long live homework.
 
-But homework isn't dead. It just has to ask for the part AI can't do for you.
+### Same exercise, new bar
 
-![Sketch comparing an old exercise, compute the churn rate, with a new one: here is an AI analysis of churn, find what is wrong and defend your recommendation.](./old-vs-new.png)
-*Figure 1. Old exercise vs new exercise.*
+I didn't throw my exercises away. I changed the **expectation**. The question can be exactly the same. What I ask for now is explicit: **go beyond it.**
 
-### What changes
+- **One step further.** You found the answer? Good. Now what does it mean, and what would you do next?
+- **Go deeper.** Pick the most surprising thing in the data and dig until you understand why.
+- **Five approaches instead of one.** Don't give me one model. Give me five different ones, compare them, and tell me which one you'd trust, and why.
 
-- **From answers to decisions.** Not "what is the churn rate?" but "what should the company do, and why?"
-- **From doing to checking.** Give students an AI-made analysis with mistakes in it. Their job: find them.
-- **From the file to the conversation.** A short oral defence: "walk me through this chart". Five minutes tells you more than ten pages.
+![Same churn exercise twice: the old expectation is one answer, the new expectation is one step further, one topic deeper, and five approaches compared.](./old-vs-new.png)
+*Figure 1. Same exercise, new expectation.*
 
-### What stays
+### Why it works
 
-Curiosity, judgement and being able to explain your work with no AI in the room. Those were always the point. AI just made it obvious.
+AI makes the first answer cheap. So the first answer is no longer the work. The work is everything after it: comparing, questioning, choosing. That's exactly the part AI can't do for you, and exactly the part your future job will pay for.
+
+It also fixes the [average answer problem](/blog/no-spoilers-please/). When ten students hand in one model each, they all look the same. When each of them compares five, every story is different.
 
 ### So what?
 
-If you teach: take one exercise and ask yourself "could AI do all of this in a minute?". If yes, change the question, not the rules.
+If you teach: keep your exercise. Raise the bar. Add one line: *"Now go one step further."*
 
-If you learn: do the homework anyway. The homework is not for me. It's for you. 📓
+If you learn: do it even when nobody asks. The time AI saves you is for going further, not for finishing earlier.
+
+Homework is dead. Long live (five times more) homework. 📓
