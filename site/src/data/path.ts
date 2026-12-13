@@ -26,8 +26,8 @@ export const PATH: Step[] = [
   { id: 'airnostrum', short: 'Air Nostrum', lane: 'Industry', org: 'Air Nostrum', mono: 'AN', role: 'Flight Operations Quality Assurance (FOQA) Coordinator', start: 2010.67, end: 2012.42, dates: 'Sep 2010 – Jun 2012', weight: 2,
     line: 'Flight data and safety statistics: kept the flight database, built the safety stats and automated the reporting to the board.', link: '/portfolio/air-nostrum-flight-safety/' },
 
-  { id: 'thesis', short: 'Thesis award', lane: 'Research', org: 'Master’s thesis', mono: 'FEM', role: 'Researcher · finite element method', start: 2010.0, end: 2010.7, dates: 'Jan – Sep 2010', weight: 1,
-    line: 'Nine months of research with the finite element method before finishing my degree. The thesis won an award.' },
+  { id: 'thesis', short: 'Comet · thesis', lane: 'Research', org: 'Comet Ingeniería', mono: 'CI', role: 'Research Engineer (internship) · master’s thesis', start: 2010.0, end: 2010.7, dates: 'Jan – Sep 2010', weight: 1,
+    line: 'Developed a new methodology for composite bondings with the finite element method. Won the Bancaja prize for the best master’s thesis, and a full-time job offer.' },
   { id: 'phd', short: 'PhD · UC3M', lane: 'Research', org: 'Universidad Carlos III de Madrid', mono: 'UC3M', role: 'PhD in Fluid Mechanics · doctoral researcher', start: 2012.42, end: 2017.95, dates: 'Jun 2012 – Dec 2017', weight: 3,
     line: 'Computational fluid mechanics on supercomputers, published in peer-reviewed journals.', link: '/portfolio/research-and-writing/' },
 
@@ -38,8 +38,8 @@ export const PATH: Step[] = [
 
   { id: 'upv', short: 'Aerospace Eng.', lane: 'Education', org: 'Universitat Politècnica de València', mono: 'UPV', role: 'BSc + MSc Aerospace Engineering', start: 2005.67, end: 2010.67, dates: 'Sep 2005 – Sep 2010', weight: 2,
     line: 'Aerospace engineering: aircraft, structures, fluids, and a lot of maths.' },
-  { id: 'uiuc', short: 'UIUC (USA)', lane: 'Education', org: 'University of Illinois Urbana-Champaign', mono: 'UIUC', role: 'Final semester abroad (USA)', start: 2009.4, end: 2009.9, dates: '2009', weight: 1,
-    line: 'My last semester of aerospace engineering, in the USA.' },
+  { id: 'uiuc', short: 'UIUC (USA)', lane: 'Education', org: 'University of Illinois Urbana-Champaign', mono: 'UIUC', role: 'M.Sc. in Aerospace Engineering (USA), grade A', start: 2009.4, end: 2009.9, dates: '2009', weight: 1,
+    line: 'My final semester, in the USA: a master’s in aerospace engineering, graded A.' },
   { id: 'uc3m-msc', short: 'MSc · UC3M', lane: 'Education', org: 'Universidad Carlos III de Madrid', mono: 'UC3M', role: 'MSc Industrial Engineering', start: 2012.67, end: 2013.55, dates: 'Sep 2012 – Jul 2013', weight: 1,
     line: 'A second master’s, alongside the first year of the PhD.' },
   { id: 'viu', short: 'Creative Writing', lane: 'Education', org: 'Universidad Internacional de Valencia', mono: 'VIU', role: 'Master’s in Creative Writing', start: 2017.9, end: 2018.75, dates: '2018', weight: 1,
@@ -53,6 +53,7 @@ export const MILESTONES: Milestone[] = [
   { id: 'dasca', year: 2025.4, when: '2025', title: 'Principal Data Scientist certification (DASCA)', line: 'Certified Principal Data Scientist (PDS) by the Data Science Council of America.' },
   { id: 'cumlaude', year: 2017.96, when: 'Dec 2017', title: 'PhD, cum laude', line: 'Doctorate in Fluid Mechanics at Universidad Carlos III de Madrid, awarded cum laude.' },
   { id: 'jfm', year: 2017.75, when: 'Oct 2017', title: 'Paper in the Journal of Fluid Mechanics', line: '“A numerical study of a variable-density low-speed turbulent mixing layer”, with M. García-Villalba and O. Flores.', link: 'https://doi.org/10.1017/jfm.2017.583', linkLabel: 'read the paper' },
-  { id: 'bancaja', year: 2010.72, when: '2010', title: 'Bancaja award for my master’s thesis', line: 'An award for my finite element method research, before I even had my degree.' },
+  { id: 'pci', year: 2019.0, when: '2019', title: 'Paper in the Proceedings of the Combustion Institute', line: '“Effects of differential diffusion on nonpremixed-flame temperature”, with O. Flores, M. Vera, A. Liñán, A. L. Sánchez and F. A. Williams.' },
+  { id: 'bancaja', year: 2010.72, when: '2010', title: 'Bancaja prize for the best master’s thesis', line: 'For my research at Comet Ingeniería on composite bondings, before I even had my degree.' },
   { id: 'fyi', year: 2009.46, when: 'Jun 2009', title: 'Airbus Fly Your Ideas: finalist', line: 'Finalist with the UPV “Big Bang Team” and a windowless cabin concept for a greener aircraft, presented at the Paris Air Show.' },
 ];
