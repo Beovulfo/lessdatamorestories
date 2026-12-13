@@ -18,19 +18,8 @@ const KIND: Record<string, string> = { industry: 'experience', research: 'resear
 const rail = (y: number) => ((NOW - y) / (NOW - FROM)) * 100; // 0% = now (top), 100% = 2005
 const laneX: Record<string, number> = { industry: 0, research: 1, teaching: 2, education: 3 };
 const fmtY = (y: number) => String(Math.floor(y));
-const HIGHLIGHTS = [
-  { go: 'aug', title: 'Co-director of an online MS in Data Science and AI', when: 'May 2025 – now' },
-  { go: 'primevideo', title: 'Lead Data Scientist for Amazon Prime Video', when: '2021 – 2022' },
-  { go: 'amadeus', title: 'Led the American Airlines choice-model project', when: '2017 – 2021' },
-  ...MILESTONES.map((m) => ({ go: m.id, title: m.title, when: m.when })),
-];
 ---
 <div class="cw-top">
-  <div class="hl-wall" aria-label="Highlights">
-    {HIGHLIGHTS.map((m) => (
-      <button type="button" class="hw" data-go={m.go}><b class="star">✦</b><span class="hw-t">{m.title}</span><span class="hw-y mono">{m.when}</span></button>
-    ))}
-  </div>
   <div class="chips filt" role="group" aria-label="Filter the path">
     {[['all','all'],['industry','experience'],['research','research'],['teaching','teaching'],['education','education'],['milestone','✦ milestones']].map(([k, l]) => (
       <button type="button" class="chip" data-filter={k} aria-pressed={k === 'all' ? 'true' : 'false'}>{l}</button>
@@ -57,10 +46,6 @@ const HIGHLIGHTS = [
       <span><i class="sw k-industry"></i>experience</span><span><i class="sw k-research"></i>research</span>
       <span><i class="sw k-teaching"></i>teaching</span><span><i class="sw k-education"></i>education</span>
       <span><b class="star">✦</b>milestone</span>
-    </div>
-    <div class="nav">
-      <button type="button" class="nb mono" data-step="-1" aria-label="Previous">↑ newer</button>
-      <button type="button" class="nb mono" data-step="1" aria-label="Next">older ↓</button>
     </div>
   </aside>
 
@@ -111,7 +96,11 @@ const HIGHLIGHTS = [
       if (best !== active) {
         active = best; const el = its[best];
         its.forEach((x, i) => x.classList.toggle('on', i === best));
-        set('kind', el.dataset.kind!); set('years', el.dataset.years!); set('org', el.dataset.org!);
+        const ms = el.dataset.kind === 'milestone';
+        set('kind', el.dataset.kind!);
+        set('years', ms ? el.dataset.org! : el.dataset.years!);
+        set('org', ms ? el.dataset.years! : el.dataset.org!);
+        cw.classList.toggle('is-ms', ms);
         cw.querySelectorAll('[data-go]').forEach((b) => b.classList.toggle('on', (b as HTMLElement).dataset.go === el.dataset.id));
       }
     };
@@ -123,7 +112,6 @@ const HIGHLIGHTS = [
     wheel.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); step(e.key === 'ArrowDown' ? 1 : -1); }
     });
-    cw.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => step(Number(b.dataset.step))));
     const top = cw.previousElementSibling as HTMLElement | null;
     const filt = (k: string) => {
       top?.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === k)));
@@ -146,20 +134,14 @@ const HIGHLIGHTS = [
 
 <style>
   .cw-top { margin-bottom: 1.6rem; }
-  .hl-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.8rem; margin-bottom: 1.2rem; }
-  .hw { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 0.7rem; align-items: center; text-align: left;
-    padding: 0.9rem 1rem; border: 2px solid var(--ink); border-radius: 14px; background: var(--card); color: var(--ink); cursor: pointer; font: inherit;
-    transition: transform 0.15s, box-shadow 0.15s; }
-  .hw:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--hl); }
-  .hw .star { grid-row: span 2; font-size: 1.6rem; }
-  .hw-t { font: 700 0.98rem/1.2 var(--f-display); letter-spacing: -0.03em; }
-  .hw-y { font-size: 0.7rem; color: var(--mute); margin-top: 0.15rem; }
   .filt .chip { font-size: 0.78rem; }
   .it[hidden] { display: none !important; }
   .cw { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: stretch; }
   .panel { position: relative; display: flex; flex-direction: column; border: 2px solid var(--ink); border-radius: 18px; padding: 1.4rem; background: var(--card); box-shadow: 8px 8px 0 var(--ink); min-height: 560px; }
   .kind { margin: 0; font-size: 0.78rem; color: var(--hl-ink); font-weight: 700; }
   .kind::before { content: '// '; }
+  .cw.is-ms .years { font-size: clamp(1.4rem, 2.6vw, 2rem); letter-spacing: -0.04em; line-height: 1.1; }
+  .cw.is-ms .org { font-family: var(--f-mono); font-size: 0.85rem; color: var(--mute); }
   .years { margin: 0.3rem 0 0; font: 700 clamp(2rem, 4.2vw, 3.1rem)/1 var(--f-display); letter-spacing: -0.06em; }
   .org { margin: 0.5rem 0 1rem; font-weight: 600; color: var(--ink-2); min-height: 2.6em; }
   .rail { position: relative; flex: 1; min-height: 260px; margin: 0.5rem 0 1rem; border-left: 2px solid var(--ink); margin-left: 2.2rem; }
@@ -171,9 +153,6 @@ const HIGHLIGHTS = [
   .legend { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; font-size: 0.68rem; color: var(--mute); }
   .legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
   .sw { display: inline-block; width: 14px; height: 10px; border-radius: 3px; }
-  .nav { display: flex; gap: 0.5rem; margin-top: 0.9rem; }
-  .nb { flex: 1; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); border-radius: 999px; padding: 0.5rem; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
-  .nb:hover { background: var(--ink); color: var(--paper); }
 
   /* kinds: no new colours, only ink, paper, pattern and the one highlight */
   .k-industry { background: var(--ink); color: var(--paper); border: 1.5px solid var(--ink); }
