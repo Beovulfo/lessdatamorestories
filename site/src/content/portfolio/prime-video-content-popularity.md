@@ -19,4 +19,4 @@ As Lead Data Scientist at YouGov, I worked for Amazon Prime Video on models that
 
 ## The outcome
 
-The predictions supported content recommendations and investment conversations, so decisions were based on evidence rather than on gut feeling alone.
+I owned the engagement end to end: scoped the problem with the client, built the models, and turned raw predictions into a client-facing dashboard. As the main spokesperson, I pitched it, and **Prime Video bought the product**.

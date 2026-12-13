@@ -19,9 +19,9 @@ const rail = (y: number) => ((NOW - y) / (NOW - FROM)) * 100; // 0% = now (top),
 const laneX: Record<string, number> = { industry: 0, research: 1, teaching: 2, education: 3 };
 const fmtY = (y: number) => String(Math.floor(y));
 const HIGHLIGHTS = [
-  { go: 'aug', title: 'Co-director of an online MS in Data Science and AI', when: '2025 – now' },
+  { go: 'aug', title: 'Co-director of an online MS in Data Science and AI', when: 'May 2025 – now' },
   { go: 'primevideo', title: 'Lead Data Scientist for Amazon Prime Video', when: '2021 – 2022' },
-  { go: 'amadeus', title: 'Led analytics for a major US airline at Amadeus', when: '2017 – 2021' },
+  { go: 'amadeus', title: 'Led the American Airlines choice-model project', when: '2017 – 2021' },
   ...MILESTONES.map((m) => ({ go: m.id, title: m.title, when: m.when })),
 ];
 ---

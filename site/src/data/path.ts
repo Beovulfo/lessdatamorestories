@@ -17,12 +17,12 @@ export const FROM = 2005;
 export const TO = 2027;
 
 export const PATH: Step[] = [
-  { id: 'tomtom', short: 'TomTom', lane: 'Industry', org: 'TomTom', mono: 'TT', role: 'Senior Staff Data Scientist · Location Intelligence', start: 2022.58, end: null, dates: 'Aug 2022 – now', weight: 3,
-    line: 'Building decision products from location data, opening new markets, and leading how the team works with AI.', link: '/portfolio/tomtom-location-intelligence/' },
+  { id: 'tomtom', short: 'TomTom', lane: 'Industry', org: 'TomTom', mono: 'TT', role: 'Senior Staff Engineer, Data Science · Advanced Analytics leadership team', start: 2022.58, end: null, dates: 'Aug 2022 – now', weight: 3,
+    line: 'Multi-agent workflows in production, a GenAI platform for marketing and sales, global ML for map data, and the AI transformation of my unit. AI Committee board member.', link: '/portfolio/tomtom-location-intelligence/' },
   { id: 'primevideo', short: 'Prime Video', lane: 'Industry', org: 'Amazon Prime Video', mono: 'PV', role: 'Lead Data Scientist · via YouGov', start: 2021.67, end: 2022.58, dates: 'Sep 2021 – Jul 2022', weight: 3,
-    line: 'Predictive models that forecast how new shows and films will perform, for Prime Video.', link: '/portfolio/prime-video-content-popularity/' },
-  { id: 'amadeus', short: 'Amadeus', lane: 'Industry', org: 'Amadeus', mono: 'AM', role: 'Lead / Senior Data Scientist', start: 2017.75, end: 2021.67, dates: 'Oct 2017 – Sep 2021', weight: 3,
-    line: 'Big-data pipelines and choice modelling for airline marketing; led the analytics work for a major US airline.', link: '/portfolio/american-airlines-choice-modelling/' },
+    line: 'Owned the Prime Video engagement end to end: forecasting models, a client-facing dashboard, and the pitch that sold the product.', link: '/portfolio/prime-video-content-popularity/' },
+  { id: 'amadeus', short: 'Amadeus', lane: 'Industry', org: 'Amadeus', mono: 'AM', role: 'Senior Data Engineer → Senior Data Scientist', start: 2017.75, end: 2021.67, dates: 'Oct 2017 – Sep 2021', weight: 3,
+    line: 'Big-data pipelines and choice modelling for airline marketing. Led the American Airlines project as primary client spokesperson, and the airline signed the data product.', link: '/portfolio/american-airlines-choice-modelling/' },
   { id: 'airnostrum', short: 'Air Nostrum', lane: 'Industry', org: 'Air Nostrum', mono: 'AN', role: 'Flight Operations Quality Assurance (FOQA) Coordinator', start: 2010.67, end: 2012.42, dates: 'Sep 2010 – Jun 2012', weight: 2,
     line: 'Flight data and safety statistics: kept the flight database, built the safety stats and automated the reporting to the board.', link: '/portfolio/air-nostrum-flight-safety/' },
 
@@ -31,8 +31,8 @@ export const PATH: Step[] = [
   { id: 'phd', short: 'PhD · UC3M', lane: 'Research', org: 'Universidad Carlos III de Madrid', mono: 'UC3M', role: 'PhD in Fluid Mechanics · doctoral researcher', start: 2012.42, end: 2017.95, dates: 'Jun 2012 – Dec 2017', weight: 3,
     line: 'Computational fluid mechanics on supercomputers, published in peer-reviewed journals.', link: '/portfolio/research-and-writing/' },
 
-  { id: 'aug', short: 'AUG Global Campus', lane: 'Teaching', org: 'The American University of Greece Global Campus', mono: 'AUG', role: 'Co-Program Director · MS in Data Science and AI (online)', start: 2025.5, end: null, dates: '2025 – now', weight: 3,
-    line: 'Co-directing a fully online, asynchronous master’s: curriculum, faculty and the first cohort.', link: '/portfolio/aug-ms-data-science/' },
+  { id: 'aug', short: 'AUG Global Campus', lane: 'Teaching', org: 'The American University of Greece Global Campus', mono: 'AUG', role: 'Co-Program Director · MS in Data Science and AI (online)', start: 2025.33, end: null, dates: 'May 2025 – now', weight: 3,
+    line: 'Building an AI-first curriculum for a US-accredited master’s from the ground up: curriculum, faculty and programme strategy.', link: '/portfolio/aug-ms-data-science/' },
   { id: 'kschool', short: 'KSchool', lane: 'Teaching', org: 'KSchool', mono: 'KS', role: 'Professor · Data Science master’s', start: 2018.25, end: 2023.25, dates: 'Apr 2018 – Apr 2023', weight: 2,
     line: 'Machine learning, Python, shell and Spark, with very good reviews from students.', link: '/portfolio/teaching-kschool-ie/' },
 
@@ -49,11 +49,17 @@ export const PATH: Step[] = [
 /** Milestones shown as stars on the career wheel. year = decimal year. */
 export interface Milestone { id: string; year: number; when: string; title: string; line: string; link?: string; linkLabel?: string }
 export const MILESTONES: Milestone[] = [
+  { id: 'patent', year: 2025.87, when: 'Nov 2025', title: 'Patent filed: entity matching with machine learning', line: '“Entity Matching with Machine Learning for Points of Interest”, the first patent filed by TomTom’s Advanced Analytics unit.' },
   { id: 'wth', year: 2025.83, when: 'Autumn 2025', title: 'Winner of TomTom’s “What the Hack” hackathon', line: 'First place in TomTom’s internal hackathon.' },
-  { id: 'dasca', year: 2025.4, when: '2025', title: 'Principal Data Scientist certification (DASCA)', line: 'Certified Principal Data Scientist (PDS) by the Data Science Council of America.' },
+  { id: 'dasca', year: 2025.67, when: 'Sep 2025', title: 'Principal Data Scientist certification (DASCA)', line: 'Certified Principal Data Scientist (PDS) by the Data Science Council of America.' },
+  { id: 'promo-tt', year: 2025.2, when: 'Mar 2025', title: 'Promoted to Senior Staff Engineer at TomTom', line: 'Senior manager level, as part of the Advanced Analytics leadership team.' },
+  { id: 'pilot', year: 2025.1, when: '2025', title: 'Led TomTom’s AI coding agents pilot', line: 'Built the use cases, measured the impact and made the case to leadership, which backed rolling out AI coding agents across engineering.' },
+  { id: 'podcast', year: 2020.5, when: '2020', title: 'Guest on the Data Ex Machina podcast', line: 'Talking data science, careers and storytelling.' },
+  { id: 'promo-am', year: 2019.5, when: '2019', title: 'Promoted to Senior Data Scientist at Amadeus', line: 'From Senior Data Engineer, as my work moved into client-facing analytics and ML design.' },
+  { id: 'pci', year: 2019.0, when: '2019', title: 'Paper in the Proceedings of the Combustion Institute', line: '“Effects of differential diffusion on nonpremixed-flame temperature”, with O. Flores, M. Vera, A. Liñán, A. L. Sánchez and F. A. Williams.' },
   { id: 'cumlaude', year: 2017.96, when: 'Dec 2017', title: 'PhD, cum laude', line: 'Doctorate in Fluid Mechanics at Universidad Carlos III de Madrid, awarded cum laude.' },
   { id: 'jfm', year: 2017.75, when: 'Oct 2017', title: 'Paper in the Journal of Fluid Mechanics', line: '“A numerical study of a variable-density low-speed turbulent mixing layer”, with M. García-Villalba and O. Flores.', link: 'https://doi.org/10.1017/jfm.2017.583', linkLabel: 'read the paper' },
-  { id: 'pci', year: 2019.0, when: '2019', title: 'Paper in the Proceedings of the Combustion Institute', line: '“Effects of differential diffusion on nonpremixed-flame temperature”, with O. Flores, M. Vera, A. Liñán, A. L. Sánchez and F. A. Williams.' },
+  { id: 'etc', year: 2015.65, when: 'Aug 2015', title: 'Talk at the European Turbulence Conference', line: 'Presented my PhD research in Delft, one of several international conferences.' },
   { id: 'bancaja', year: 2010.72, when: '2010', title: 'Bancaja prize for the best master’s thesis', line: 'For my research at Comet Ingeniería on composite bondings, before I even had my degree.' },
   { id: 'fyi', year: 2009.46, when: 'Jun 2009', title: 'Airbus Fly Your Ideas: finalist', line: 'Finalist with the UPV “Big Bang Team” and a windowless cabin concept for a greener aircraft, presented at the Paris Air Show.' },
 ];

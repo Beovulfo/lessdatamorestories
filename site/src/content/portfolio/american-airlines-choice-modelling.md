@@ -1,7 +1,7 @@
 ---
 title: "Understanding how travellers choose flights"
 org: "Amadeus × American Airlines"
-role: "Lead / Senior Data Scientist"
+role: "Senior Data Engineer → Senior Data Scientist"
 sector: "Aviation"
 summary: "Big-data choice modelling on bookings and flight searches to understand what travellers actually value."
 skills: ["Choice modelling", "Spark", "Big data", "Machine learning"]
@@ -19,6 +19,6 @@ At Amadeus I worked on a big-data project with American Airlines focused on **ch
 
 ## The outcome
 
-The insights fed into how offers could be personalised and how the booking experience could be simplified, and became part of a joint data-driven way of making decisions.
+I led a small team and acted as the primary client spokesperson. The insights helped the airline optimise its offer, and **American Airlines signed the data product**. Along the way I was promoted from Senior Data Engineer to Senior Data Scientist.
 
 *A side story: I joined Amadeus as a Senior Data Engineer without having used Spark before. That's a lesson I still apply in interviews: hire for learning speed.*

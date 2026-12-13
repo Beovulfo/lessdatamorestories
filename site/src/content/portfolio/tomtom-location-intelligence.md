@@ -1,7 +1,7 @@
 ---
 title: "Decision products from location data"
 org: "TomTom · Location Intelligence"
-role: "Senior Staff Data Scientist / Engineer"
+role: "Senior Staff Engineer, Data Science"
 sector: "Mobility"
 summary: "Turning map and traffic signals into apps that help businesses make decisions automatically — and opening new markets with them."
 skills: ["Geospatial ML", "Product discovery", "Data products", "Python", "Cloud"]
@@ -16,12 +16,16 @@ I work in TomTom's Location Intelligence vertical, in the **Signals and Intellig
 
 ## What I do
 
-- Shape product ideas with partners and customers, then prototype them fast to see if the signal is really there.
-- Design and build geospatial machine-learning pipelines, from raw location data to a decision someone can act on.
-- Set the technical direction for how the team builds: architecture, quality, and how we work with AI agents day to day.
+I'm part of the Advanced Analytics leadership team, combining hands-on delivery with leading people and strategy.
+
+- **Agentic AI in production:** designed a geospatial multi-agent workflow that validates map data end to end, now being extended to automate map edits.
+- **GenAI for the business:** built a RAG-powered platform that turns weeks of marketing and sales research into hours.
+- **ML at global scale:** led the entity matching system for points of interest, which became my first patent (filed in 2025).
+- **AI transformation:** I lead how my unit adopts AI, led the pilot that brought AI coding agents to TomTom's engineers, and sit on the AI Committee board (EU AI Act and responsible AI).
+- **People:** calibrations, mentoring and hiring across the unit.
 
 ## Why it matters
 
 A map is data. A decision is a story. Most of the work is closing that gap, which is pretty much the motto of this blog.
 
-*Details of specific customers, models and products are confidential and left out on purpose.*
+*Internal project names, customers and figures are confidential and left out on purpose.*
