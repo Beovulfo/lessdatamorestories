@@ -99,7 +99,10 @@ export const DETAILS: Record<string, Detail> = {
   'dasca-cert': {
     place: 'Data Science Council of America (DASCA)',
     role: 'Principal Data Scientist certification',
-    points: ['Senior-level certification covering data science, machine learning and leadership.'],
+    points: [
+      'DASCA’s most senior data science credential, aimed at experienced professionals who lead data science work.',
+      'Validates both advanced technical depth and the ability to drive data strategy across an organisation.',
+    ],
   },
   upv: {
     place: 'Universitat Politècnica de València',
@@ -112,10 +115,10 @@ export const DETAILS: Record<string, Detail> = {
   },
   uiuc: {
     place: 'University of Illinois Urbana-Champaign, USA',
-    role: 'Final semester abroad',
+    role: 'Final semester abroad, PROMOE scholarship',
     points: [
-      'Spent the last semester of my aerospace degree in the USA.',
-      'Graduate courses in orbital mechanics, advanced numerical methods, aeroelasticity and aerodynamics.',
+      'Awarded a merit-based PROMOE scholarship from UPV to study abroad for the last semester of my degree.',
+      'Took four courses at graduate level, for extra credit: orbital mechanics, advanced numerical methods, aeroelasticity and aerodynamics.',
     ],
   },
   'uv-physics': {
