@@ -1,7 +1,7 @@
 ---
 title: "Love letters to your data"
-description: "Valentine's week: your columns deserve better names. How to use AI to write column names and a data dictionary that people actually understand."
-pubDate: 2027-02-09
+description: "Happy Valentine's Day: your columns deserve better names. How to use AI to write column names and a data dictionary that people actually understand."
+pubDate: 2027-02-14
 categories: ["Data storytelling"]
 tags: ["ai", "data quality", "naming"]
 cover: ./cover.png
@@ -9,7 +9,7 @@ coverAlt: "A love letter sealed with a blue heart"
 draft: false
 ---
 
-It's Valentine's week, so let's talk about love. Not for your partner (sorry). For your data.
+It's Valentine's Day, so let's talk about love. Not for your partner (sorry). For your data.
 
 A while ago I wrote [No name, no game](/blog/no-name-no-game/): if people can't read your names, they won't play. Most datasets are not love letters. They are ransom notes.
 
