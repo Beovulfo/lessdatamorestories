@@ -17,7 +17,7 @@ const FROM = 2003;
 const TO = 2027;
 type Item = { id: string; kind: string; key: number; start: number; title: string; sub: string; years: string; mono?: string; live?: boolean; wins: string[] };
 const PARENT: Record<string, string> = {
-  'promo-tt': 'tomtom', pilot: 'tomtom', wth: 'tomtom', patent: 'tomtom', dasca: 'tomtom',
+  'promo-tt': 'tomtom', pilot: 'tomtom', wth: 'tomtom', patent: 'tomtom',
   podcast: 'amadeus', 'promo-am': 'amadeus',
   etc: 'phd-research', jfm: 'phd-research', pci: 'phd-research', cumlaude: 'phd',
   bancaja: 'thesis', fyi: 'upv', esa: 'uv-physics',
@@ -27,14 +27,14 @@ const winsOf = (id: string) => MILESTONES.filter((m) => PARENT[m.id] === id).sor
 const HEAD: Record<string, [string, string]> = {
   tomtom: ['TomTom', 'Senior Staff Engineer, Data Science'], primevideo: ['YouGov', 'Lead Data Scientist, for Prime Video'],
   amadeus: ['Amadeus', 'Senior Data Scientist'], airnostrum: ['Air Nostrum', 'Flight safety data'],
-  thesis: ['Comet Ingeniería', 'Research Engineer (FEM)'], phd: ['PhD, UC3M', 'Fluid mechanics, cum laude'], 'phd-research': ['UC3M', 'PhD researcher, fluid mechanics'],
+  thesis: ['Comet Ingeniería', 'Research Engineer (FEM)'], phd: ['PhD, UC3M', 'Fluid mechanics, cum laude'], 'phd-research': ['PhD research, UC3M', 'Turbulent flows and combustion'],
   aug: ['AUG Global Campus', 'Co-Program Director'], kschool: ['KSchool', 'Data science teacher'],
   upv: ['UPV', 'Aerospace engineering'], 'uv-physics': ['Universitat de València', 'Physics'],
   uiuc: ['Illinois (UIUC)', 'Aerospace, final semester'], 'uc3m-msc': ['UC3M', 'MSc Industrial Engineering'],
-  viu: ['VIU', 'MA Creative Writing'], 'uc3m-teach': ['UC3M', 'Teaching during my PhD'],
+  viu: ['VIU', 'MA Creative Writing'], 'dasca-cert': ['DASCA certification', 'Principal Data Scientist'], 'uc3m-teach': ['Teaching at UC3M', 'Engineering classes, during my PhD'],
 };
 const ABBR: Record<string, string> = { tomtom: 'TomTom', primevideo: 'YouGov', amadeus: 'Amadeus', airnostrum: 'Air Nostrum', thesis: 'Comet',
-  'phd-research': 'UC3M', aug: 'AUG', kschool: 'KSchool', 'uc3m-teach': 'UC3M', phd: 'PhD', upv: 'UPV', uiuc: 'UIUC', 'uv-physics': 'UV' };
+  'phd-research': 'PhD research', aug: 'AUG', kschool: 'KSchool', 'uc3m-teach': 'UC3M classes', phd: 'PhD degree', upv: 'UPV', uiuc: 'UIUC', 'uv-physics': 'UV', 'dasca-cert': 'DASCA' };
 const y = (v: number) => String(Math.floor(v));
 const SKIP = new Set(['viu', 'uc3m-msc']); // secondary, kept off the timeline
 const items: Item[] = PATH.filter((s) => !SKIP.has(s.id)).map((s) => ({
@@ -52,6 +52,7 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
     ))}
   </div>
 
+  <div class="colheads mono" aria-hidden="true"><i></i><span>experience</span><span>teaching</span><span>education</span></div>
   <div class="cp">
     <div class="years" aria-hidden="true">
       <div class="strip">
@@ -106,7 +107,7 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
       const boxes = vis.map((c) => {
         c.style.height = 'auto'; c.classList.remove('short', 'shorter', 'narrow', 'spill');
         if (allMode) { c.classList.add('narrow'); c.style.width = 'calc(33.3% - 6px)'; } else c.style.width = '100%';
-        const s = Number(c.dataset.start), e = Number(c.dataset.end), span = Math.max(30, (e - s) * PX - GAP);
+        const s = Number(c.dataset.start), e = Number(c.dataset.end), span = Math.max(PX * 0.5, (e - s) * PX - GAP);
         if (c.classList.contains('open')) { if (c.offsetHeight > span + 2) c.classList.add('spill'); } // opened highlights float over, never push
         else {
           if (c.offsetHeight > span + 2) c.classList.add('short');
@@ -196,6 +197,11 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
 
 <style>
   .filt { margin-bottom: 1.25rem; }
+  .colheads { display: none; grid-template-columns: 112px repeat(3, minmax(0, 1fr)); gap: 0 1.2rem; margin-bottom: 0.4rem; font-size: 0.75rem; font-weight: 700; }
+  .colheads span { border-bottom: 2px solid var(--ink); padding: 0 0 0.3rem 3px; }
+  .colheads span + span { margin-left: 0; }
+  .cp-wrap[data-filter='all'] .colheads { display: grid; column-gap: 0; }
+  .cp-wrap[data-filter='all'] .colheads i { margin-right: 1.2rem; }
   .filt .chip { font-size: 0.78rem; }
   .cp-wrap { --px: 120px; }
   .cp { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 1.2rem; height: 620px; }
@@ -252,7 +258,7 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
   .narrow h3, .narrow .sub { overflow-wrap: anywhere; }
   .narrow h3 { font-size: 0.95rem; }
   .narrow .sub { font-size: 0.72rem; }
-  @media (max-width: 760px) { .multi .narrow .ico, .multi .narrow .wins, .multi .narrow .more, .multi .narrow .sub, .multi .narrow .meta, .multi .narrow h3 { display: none; } .multi .narrow .abbr { display: block; font-size: 0.68rem; line-height: 1.2; overflow-wrap: normal; } .multi .tiny .abbr { writing-mode: vertical-rl; } .multi .narrow { padding: 0.4rem; border-left-width: 4px; } }
+  @media (max-width: 760px) { .colheads { grid-template-columns: 70px repeat(3, minmax(0, 1fr)); font-size: 0.62rem; } .cp-wrap[data-filter='all'] .colheads i { margin-right: 0.7rem; } .multi .narrow .ico, .multi .narrow .wins, .multi .narrow .more, .multi .narrow .sub, .multi .narrow .meta, .multi .narrow h3 { display: none; } .multi .narrow .abbr { display: block; font-size: 0.68rem; line-height: 1.2; overflow-wrap: normal; } .multi .tiny .abbr { writing-mode: vertical-rl; } .multi .narrow { padding: 0.4rem; border-left-width: 4px; } }
   .short .sub, .short .more, .short .ico { display: none; }
   .shorter .meta { display: none; }
   .card { overflow: clip; }

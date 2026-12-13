@@ -40,6 +40,8 @@ export const PATH: Step[] = [
 
   { id: 'uc3m-teach', short: 'Teaching · UC3M', lane: 'Teaching', org: 'Universidad Carlos III de Madrid', mono: 'UC3M', role: 'Teaching during my PhD', start: 2015.67, end: 2017.95, dates: '2015 – 2017', weight: 1,
     line: 'Teaching engineering students during the last years of my PhD.' },
+  { id: 'dasca-cert', short: 'DASCA', lane: 'Education', org: 'DASCA', mono: 'DASCA', role: 'Principal Data Scientist certification', start: 2025.4, end: 2025.75, dates: '2025', weight: 1,
+    line: 'Principal Data Scientist certification.' },
   { id: 'upv', short: 'Aerospace Eng.', lane: 'Education', org: 'Universitat Politècnica de València', mono: 'UPV', role: 'BSc + MSc Aerospace Engineering', start: 2005.67, end: 2010.67, dates: 'Sep 2005 – Sep 2010', weight: 2,
     line: 'Aerospace engineering: aircraft, structures, fluids, and a lot of maths.' },
   { id: 'uv-physics', short: 'Physics', lane: 'Education', org: 'Universitat de València', mono: 'UV', role: 'Physics (two years)', start: 2003.67, end: 2005.67, dates: '2003 – 2005', weight: 1,
