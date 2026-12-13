@@ -31,6 +31,8 @@ The work moved. Less time reading at the end, more time thinking at the start. A
 
 The surprise? I trust the result *more*, not less. Before, I was skimming walls of text and hoping. Now the harness proves that what I defined at the start actually happens. And trust is what makes you fast: when you trust the proof, you don't need to read the novel.
 
+I packed this way of working into **Herd**, an open-source plugin for Claude Code and Codex. You write the goal and your success criteria. It's only done when runnable checks prove they pass, and it comes back with code plus the evidence. Try it, break it, tell me: [github.com/Beovulfo/herd-sdlc](https://github.com/Beovulfo/herd-sdlc).
+
 ### It works for analysis too
 
 No code harness needed. Before asking AI to analyse anything, write one line it must pass:
