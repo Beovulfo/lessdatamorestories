@@ -3,9 +3,11 @@ title: "Check, please!"
 description: "Six boxes to tick before you hand in anything made with AI. The last one is the only one that really matters."
 pubDate: 2027-01-12
 categories: ["Data science"]
-tags: ["ai", "learning", "teaching", "checklist"]
+tags: ["learning with AI", "ai", "teaching", "checklist"]
 cover: ./cover.png
 coverAlt: "A restaurant bill where every line is a ticked box"
+series: "Learning with AI"
+seriesPart: 5
 draft: false
 ---
 

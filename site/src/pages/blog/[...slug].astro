@@ -4,7 +4,7 @@ import PostCard from '../../components/PostCard.astro';
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import { getPosts, readingTime, fmtDate, slugify, type Post } from '../../lib/posts';
-import { SITE } from '../../consts';
+import { SITE, SERIES } from '../../consts';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -16,7 +16,10 @@ export async function getStaticPaths() {
 interface Props { post: Post; prev?: Post; next?: Post; all: Post[] }
 const { post, prev, next, all } = Astro.props;
 const { Content } = await render(post);
-const { title, description, pubDate, updatedDate, categories, tags, cover, coverAlt } = post.data;
+const { title, description, pubDate, updatedDate, categories, tags, cover, coverAlt, series, seriesPart } = post.data;
+const seriesTotal = series ? SERIES[series] ?? 0 : 0;
+const seriesPosts = series ? all.filter((p) => p.data.series === series) : [];
+const seriesList = series ? Array.from({ length: seriesTotal }, (_, k) => ({ n: k + 1, p: seriesPosts.find((p) => p.data.seriesPart === k + 1) })) : [];
 const mins = readingTime(post.body);
 const url = new URL(`/blog/${post.id}/`, SITE.url).toString();
 const related = all
@@ -34,6 +37,7 @@ const related = all
       <div class="cats">
         {categories.map((c) => <a class="tag" href={`/blog/?topic=${slugify(c)}`}>{c}</a>)}
       </div>
+      {series && <p class="series-kicker mono">{series.toLowerCase()} · part {seriesPart} of {seriesTotal}</p>}
       <h1 data-pagefind-meta="title">{title}</h1>
       <p class="desc">{description}</p>
       <p class="meta mono mute">
@@ -55,6 +59,18 @@ const related = all
         <button type="button" class="copy" data-url={url}>copy link</button>
       </aside>
     </div>
+    {series && (
+      <nav class="wrap series" aria-label={`Series: ${series}`} data-pagefind-ignore>
+        <p class="mono"><b>{series}</b> · a series in {seriesTotal} parts</p>
+        <ol>
+          {seriesList.map(({ n, p }) => (
+            <li class={n === seriesPart ? 'here' : ''}>
+              {n === seriesPart ? <span>{title}</span> : p ? <a href={`/blog/${p.id}/`}>{p.data.title}</a> : <span class="mute">coming soon</span>}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
     {tags.length > 0 && (
       <div class="wrap tags" data-pagefind-ignore>
         {tags.map((t) => <span class="tag">{t}</span>)}
@@ -106,6 +122,13 @@ const related = all
   .share { position: sticky; top: 96px; align-self: start; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.75rem; }
   .share a, .share button { color: var(--ink); text-decoration: none; background: none; border: 1.5px solid var(--line); border-radius: 999px; padding: 0.3rem 0.7rem; cursor: pointer; font: inherit; text-align: center; }
   .share a:hover, .share button:hover { border-color: var(--ink); background: var(--hl); color: var(--on-hl); }
+  .series-kicker { color: var(--hl-ink); font-size: 0.85rem; margin: 0.6rem 0 -0.4rem; }
+  .series { max-width: 900px; margin-top: 3rem; padding: 1.25rem 1.5rem; border: 2px solid var(--hl); border-radius: 12px; }
+  .series p { margin: 0 0 0.6rem; font-size: 0.9rem; }
+  .series b { color: var(--hl-ink); }
+  .series ol { margin: 0; padding-left: 1.4rem; display: grid; gap: 0.35rem; }
+  .series li.here { font-weight: 700; }
+  .series li.here::marker, .series li.here span { color: var(--hl-ink); }
   .tags { max-width: 900px; display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
   .pn { max-width: 900px; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3rem; }
   .pn a { display: flex; flex-direction: column; gap: 0.4rem; padding: 1.2rem; border: 1.5px solid var(--line); border-radius: var(--r); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s; }

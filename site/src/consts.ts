@@ -20,3 +20,8 @@ export const NAV = [
   { href: '/portfolio/', label: 'portfolio' },
   { href: '/path/', label: 'path' },
 ];
+
+// Blog series: name -> number of parts (shown as "part 2 of 5").
+export const SERIES: Record<string, number> = {
+  'Learning with AI': 5,
+};

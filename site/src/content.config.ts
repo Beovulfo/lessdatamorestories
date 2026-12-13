@@ -16,6 +16,8 @@ const blog = defineCollection({
       coverAlt: z.string().optional(),
       draft: z.boolean().default(false),
       legacyUrl: z.string().optional(),
+      series: z.string().optional(),
+      seriesPart: z.number().optional(),
     }),
 });
 

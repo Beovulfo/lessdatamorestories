@@ -3,9 +3,11 @@ title: "Faster is the cheap part"
 description: "Every student (and every colleague) has AI now. I didn't change the exercises. I changed what I expect: one step further, deeper, five approaches instead of one."
 pubDate: 2027-01-07
 categories: ["Data science"]
-tags: ["ai", "teaching", "learning"]
+tags: ["learning with AI", "ai", "teaching"]
 cover: ./cover.png
 coverAlt: "A decision tree with every branch explored and one path highlighted in blue"
+series: "Learning with AI"
+seriesPart: 4
 draft: false
 ---
 

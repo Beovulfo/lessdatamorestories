@@ -13,6 +13,9 @@ Astro static site: Toni Almagro's **blog + portfolio**. No services pages, ever.
 - Portfolio: `src/content/portfolio/*.md`. **Never add confidential details**: no client metrics, model internals, internal product names or NDA work. Client names only if the work is already public. No headcounts or big numbers like "1,000+ engineers".
 - Voice: English, first person, short, practical, a bit playful. Titles are puns or pop-culture nods.
 
+## Series
+- A post joins a series with `series: "Learning with AI"` and `seriesPart: N` in its frontmatter, plus the shared tag `learning with AI`. The number of parts lives in `SERIES` in `src/consts.ts`. Each post then shows "part N of M" above the title and a series box at the end (published parts link, future ones say "coming soon").
+
 ## Path (/path/)
 - Timeline data: `src/data/path.ts` (chapters + milestones). Click-through details: `src/data/details.ts` (public facts only). Logos: `public/logos/`, mapped in `src/components/CareerWheel.astro`.
 

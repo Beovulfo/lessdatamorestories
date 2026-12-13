@@ -3,9 +3,11 @@ title: "Explain it like I have 5 minutes"
 description: "Asking AI to explain something simply is a good start. Learning starts when you explain it back. Three prompts that turn AI into your sparring partner."
 pubDate: 2026-12-29
 categories: ["Data science"]
-tags: ["ai", "learning", "teaching"]
+tags: ["learning with AI", "ai", "teaching"]
 cover: ./cover.png
 coverAlt: "A person with an angel on one shoulder saying explain it back to me, and a robot on the other saying here is the answer"
+series: "Learning with AI"
+seriesPart: 3
 draft: false
 ---
 
