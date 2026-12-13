@@ -77,8 +77,9 @@ export const DETAILS: Record<string, Detail> = {
     place: 'KSchool (now DKS) · Madrid',
     role: 'Data science teacher, Data Science master’s',
     points: [
-      'Five years teaching Python, shell scripting, machine learning, Spark, Google Cloud and data storytelling.',
-      'Students from very different backgrounds, many now working in data.',
+      'Taught many cohorts over five years: machine learning, Python, shell, Git and GitHub, Spark, Google Cloud and data storytelling.',
+      'Led the data science projects course, guiding students through end-to-end projects.',
+      'Rated by students with a perfect 10 average in many teaching weeks.',
     ],
     link: '/portfolio/teaching-kschool-ie/',
   },

@@ -11,7 +11,7 @@ featured: false
 
 ## KSchool
 
-For five years I taught in the Data Science master's at KSchool (now DKS), covering everything from Python and shell scripting to machine learning, Spark, Google Cloud and **data storytelling**. Students came from very different backgrounds, so every edition was an exercise in meeting people where they are. Many of them now have great careers in data, and hearing from former students is the best part of the job.
+For five years I taught in the Data Science master's at KSchool (now DKS), teaching many cohorts: machine learning, Python, shell, Git and GitHub, Spark, Google Cloud, **data storytelling** and the data science projects course. Students came from very different backgrounds, so every edition was an exercise in meeting people where they are. Students rated my teaching weeks with a perfect 10 average many times, and many of them now have great careers in data. Hearing from former students is the best part of the job.
 
 Before that, I taught fluid dynamics in the Aerospace Engineering master’s at Universidad Carlos III de Madrid during the last years of my PhD.
 
