@@ -1,12 +1,12 @@
 ---
 title: "Understanding how travellers choose flights"
 org: "Amadeus × American Airlines"
-role: "Senior Data Engineer / Data Scientist"
+role: "Lead / Senior Data Scientist"
 sector: "Aviation"
 summary: "Big-data choice modelling on bookings and flight searches to understand what travellers actually value."
 skills: ["Choice modelling", "Spark", "Big data", "Machine learning"]
-order: 3
-featured: true
+order: 4
+featured: false
 ---
 
 ## The challenge

@@ -1,11 +1,11 @@
 ---
 title: "Teaching data science & data storytelling"
 org: "KSchool · IE University"
-role: "Instructor & workshop facilitator"
+role: "Professor & workshop facilitator"
 sector: "Education"
 summary: "Five years teaching data science at KSchool, plus hands-on data storytelling workshops such as the IE Sustainability Datathon."
 skills: ["Python", "Spark", "Google Cloud", "Machine learning", "Data storytelling"]
-order: 6
+order: 7
 featured: false
 ---
 

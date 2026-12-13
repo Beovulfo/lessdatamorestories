@@ -1,11 +1,11 @@
 ---
-title: "Building an online MS in Data Science"
-org: "American University of Greece"
+title: "Building an online MS in Data Science and AI"
+org: "The American University of Greece Global Campus"
 role: "Co-Program Director"
 sector: "Education"
 summary: "Co-directing a fully online, asynchronous master's programme: curriculum, faculty and the first cohort."
 skills: ["Curriculum design", "Faculty recruitment", "Online learning", "Leadership"]
-order: 5
+order: 6
 featured: true
 current: true
 ---
