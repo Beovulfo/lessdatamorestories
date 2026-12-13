@@ -1,6 +1,6 @@
 ---
 title: "Make it fail first"
-description: "I don't read every line an AI agent writes. I check the outcome: say what done looks like, watch it go from red to green, and look for the proof."
+description: "I got tired of reading pull requests written by agents. So I stopped. Now I say what must be true at the end, and only check the proof."
 pubDate: 2027-01-26
 categories: ["Data science"]
 tags: ["ai", "agents", "quality", "review"]
@@ -9,32 +9,36 @@ coverAlt: "A magnifying glass looking at another magnifying glass"
 draft: false
 ---
 
-When AI writes your code or your analysis, it's tempting to ask the same AI to check it. That's like asking a student to grade their own exam. They'll be very kind.
+Confession: I'm tired of reviewing pull requests.
 
-So who checks the checker? In my case: the outcome.
+Agents write a lot. Code, descriptions, summaries, summaries of the summaries. I was reading so much text produced by agents that I couldn't keep up. And reading all of it made *me* the slowest part of the team. Turns out my eyes have a token limit too.
 
-### Red first, then green
+So I stopped reading. Well, almost.
 
-I don't review AI work line by line anymore. I review the result. This is how I work with my agents today:
+### Tell it what must be true, then check the proof
 
-1. **I say what "done" looks like, before anything starts.** Not "build a feature", but the outcome I expect at the end.
-2. **The harness proves it fails first.** It runs the expected outcome in a setup that can reproduce it. At the start, it's **red**. Good: now we know the check actually checks something.
-3. **The agent works until it's green.** Not until it *thinks* it's done. Until the check passes.
-4. **In the pull request, I look for the proof.** I don't read every line. I look for the evidence that it went from red to green.
+My new deal with my agents is simple:
+
+1. **Before the task, I write the list.** What must be true when it's done. Not how to do it. What I expect to see at the end.
+2. **The harness checks the list fails first.** If a check passes before any work, it's not checking anything.
+3. **The agent works until every item passes.** Not until it *thinks* it's done.
+4. **In the pull request, I only look at the proof.** Is the evidence real? Does it work the way I defined at the start? That's it. No essay reading.
 
 ![Diagram: state the outcome, the check starts red, the agent works, the check turns green, and the pull request shows the proof.](./diagram.png)
-*Figure 1. The checker is not the agent. It's the outcome you wrote down before it started.*
+*Figure 1. I don't review the text. I review the proof.*
+
+The work moved. Less time reading at the end, more time thinking at the start. And thinking at the start is the part I actually enjoy.
 
 ### It works for analysis too
 
-You don't need a code harness to do this. Before asking AI to analyse anything, write down one check you can verify:
+No code harness needed. Before asking AI to analyse anything, write one line it must pass:
 
 > Before you start: the total number of buses must be close to the official ~2,215. If your result is not, stop and tell me why.
 
-Remember [the 3,856 ghost buses](/blog/dont-count-on-it/)? With that one line, the AI would have been red from the start.
+Remember [the 3,856 ghost buses](/blog/dont-count-on-it/)? That one line would have failed them on the spot.
 
 ### So what?
 
-Next time you hand a task to AI, start with one sentence: *"This is done when…"*. Make sure it fails before, and passes after.
+Next time you hand a task to AI, start with *"This is done when…"* and a short list. Make sure it fails before, and passes after. Then read the proof, not the novel.
 
-Make it fail first. Then make it pass. 🔍
+Make it fail first. Then make it pass. And give your eyes a break. 👀
