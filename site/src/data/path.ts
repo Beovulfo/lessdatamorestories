@@ -46,7 +46,7 @@ export const PATH: Step[] = [
     line: 'Aerospace engineering: aircraft, structures, fluids, and a lot of maths.' },
   { id: 'uv-physics', short: 'Physics', lane: 'Education', org: 'Universitat de València', mono: 'UV', role: 'Physics (two years)', start: 2003.67, end: 2005.67, dates: '2003 – 2005', weight: 1,
     line: 'Two years of physics before switching to aerospace engineering.' },
-  { id: 'uiuc', short: 'UIUC (USA)', lane: 'Education', org: 'University of Illinois Urbana-Champaign', mono: 'UIUC', role: 'M.Sc. in Aerospace Engineering (USA), grade A', start: 2009.4, end: 2009.9, dates: '2009', weight: 1,
+  { id: 'uiuc', short: 'UIUC (USA)', lane: 'Education', org: 'University of Illinois Urbana-Champaign', mono: 'UIUC', role: 'M.Sc. in Aerospace Engineering (USA), grade A', start: 2009.0, end: 2009.99, dates: '2009', weight: 1,
     line: 'My final semester, in the USA: a master’s in aerospace engineering, graded A.' },
   { id: 'uc3m-msc', short: 'MSc · UC3M', lane: 'Education', org: 'Universidad Carlos III de Madrid', mono: 'UC3M', role: 'MSc Industrial Engineering', start: 2012.67, end: 2013.55, dates: 'Sep 2012 – Jul 2013', weight: 1,
     line: 'A second master’s, alongside the first year of the PhD.' },

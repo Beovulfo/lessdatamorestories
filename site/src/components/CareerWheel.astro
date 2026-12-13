@@ -6,6 +6,7 @@
  * Card style per kind: experience = solid ink, research = dotted edge, teaching = orange tint, education = dashed.
  */
 import { PATH, MILESTONES, LANES } from '../data/path';
+import Det from './PathDetail.astro';
 const NOW = 2026.95;
 // official logos (from each organisation's own website); dark = needs a dark tile
 const LOGOS: Record<string, { src: string; dark?: boolean }> = {
@@ -32,8 +33,8 @@ const HEAD: Record<string, [string, string]> = {
   thesis: ['Comet Ingeniería', 'Research Engineer (FEM)'], phd: ['PhD, UC3M', 'Fluid mechanics, cum laude'], 'phd-research': ['PhD research, UC3M', 'Turbulent flows and combustion'],
   aug: ['AUG Global Campus', 'Co-Program Director'], kschool: ['KSchool (now DKS)', 'Data science teacher'],
   upv: ['UPV', 'Aerospace engineering, BSc + MSc'], 'uv-physics': ['Universitat de València', 'Physics'],
-  uiuc: ['Illinois (UIUC)', 'Semester abroad at the University of Illinois'], 'uc3m-msc': ['UC3M', 'MSc Industrial Engineering'],
-  viu: ['VIU', 'MA Creative Writing'], 'dasca-cert': ['DASCA certification', 'Principal Data Scientist'], 'uc3m-teach': ['Teaching at UC3M', 'Engineering classes, during my PhD'],
+  uiuc: ['Illinois (UIUC)', 'Semester abroad · University of Illinois Urbana-Champaign'], 'uc3m-msc': ['UC3M', 'MSc Industrial Engineering'],
+  viu: ['VIU', 'MA Creative Writing'], 'dasca-cert': ['DASCA certification', 'Principal Data Scientist'], 'uc3m-teach': ['Teaching at UC3M', 'Fluid dynamics, Aerospace Engineering master’s'],
 };
 const ABBR: Record<string, string> = { tomtom: 'TomTom', primevideo: 'YouGov', amadeus: 'Amadeus', airnostrum: 'Air Nostrum', thesis: 'Comet',
   'phd-research': 'PhD research', aug: 'AUG', kschool: 'KSchool', 'uc3m-teach': 'UC3M classes', phd: 'PhD degree', upv: 'UPV', uiuc: 'UIUC', 'uv-physics': 'UV', 'dasca-cert': 'DASCA' };
@@ -79,8 +80,12 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
             </div>
             {LOGOS[i.id] && <img class={`wm${LOGOS[i.id].dark ? ' inv' : ''}`} src={LOGOS[i.id].src} alt="" aria-hidden="true" loading="lazy" />}
             {i.wins.length > 0 && <ul class="marks">{i.wins.map((w) => <li data-y={w.y}><i>✦</i><span>{w.t}</span></li>)}</ul>}
+            <template class="det" data-for={i.id}>
+              <Det id={i.id} />
+            </template>
             {items.filter((c) => NEST[c.id] === i.id).map((c) => (
-              <div class="nest" data-start={c.start.toFixed(3)} data-end={c.key.toFixed(3)}>
+              <div class="nest" data-start={c.start.toFixed(3)} data-end={c.key.toFixed(3)} data-det={c.id}>
+                <template class="det" data-for={c.id}><Det id={c.id} /></template>
                 {LOGOS[c.id] ? <span class="logo nlogo"><img src={LOGOS[c.id].src} alt={c.title} loading="lazy" /></span> : <span class="badge mono">{c.mono}</span>}
                 <span class="ntxt"><b class="mono">{c.years}</b>{c.sub}</span>
               </div>
@@ -90,6 +95,10 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
       </div>
     </div>
   </div>
+  <dialog class="pd" aria-label="Details">
+    <button type="button" class="pd-x" aria-label="Close">×</button>
+    <div class="pd-body"></div>
+  </dialog>
 </div>
 
 <script>
@@ -153,7 +162,9 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
       boxes.forEach((b) => b.c.querySelectorAll<HTMLElement>('.nest').forEach((n) => {
         const head = b.c.querySelector<HTMLElement>('.head')!;
         const want = yOf(Number(n.dataset.end)) - b.top;
-        n.style.top = Math.max(want, head.offsetTop + head.offsetHeight + 8) + 'px';
+        const t = Math.max(want, head.offsetTop + head.offsetHeight + 8);
+        n.style.top = t + 'px';
+        n.style.height = Math.max(PX * 0.95, yOf(Number(n.dataset.start)) - b.top - t - 6) + 'px';
       }));
       // milestones sit on the box at their own date
       boxes.forEach((b) => {
@@ -199,7 +210,22 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
     col.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
     addEventListener('resize', layout);
     const go = (c?: HTMLElement) => { if (c) col.scrollTo({ top: Math.max(0, c.offsetTop - focusY() + 8), behavior: 'smooth' }); };
-    cards.forEach((c) => c.addEventListener('click', () => { c.classList.toggle('open'); go(c); }));
+    const dlg = wrap.querySelector<HTMLDialogElement>('.pd')!;
+    const body = dlg.querySelector<HTMLElement>('.pd-body')!;
+    const open = (id: string) => {
+      const t = wrap.querySelector<HTMLTemplateElement>(`template.det[data-for="${id}"]`);
+      if (!t) return;
+      body.replaceChildren(t.content.cloneNode(true));
+      dlg.showModal();
+    };
+    cards.forEach((c) => c.addEventListener('click', (e) => {
+      const nest = (e.target as HTMLElement).closest<HTMLElement>('.nest');
+      open(nest?.dataset.det ?? c.dataset.id!);
+    }));
+    cards.forEach((c) => c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(c.dataset.id!); } }));
+    cards.forEach((c) => { c.tabIndex = 0; c.setAttribute('role', 'button'); });
+    dlg.querySelector('.pd-x')!.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
     col.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
       e.preventDefault();
@@ -331,14 +357,26 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
   .cp-wrap[data-filter='all'] .nest { background: #fff; border-color: #ddd; box-shadow: none; padding: 0.3rem; justify-content: center; left: 12%; right: 12%; }
   .cp-wrap[data-filter='all'] .marks { display: none; }
   @media (max-width: 760px) { .cp-wrap[data-filter='all'] .card:not(:has(.wm)) h3 { display: none !important; } .multi .card:has(.wm) .abbr { display: none !important; } }
-  .nest { position: absolute; right: 0.7rem; width: min(58%, 340px); display: flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.6rem;
+  .nest { position: absolute; left: 0.7rem; right: 0.7rem; overflow: hidden; color: #111 !important; background: #fff !important; display: flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.6rem;
     background: var(--card); border: 1.5px solid var(--ink); border-radius: 10px; box-shadow: 3px 3px 0 var(--hl); z-index: 2; font-size: 0.78rem; line-height: 1.25; }
-  .nest .nlogo { width: auto; height: 34px; padding: 3px 5px; flex: none; }
-  .nest .nlogo img { max-height: 26px; width: auto; }
+  .nest .nlogo { width: auto; height: min(80%, 96px); aspect-ratio: 1; padding: 6px; flex: none; border: 0; background: transparent; }
+  .nest .nlogo img { max-height: 100%; width: auto; }
   .ntxt { display: grid; gap: 0.1rem; min-width: 0; }
-  .ntxt b { font-size: 0.68rem; opacity: 0.75; font-weight: 600; }
+  .ntxt b { font-size: 0.7rem; opacity: 0.75; font-weight: 600; }
+  .ntxt { font-size: 1rem; font-weight: 600; }
+  @media (max-width: 760px) { .ntxt { font-size: 0.8rem; } }
   .narrow .nest { left: 0.5rem; right: 0.5rem; width: auto; }
   .narrow .ntxt { display: none; }
+  /* details window */
+  .pd { width: min(560px, calc(100vw - 2rem)); max-height: min(80vh, 720px); padding: 0; border: 2px solid var(--ink); border-radius: 18px; background: var(--paper); color: var(--ink);
+    box-shadow: 10px 10px 0 var(--hl); overflow: auto; }
+  .pd::backdrop { background: rgba(10, 10, 10, 0.55); backdrop-filter: blur(3px); }
+  .pd[open] { animation: pdin 0.22s ease-out; }
+  @keyframes pdin { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
+  .pd-x { position: absolute; top: 0.6rem; right: 0.7rem; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); font-size: 1.3rem; line-height: 1; cursor: pointer; z-index: 2; }
+  .pd-x:hover { background: var(--hl); border-color: var(--hl); color: var(--on-hl); }
+  @media (max-width: 760px) { .pd { margin: auto 0 0; width: 100vw; max-width: 100vw; border-radius: 18px 18px 0 0; max-height: 85vh; box-shadow: none; border-width: 2px 0 0; } }
+  .card:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
   .marks { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; pointer-events: none; }
   .marks li { position: absolute; left: 1.1rem; right: 0.8rem; display: flex; align-items: center; gap: 0.5rem; height: 20px; font-size: 0.8rem; line-height: 1.2; white-space: nowrap; }
   .marks i { font-style: normal; color: var(--hl); font-size: 0.95rem; flex: none; }

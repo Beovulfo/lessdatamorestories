@@ -1,0 +1,52 @@
+---
+import { DETAILS } from '../data/details';
+import { PATH, MILESTONES } from '../data/path';
+const { id } = Astro.props as { id: string };
+const d = DETAILS[id];
+const step = PATH.find((s) => s.id === id)!;
+const LOGO: Record<string, [string, boolean?]> = {
+  tomtom: ['/logos/tomtom.svg'], primevideo: ['/logos/yougov.svg'], amadeus: ['/logos/amadeus.png'], airnostrum: ['/logos/airnostrum.svg'],
+  aug: ['/logos/aug.svg', true], upv: ['/logos/upv.svg'], phd: ['/logos/uc3m.png', true], 'phd-research': ['/logos/uc3m.png', true],
+  'uc3m-teach': ['/logos/uc3m.png', true], 'uv-physics': ['/logos/uv.svg', true], uiuc: ['/logos/illinois.png'], 'dasca-cert': ['/logos/dasca.png', true],
+  thesis: ['/logos/comet.png', true], kschool: ['/logos/dks.png', true],
+};
+const PARENT: Record<string, string> = {
+  'promo-tt': 'tomtom', pilot: 'tomtom', wth: 'tomtom', patent: 'tomtom', podcast: 'amadeus', 'promo-am': 'amadeus',
+  etc: 'phd-research', jfm: 'phd-research', pci: 'phd-research', cumlaude: 'phd', bancaja: 'thesis', fyi: 'upv', esa: 'uv-physics',
+};
+const wins = MILESTONES.filter((m) => PARENT[m.id] === id).sort((a, b) => b.year - a.year);
+const y = (v: number) => String(Math.floor(v));
+const years = step.end === null ? `${y(step.start)} – now` : y(step.start) === y(step.end) ? y(step.start) : `${y(step.start)} – ${y(step.end)}`;
+const logo = LOGO[id];
+---
+{d && (
+  <article class="pdc">
+    {logo && <div class={`pdc-logo${logo[1] ? ' dark' : ''}`}><img src={logo[0]} alt="" /></div>}
+    <p class="pdc-meta mono">{years} · {step.lane === 'Industry' ? 'experience' : step.lane.toLowerCase()}</p>
+    <h3 class="pdc-role">{d.role}</h3>
+    <p class="pdc-place">{d.place}</p>
+    <ul class="pdc-pts">{d.points.map((p) => <li>{p}</li>)}</ul>
+    {wins.length > 0 && (
+      <div class="pdc-wins">
+        <p class="mono">✦ highlights</p>
+        <ul>{wins.map((w) => <li><b class="mono">{w.when}</b> {w.title}</li>)}</ul>
+      </div>
+    )}
+    {d.link && <a class="btn pdc-link" href={d.link}>read the case study <span class="arrow">→</span></a>}
+  </article>
+)}
+<style is:global>
+  .pdc { padding: 1.6rem 1.6rem 1.8rem; }
+  .pdc-logo { height: 120px; margin: -1.6rem -1.6rem 1.2rem; display: grid; place-items: center; background: #fff; border-bottom: 2px solid var(--ink); padding: 1.2rem 2.5rem; }
+  .pdc-logo.dark { background: #1b1b1b; }
+  .pdc-logo img { max-height: 76px; max-width: 80%; object-fit: contain; }
+  .pdc-meta { font-size: 0.75rem; color: var(--hl-ink); font-weight: 600; margin: 0; }
+  .pdc-role { font-size: 1.35rem; margin: 0.35rem 0 0.2rem; line-height: 1.2; }
+  .pdc-place { font-family: var(--f-mono); font-size: 0.85rem; color: var(--ink-2); margin: 0 0 1rem; }
+  .pdc-pts { margin: 0 0 1.1rem; padding-left: 1.1rem; display: grid; gap: 0.45rem; font-size: 1rem; line-height: 1.45; }
+  .pdc-wins { border-top: 1.5px dashed var(--line); padding-top: 0.9rem; margin-bottom: 1.2rem; }
+  .pdc-wins > p { font-size: 0.75rem; font-weight: 700; color: var(--hl-ink); margin: 0 0 0.5rem; }
+  .pdc-wins ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; font-size: 0.95rem; }
+  .pdc-wins b { font-size: 0.72rem; color: var(--ink-2); margin-right: 0.35rem; }
+  .pdc-link { margin-top: 0.2rem; }
+</style>
