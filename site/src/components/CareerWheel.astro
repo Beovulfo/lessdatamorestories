@@ -32,12 +32,13 @@ const HEAD: Record<string, [string, string]> = {
   thesis: ['Comet Ingeniería', 'Research Engineer (FEM)'], phd: ['PhD, UC3M', 'Fluid mechanics, cum laude'], 'phd-research': ['PhD research, UC3M', 'Turbulent flows and combustion'],
   aug: ['AUG Global Campus', 'Co-Program Director'], kschool: ['KSchool', 'Data science teacher'],
   upv: ['UPV', 'Aerospace engineering, BSc + MSc'], 'uv-physics': ['Universitat de València', 'Physics'],
-  uiuc: ['Illinois (UIUC)', 'Univ. of Illinois: final semester abroad'], 'uc3m-msc': ['UC3M', 'MSc Industrial Engineering'],
+  uiuc: ['Illinois (UIUC)', 'Semester abroad at the University of Illinois'], 'uc3m-msc': ['UC3M', 'MSc Industrial Engineering'],
   viu: ['VIU', 'MA Creative Writing'], 'dasca-cert': ['DASCA certification', 'Principal Data Scientist'], 'uc3m-teach': ['Teaching at UC3M', 'Engineering classes, during my PhD'],
 };
 const ABBR: Record<string, string> = { tomtom: 'TomTom', primevideo: 'YouGov', amadeus: 'Amadeus', airnostrum: 'Air Nostrum', thesis: 'Comet',
   'phd-research': 'PhD research', aug: 'AUG', kschool: 'KSchool', 'uc3m-teach': 'UC3M classes', phd: 'PhD degree', upv: 'UPV', uiuc: 'UIUC', 'uv-physics': 'UV', 'dasca-cert': 'DASCA' };
 const y = (v: number) => String(Math.floor(v));
+const NEST: Record<string, string> = { uiuc: 'upv' }; // shown inside its parent box
 const SKIP = new Set(['viu', 'uc3m-msc']); // secondary, kept off the timeline
 const items: Item[] = PATH.filter((s) => !SKIP.has(s.id)).map((s) => ({
   id: s.id, kind: s.lane.toLowerCase(), key: s.end ?? NOW, start: s.start, title: HEAD[s.id]?.[0] ?? s.short, sub: HEAD[s.id]?.[1] ?? '', mono: s.mono, live: s.end === null,
@@ -65,7 +66,7 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
 
     <div class="col" tabindex="0" aria-label="Career path, newest first. Scroll to go back in time.">
       <div class="track">
-        {items.map((i) => (
+        {items.filter((i) => !NEST[i.id]).map((i) => (
           <article class={`card k-${i.kind}${i.live ? ' live' : ''}`} data-id={i.id} data-start={i.start.toFixed(3)} data-end={i.key.toFixed(3)} hidden={i.kind !== 'industry'}>
             <div class="head">
               {LOGOS[i.id] ? <span class={`ico logo${LOGOS[i.id].dark ? ' dark' : ''}`}><img src={LOGOS[i.id].src} alt={i.title} loading="lazy" /></span> : <span class="ico badge mono">{i.mono}</span>}
@@ -78,6 +79,12 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
             </div>
             {LOGOS[i.id] && <img class={`wm${LOGOS[i.id].dark ? ' inv' : ''}`} src={LOGOS[i.id].src} alt="" aria-hidden="true" loading="lazy" />}
             {i.wins.length > 0 && <ul class="marks">{i.wins.map((w) => <li data-y={w.y}><i>✦</i><span>{w.t}</span></li>)}</ul>}
+            {items.filter((c) => NEST[c.id] === i.id).map((c) => (
+              <div class="nest" data-start={c.start.toFixed(3)} data-end={c.key.toFixed(3)}>
+                {LOGOS[c.id] ? <span class="logo nlogo"><img src={LOGOS[c.id].src} alt={c.title} loading="lazy" /></span> : <span class="badge mono">{c.mono}</span>}
+                <span class="ntxt"><b class="mono">{c.years}</b>{c.sub}</span>
+              </div>
+            ))}
           </article>
         ))}
       </div>
@@ -143,6 +150,12 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
       else place(boxes, 0, 100);
       wrap.classList.toggle('multi', multi);
       boxes.forEach((b) => b.c.classList.toggle('tall', !allMode && b.h > 260 && !b.c.querySelector('.marks li')));
+      // nested chapters (a semester abroad) sit inside their parent box, at their dates
+      boxes.forEach((b) => b.c.querySelectorAll<HTMLElement>('.nest').forEach((n) => {
+        const head = b.c.querySelector<HTMLElement>('.head')!;
+        const want = yOf(Number(n.dataset.end)) - b.top;
+        n.style.top = Math.max(want, head.offsetTop + head.offsetHeight + 8) + 'px';
+      }));
       // milestones sit on the box at their own date
       boxes.forEach((b) => {
         const marks = [...b.c.querySelectorAll<HTMLElement>('.marks li')];
@@ -271,7 +284,7 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
   .narrow h3, .narrow .sub { overflow-wrap: anywhere; }
   .narrow h3 { font-size: 0.95rem; }
   .narrow .sub { font-size: 0.72rem; }
-  @media (max-width: 760px) { .colheads { grid-template-columns: 70px repeat(3, minmax(0, 1fr)); font-size: 0.62rem; } .cp-wrap[data-filter='all'] .colheads i { margin-right: 0.7rem; } .multi .narrow .ico, .multi .narrow .wins, .multi .narrow .more, .multi .narrow .sub, .multi .narrow .meta, .multi .narrow h3 { display: none; } .multi .narrow .abbr { display: block; font-size: 0.68rem; line-height: 1.2; overflow-wrap: normal; } .multi .tiny .abbr { writing-mode: vertical-rl; } .multi .narrow { padding: 0.4rem; border-left-width: 4px; } }
+  @media (max-width: 760px) { .multi .narrow .logo { width: 100%; max-width: none; height: 30px; padding: 3px 4px; } .multi .narrow .head:has(.logo) .abbr { display: none !important; } .multi .narrow .marks { display: none; } .colheads { grid-template-columns: 70px repeat(3, minmax(0, 1fr)); font-size: 0.62rem; } .cp-wrap[data-filter='all'] .colheads i { margin-right: 0.7rem; } .multi .narrow .badge, .multi .narrow .wins, .multi .narrow .more, .multi .narrow .sub, .multi .narrow .meta, .multi .narrow h3 { display: none; } .multi .narrow .abbr { display: block; font-size: 0.68rem; line-height: 1.2; overflow-wrap: normal; } .multi .tiny .abbr { writing-mode: vertical-rl; } .multi .narrow { padding: 0.4rem; border-left-width: 4px; } }
   .short .meta { display: none; }
   .narrow.short .badge { display: none; }
   .narrow.short .head { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
@@ -296,6 +309,27 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
   .wm.inv { filter: grayscale(1) invert(1); opacity: 0.1; }
   :global([data-theme='dark']) .wm { filter: grayscale(1) invert(1); opacity: 0.08; }
   :global([data-theme='dark']) .wm.inv { filter: grayscale(1); }
+  .nest { position: absolute; right: 0.7rem; width: min(58%, 340px); display: flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.6rem;
+    background: var(--card); border: 1.5px solid var(--ink); border-radius: 10px; box-shadow: 3px 3px 0 var(--hl); z-index: 2; font-size: 0.78rem; line-height: 1.25; }
+  .nest .nlogo { width: auto; height: 34px; padding: 3px 5px; flex: none; }
+  .nest .nlogo img { max-height: 26px; width: auto; }
+  .ntxt { display: grid; gap: 0.1rem; min-width: 0; }
+  .ntxt b { font-size: 0.68rem; opacity: 0.75; font-weight: 600; }
+  .narrow .nest { left: 0.5rem; right: 0.5rem; width: auto; }
+  .narrow .ntxt { display: none; }
+  /* 'all': just the logos, filling each box */
+  .cp-wrap[data-filter='all'] .marks, .cp-wrap[data-filter='all'] .meta, .cp-wrap[data-filter='all'] .sub, .cp-wrap[data-filter='all'] .abbr { display: none !important; }
+  .cp-wrap[data-filter='all'] .card:has(.wm) .head { display: none; }
+  .cp-wrap[data-filter='all'] .card:has(.wm) { padding: 0; }
+  .cp-wrap[data-filter='all'] .wm { display: block; position: absolute; inset: 0; margin: auto; right: 0; bottom: 0; width: 78%; height: 78%; max-width: 78%; max-height: min(78%, 110px);
+    object-fit: contain; object-position: center; opacity: 1; filter: none; }
+  .cp-wrap[data-filter='all'] .card:has(.wm:not(.inv)) { background: #fff; }
+  .cp-wrap[data-filter='all'] .card:has(.wm.inv) { background: #1d1d1d; }
+  .cp-wrap[data-filter='all'] .card:not(:has(.wm)) .head { height: 100%; place-content: center; text-align: center; }
+  .cp-wrap[data-filter='all'] .card:not(:has(.wm)) .badge { display: none; }
+  .cp-wrap[data-filter='all'] .card:not(:has(.wm)) h3 { display: block !important; font-size: 0.95rem; overflow-wrap: normal; hyphens: manual; }
+  @media (max-width: 760px) { .cp-wrap[data-filter='all'] .card:not(:has(.wm)) h3 { font-size: 0.66rem; } }
+  .cp-wrap[data-filter='all'] .nest { background: #fff; border-color: #ddd; box-shadow: none; border-width: 1px; padding: 0.3rem; justify-content: center; left: 12%; right: 12%; }
   .marks { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; pointer-events: none; }
   .marks li { position: absolute; left: 1.1rem; right: 0.8rem; display: flex; align-items: center; gap: 0.5rem; height: 20px; font-size: 0.8rem; line-height: 1.2; white-space: nowrap; }
   .marks i { font-style: normal; color: var(--hl); font-size: 0.95rem; flex: none; }
