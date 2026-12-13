@@ -5,7 +5,7 @@ pubDate: 2027-01-19
 categories: ["Visualization"]
 tags: ["ai", "visualization", "decluttering"]
 cover: ./cover.png
-coverAlt: "A broom sweeping away gridlines and labels from a bar chart"
+coverAlt: "A blue broom sweeping clutter away from a clean bar chart: 3D text, long decimals and a Series 1, 2, 3 legend"
 draft: false
 ---
 
