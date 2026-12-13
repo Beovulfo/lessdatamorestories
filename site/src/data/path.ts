@@ -49,6 +49,7 @@ export const PATH: Step[] = [
 /** Milestones shown as stars on the career wheel. year = decimal year. */
 export interface Milestone { id: string; year: number; when: string; title: string; line: string; link?: string; linkLabel?: string }
 export const MILESTONES: Milestone[] = [
+  { id: 'wth', year: 2025.83, when: 'Autumn 2025', title: 'Winner of TomTom’s “What the Hack” hackathon', line: 'First place in TomTom’s internal hackathon.' },
   { id: 'dasca', year: 2025.4, when: '2025', title: 'Principal Data Scientist certification (DASCA)', line: 'Certified Principal Data Scientist (PDS) by the Data Science Council of America.' },
   { id: 'cumlaude', year: 2017.96, when: 'Dec 2017', title: 'PhD, cum laude', line: 'Doctorate in Fluid Mechanics at Universidad Carlos III de Madrid, awarded cum laude.' },
   { id: 'jfm', year: 2017.75, when: 'Oct 2017', title: 'Paper in the Journal of Fluid Mechanics', line: '“A numerical study of a variable-density low-speed turbulent mixing layer”, with M. García-Villalba and O. Flores.', link: 'https://doi.org/10.1017/jfm.2017.583', linkLabel: 'read the paper' },
