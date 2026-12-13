@@ -15,6 +15,8 @@ A while ago I wrote [Too much precision will kill you](/blog/too-much-precision-
 
 AI gives everyone the power to write *anything*, in minutes, with confidence. So now product managers write technical design documents, sometimes by mistake. Engineers write marketing copy. Marketing writes SQL. Everybody writes everything.
 
+And I'm not innocent. I recently caught myself writing a product vision. Not my job, at all. But from the technical side, with AI next to me, it was so easy to go one step beyond. One prompt, and suddenly I was a product manager.
+
 It feels like productivity. Often it's just more text, in the wrong place, from the wrong person.
 
 The problem is not the tool. It's that the confidence now comes for free, and the expertise doesn't. A technical document that *sounds* right but was written by someone who can't defend it is worse than no document at all: someone has to read it, find the problems, and explain them politely.
