@@ -5,7 +5,7 @@ pubDate: 2026-12-15
 categories: ["Writing"]
 tags: ["ai", "agents", "claude", "productivity"]
 cover: ./cover.png
-coverAlt: "Cartoon: a person relaxes in a deck chair on a flat plateau signposted OK PLATEAU, while a small robot climbs the stairs next to it holding a what if? sign"
+coverAlt: "Minimal line drawing: a tiny figure naps on a long flat line labelled OK, while an orange staircase at the end rises towards the words what if?"
 draft: false
 ---
 
