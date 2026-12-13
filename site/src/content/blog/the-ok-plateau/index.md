@@ -6,7 +6,7 @@ categories: ["Writing"]
 tags: ["ai", "agents", "claude", "productivity"]
 cover: ./cover.png
 coverAlt: "A blackboard with 0 K written in chalk, underlined, with zero killed written below and a small chalk aeroplane"
-draft: false
+draft: true
 ---
 
 Once upon a time (like, a few months ago), I was very proud of myself. I was leading an initiative across my unit at work, and AI was writing my meeting minutes. Paste the notes, get a clean summary, update the wiki page. Done. Next meeting.

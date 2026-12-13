@@ -1,7 +1,7 @@
 ---
 title: "No spoilers, please"
 description: "Students who practised with AI answers did better in practice and worse in the exam. Getting answers feels like learning. Here is how to ask for hints instead."
-pubDate: 2026-12-24
+pubDate: 2026-12-22
 categories: ["Data science"]
 tags: ["ai", "learning", "teaching"]
 cover: ./cover.png

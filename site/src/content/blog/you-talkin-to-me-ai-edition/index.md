@@ -1,7 +1,7 @@
 ---
 title: "You talkin' to me? (AI edition)"
 description: "Same finding, three audiences: your team, your manager, your CEO. AI is great at rewriting a story for each of them, if you keep the numbers fixed."
-pubDate: 2027-01-05
+pubDate: 2026-12-31
 categories: ["Data storytelling"]
 tags: ["ai", "storytelling", "audience"]
 cover: ./cover.png

@@ -1,7 +1,7 @@
 ---
 title: "Declutter in one prompt"
 description: "The Viz Diet in a single reusable prompt: give AI any chart and get back a cleaner one, with a title that says so what."
-pubDate: 2027-01-12
+pubDate: 2027-01-07
 categories: ["Visualization"]
 tags: ["ai", "visualization", "decluttering"]
 cover: ./cover.png

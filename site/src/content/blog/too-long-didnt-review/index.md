@@ -39,7 +39,7 @@ No code harness needed. Before asking AI to analyse anything, write one line it 
 
 > Before you start: the total number of buses must be close to the official ~2,215. If your result is not, stop and tell me why.
 
-I learned this one the hard way: an AI once told me Madrid runs 3,856 buses. The real number is about 2,210. That one line would have stopped it on the spot. (Full story next week.)
+I learned this one the hard way: an AI once told me Madrid runs 3,856 buses. The real number is about 2,210. That one line would have stopped it on the spot. (Full story on Thursday.)
 
 ### So what?
 
