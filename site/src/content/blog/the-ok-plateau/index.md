@@ -41,6 +41,8 @@ So I moved everything into a proper repository and turned it into a **scaffold**
 
 The OK plateau doesn't feel like a plateau. It feels like success. That's what makes it dangerous.
 
+And one more lesson, learned the hard way: the real bottleneck isn't the agent, it's **adoption**. I can build the nicest agent in the world, but if people aren't engaged with the project behind it, it won't help anyone. Tools don't change habits. People do.
+
 Try this: pick one thing you already do with AI and ask *"what if it went one step further?"* Not ten steps. One. Then do it again next month.
 
 Now if you'll excuse me, my agent just created three tickets for me. I think it's starting to enjoy this more than I do…
