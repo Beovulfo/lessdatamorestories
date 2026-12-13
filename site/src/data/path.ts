@@ -26,9 +26,11 @@ export const PATH: Step[] = [
   { id: 'airnostrum', short: 'Air Nostrum', lane: 'Industry', org: 'Air Nostrum', mono: 'AN', role: 'Flight Operations Quality Assurance (FOQA) Coordinator', start: 2010.67, end: 2012.42, dates: 'Sep 2010 – Jun 2012', weight: 2,
     line: 'Flight data and safety statistics: kept the flight database, built the safety stats and automated the reporting to the board.', link: '/portfolio/air-nostrum-flight-safety/' },
 
-  { id: 'thesis', short: 'Comet · thesis', lane: 'Research', org: 'Comet Ingeniería', mono: 'CI', role: 'Research Engineer (internship) · master’s thesis', start: 2010.0, end: 2010.7, dates: 'Jan – Sep 2010', weight: 1,
+  { id: 'thesis', short: 'Comet Ingeniería', lane: 'Industry', org: 'Comet Ingeniería', mono: 'CI', role: 'Research Engineer (internship) · master’s thesis', start: 2010.0, end: 2010.67, dates: 'Jan – Sep 2010', weight: 1,
     line: 'Developed a new methodology for composite bondings with the finite element method. Won the Bancaja prize for the best master’s thesis, and a full-time job offer.' },
-  { id: 'phd', short: 'PhD · UC3M', lane: 'Research', org: 'Universidad Carlos III de Madrid', mono: 'UC3M', role: 'PhD in Fluid Mechanics · doctoral researcher', start: 2012.42, end: 2017.95, dates: 'Jun 2012 – Dec 2017', weight: 3,
+  { id: 'phd-research', short: 'PhD research · UC3M', lane: 'Industry', org: 'Universidad Carlos III de Madrid', mono: 'UC3M', role: 'PhD researcher, fluid mechanics', start: 2012.42, end: 2017.75, dates: '2012 – 2017', weight: 2,
+    line: 'Research on turbulent flows and combustion, papers and conferences.' },
+  { id: 'phd', short: 'PhD · UC3M', lane: 'Education', org: 'Universidad Carlos III de Madrid', mono: 'UC3M', role: 'PhD in Fluid Mechanics · doctoral researcher', start: 2012.42, end: 2017.95, dates: 'Jun 2012 – Dec 2017', weight: 3,
     line: 'Computational fluid mechanics on supercomputers, published in peer-reviewed journals.', link: '/portfolio/research-and-writing/' },
 
   { id: 'aug', short: 'AUG Global Campus', lane: 'Teaching', org: 'The American University of Greece Global Campus', mono: 'AUG', role: 'Co-Program Director · MS in Data Science and AI (online)', start: 2025.33, end: null, dates: 'May 2025 – now', weight: 3,
@@ -36,6 +38,8 @@ export const PATH: Step[] = [
   { id: 'kschool', short: 'KSchool', lane: 'Teaching', org: 'KSchool', mono: 'KS', role: 'Professor · Data Science master’s', start: 2018.25, end: 2023.25, dates: 'Apr 2018 – Apr 2023', weight: 2,
     line: 'Machine learning, Python, shell and Spark, with very good reviews from students.', link: '/portfolio/teaching-kschool-ie/' },
 
+  { id: 'uc3m-teach', short: 'Teaching · UC3M', lane: 'Teaching', org: 'Universidad Carlos III de Madrid', mono: 'UC3M', role: 'Teaching during my PhD', start: 2015.67, end: 2017.95, dates: '2015 – 2017', weight: 1,
+    line: 'Teaching engineering students during the last years of my PhD.' },
   { id: 'upv', short: 'Aerospace Eng.', lane: 'Education', org: 'Universitat Politècnica de València', mono: 'UPV', role: 'BSc + MSc Aerospace Engineering', start: 2005.67, end: 2010.67, dates: 'Sep 2005 – Sep 2010', weight: 2,
     line: 'Aerospace engineering: aircraft, structures, fluids, and a lot of maths.' },
   { id: 'uv-physics', short: 'Physics', lane: 'Education', org: 'Universitat de València', mono: 'UV', role: 'Physics (two years)', start: 2003.67, end: 2005.67, dates: '2003 – 2005', weight: 1,

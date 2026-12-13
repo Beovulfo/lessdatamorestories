@@ -1,171 +1,224 @@
 ---
 /**
- * Career path: a vertical timeline fixed on the left + a scrolling column of light cards.
- * As you scroll, the years on the left roll back in time. Years only, no months.
- * Order: newest first, by when each chapter ended (ongoing = now), so time only moves backwards.
- * Card style per kind: experience = solid ink, research = dotted, teaching = orange tint,
- * education = dashed outline, milestone = star.
+ * Career path on a true time axis: the year column on the left and the cards scroll together,
+ * and each card is as tall as the years it lasted (overlapping chapters sit side by side).
+ * Default filter: experience. Achievements sit inside their chapter as ✦ lines.
+ * Card style per kind: experience = solid ink, research = dotted edge, teaching = orange tint, education = dashed.
  */
 import { PATH, MILESTONES, LANES } from '../data/path';
 const NOW = 2026.95;
 // official logos (from each organisation's own website); dark = needs a dark tile
 const LOGOS: Record<string, { src: string; dark?: boolean }> = {
-  tomtom: { src: '/logos/tomtom.svg' }, primevideo: { src: '/logos/primevideo.png', dark: true },
+  tomtom: { src: '/logos/tomtom.svg' }, primevideo: { src: '/logos/yougov.svg' }, amadeus: { src: '/logos/amadeus.png' },
   airnostrum: { src: '/logos/airnostrum.svg' }, aug: { src: '/logos/aug.svg', dark: true },
   upv: { src: '/logos/upv.svg' }, viu: { src: '/logos/viu.svg' },
 };
 const FROM = 2003;
 const TO = 2027;
-type Item = { id: string; kind: string; key: number; title: string; sub: string; years: string; mono?: string; live?: boolean; wins: string[] };
+type Item = { id: string; kind: string; key: number; start: number; title: string; sub: string; years: string; mono?: string; live?: boolean; wins: string[] };
 const PARENT: Record<string, string> = {
   'promo-tt': 'tomtom', pilot: 'tomtom', wth: 'tomtom', patent: 'tomtom', dasca: 'tomtom',
   podcast: 'amadeus', 'promo-am': 'amadeus',
-  etc: 'phd', jfm: 'phd', cumlaude: 'phd', pci: 'phd',
+  etc: 'phd-research', jfm: 'phd-research', pci: 'phd-research', cumlaude: 'phd',
   bancaja: 'thesis', fyi: 'upv', esa: 'uv-physics',
 };
 const winsOf = (id: string) => MILESTONES.filter((m) => PARENT[m.id] === id).sort((a, b) => b.year - a.year).map((m) => m.title.replace(/ at (TomTom|Amadeus)$/, '').replace('TomTom’s ', ''));
 // headlines only: a short name + one short line
 const HEAD: Record<string, [string, string]> = {
-  tomtom: ['TomTom', 'Senior Staff Engineer, Data Science'], primevideo: ['Prime Video', 'Lead Data Scientist'],
+  tomtom: ['TomTom', 'Senior Staff Engineer, Data Science'], primevideo: ['YouGov', 'Lead Data Scientist, for Prime Video'],
   amadeus: ['Amadeus', 'Senior Data Scientist'], airnostrum: ['Air Nostrum', 'Flight safety data'],
-  thesis: ['Comet Ingeniería', 'Master’s thesis'], phd: ['PhD, UC3M', 'Fluid mechanics'],
+  thesis: ['Comet Ingeniería', 'Research Engineer (FEM)'], phd: ['PhD, UC3M', 'Fluid mechanics, cum laude'], 'phd-research': ['UC3M', 'PhD researcher, fluid mechanics'],
   aug: ['AUG Global Campus', 'Co-Program Director'], kschool: ['KSchool', 'Data science teacher'],
   upv: ['UPV', 'Aerospace engineering'], 'uv-physics': ['Universitat de València', 'Physics'],
   uiuc: ['Illinois (UIUC)', 'Aerospace, final semester'], 'uc3m-msc': ['UC3M', 'MSc Industrial Engineering'],
-  viu: ['VIU', 'MA Creative Writing'],
+  viu: ['VIU', 'MA Creative Writing'], 'uc3m-teach': ['UC3M', 'Teaching during my PhD'],
 };
+const ABBR: Record<string, string> = { tomtom: 'TomTom', primevideo: 'YouGov', amadeus: 'Amadeus', airnostrum: 'Air Nostrum', thesis: 'Comet',
+  'phd-research': 'UC3M', aug: 'AUG', kschool: 'KSchool', 'uc3m-teach': 'UC3M', phd: 'PhD', upv: 'UPV', uiuc: 'UIUC', 'uv-physics': 'UV' };
 const y = (v: number) => String(Math.floor(v));
-const items: Item[] = PATH.map((s) => ({
-  id: s.id, kind: s.lane.toLowerCase(), key: s.end ?? NOW, title: HEAD[s.id]?.[0] ?? s.short, sub: HEAD[s.id]?.[1] ?? '', mono: s.mono, live: s.end === null,
+const SKIP = new Set(['viu', 'uc3m-msc']); // secondary, kept off the timeline
+const items: Item[] = PATH.filter((s) => !SKIP.has(s.id)).map((s) => ({
+  id: s.id, kind: s.lane.toLowerCase(), key: s.end ?? NOW, start: s.start, title: HEAD[s.id]?.[0] ?? s.short, sub: HEAD[s.id]?.[1] ?? '', mono: s.mono, live: s.end === null,
   years: s.end === null ? `${y(s.start)} – now` : y(s.start) === y(s.end) ? y(s.start) : `${y(s.start)} – ${y(s.end)}`,
   wins: winsOf(s.id),
 })).sort((a, b) => b.key - a.key || LANES.indexOf((a.kind[0].toUpperCase() + a.kind.slice(1)) as any) - LANES.indexOf((b.kind[0].toUpperCase() + b.kind.slice(1)) as any));
-const YEARS = Array.from({ length: TO - FROM + 1 }, (_, k) => TO - k); // 2027 … 2009
+const YEARS = Array.from({ length: TO - FROM }, (_, k) => TO - 1 - k); // 2026 … 2003, one band each
 const LABEL: Record<string, string> = { industry: 'experience', research: 'research', teaching: 'teaching', education: 'education', milestone: '✦ milestone' };
 ---
-<div class="cp-wrap">
+<div class="cp-wrap" data-to={TO} data-filter="industry">
   <div class="chips filt" role="group" aria-label="Filter the path">
-    {[['all', 'all'], ['industry', 'experience'], ['research', 'research'], ['teaching', 'teaching'], ['education', 'education']].map(([k, l]) => (
-      <button type="button" class="chip" data-filter={k} aria-pressed={k === 'all' ? 'true' : 'false'}>{l}</button>
+    {[['industry', 'experience'], ['teaching', 'teaching'], ['education', 'education'], ['all', 'all']].map(([k, l]) => (
+      <button type="button" class="chip" data-filter={k} aria-pressed={k === 'industry' ? 'true' : 'false'}>{l}</button>
     ))}
   </div>
 
   <div class="cp">
     <div class="years" aria-hidden="true">
       <div class="strip">
-        {YEARS.map((yr) => <span class="yr mono" data-yr={yr} style={`--i:${TO - yr}`}>{yr === 2027 ? '' : yr}</span>)}
+        {YEARS.map((yr) => <span class="yr mono" data-yr={yr}><b>{yr}</b></span>)}
       </div>
       <i class="play"></i>
     </div>
 
     <div class="col" tabindex="0" aria-label="Career path, newest first. Scroll to go back in time.">
-      <div class="pad top"></div>
-      {items.map((i) => (
-        <article class={`card k-${i.kind}${i.live ? ' live' : ''}`} data-id={i.id} data-key={i.key.toFixed(3)}>
-          {LOGOS[i.id] ? <span class={`ico logo${LOGOS[i.id].dark ? ' dark' : ''}`}><img src={LOGOS[i.id].src} alt="" loading="lazy" /></span> : <span class="ico badge mono">{i.mono}</span>}
-          <div class="txt">
-            <p class="meta mono">{i.years}</p>
-            <h3>{i.title}</h3>
-            {i.sub && <p class="sub">{i.sub}</p>}
-          </div>
-          {i.wins.length > 0 && <ul class="wins">{i.wins.map((w) => <li>{w}</li>)}</ul>}
-        </article>
-      ))}
-      <div class="pad"></div>
+      <div class="track">
+        {items.map((i) => (
+          <article class={`card k-${i.kind}${i.live ? ' live' : ''}`} data-id={i.id} data-start={i.start.toFixed(3)} data-end={i.key.toFixed(3)} hidden={i.kind !== 'industry'}>
+            <div class="head">
+              {LOGOS[i.id] ? <span class={`ico logo${LOGOS[i.id].dark ? ' dark' : ''}`}><img src={LOGOS[i.id].src} alt="" loading="lazy" /></span> : <span class="ico badge mono">{i.mono}</span>}
+              <div class="txt">
+                <p class="meta mono">{i.years}</p>
+                <h3>{i.title}</h3>
+                <b class="abbr mono">{ABBR[i.id] ?? i.mono}</b>
+                {i.sub && <p class="sub">{i.sub}</p>}
+              </div>
+            </div>
+            {i.wins.length > 0 && <button type="button" class="more mono" aria-expanded="false">✦ {i.wins.length} highlight{i.wins.length > 1 ? 's' : ''}</button>}
+            {i.wins.length > 0 && <ul class="wins" hidden>{i.wins.map((w) => <li>{w}</li>)}</ul>}
+          </article>
+        ))}
+      </div>
     </div>
   </div>
 </div>
 
 <script>
   document.querySelectorAll<HTMLElement>('.cp-wrap').forEach((wrap) => {
+    const TO = Number(wrap.dataset.to);
     const col = wrap.querySelector<HTMLElement>('.col')!;
-    const box = wrap.querySelector<HTMLElement>('.years')!;
+    const track = wrap.querySelector<HTMLElement>('.track')!;
     const strip = wrap.querySelector<HTMLElement>('.strip')!;
+    const play = wrap.querySelector<HTMLElement>('.play')!;
     const yrs = [...wrap.querySelectorAll<HTMLElement>('.yr')];
     const cards = [...wrap.querySelectorAll<HTMLElement>('.card')];
-    const TO = 2027;
-    let raf = 0, lastYr = '';
+    const TOP = 16, GAP = 10;
+    let PX = 120, raf = 0;
+    const yOf = (t: number) => TOP + (TO - t) * PX; // time -> pixels, newest on top
+    const focusY = () => col.clientHeight * 0.3;
+
+    const layout = () => {
+      PX = parseFloat(getComputedStyle(wrap).getPropertyValue('--px')) || 120;
+      const vis = cards.filter((c) => !c.hidden);
+      // natural height of each card, then its time-true box (never shorter than its content)
+      const boxes = vis.map((c) => {
+        c.style.height = 'auto'; c.classList.remove('short', 'narrow');
+        if (wrap.dataset.filter === 'all') { c.classList.add('narrow'); c.style.width = 'calc(33.3% - 6px)'; } else c.style.width = '100%';
+        const s = Number(c.dataset.start), e = Number(c.dataset.end), span = (e - s) * PX - GAP;
+        if (c.offsetHeight > span + 2 && !c.classList.contains('open')) c.classList.add('short'); // short stints: headline only
+        const top = yOf(e) + GAP / 2, h = Math.max(span, c.offsetHeight);
+        return { c, top, h };
+      });
+      // 'all' = one column per kind; inside a column, overlapping chapters share it side by side
+      const all = wrap.dataset.filter === 'all';
+      const COLS = ['industry', 'teaching', 'education'];
+      let multi = all;
+      const place = (list: typeof boxes, x0: number, w: number) => {
+        list.sort((a, b) => a.top - b.top);
+        const groups: typeof boxes[] = []; let gEnd = -Infinity;
+        list.forEach((b) => { if (b.top >= gEnd - 2) groups.push([]); groups[groups.length - 1].push(b); gEnd = Math.max(gEnd, b.top + b.h + GAP); });
+        groups.forEach((g) => {
+          const laneEnd: number[] = []; const lane = new Map<HTMLElement, number>();
+          g.forEach((b) => {
+            let k = laneEnd.findIndex((end) => end <= b.top + 2);
+            if (k < 0) { k = laneEnd.length; laneEnd.push(0); }
+            laneEnd[k] = b.top + b.h + GAP; lane.set(b.c, k);
+          });
+          const n = laneEnd.length; if (n > 1) multi = true;
+          g.forEach((b) => {
+            const k = lane.get(b.c)!;
+            b.c.classList.toggle('narrow', all || n > 1); b.c.classList.toggle('tiny', all && n > 1);
+            b.c.style.top = b.top + 'px'; b.c.style.height = b.h + 'px';
+            b.c.style.left = `calc(${x0 + (k * w) / n}% + 3px)`; b.c.style.width = `calc(${w / n}% - 6px)`;
+          });
+        });
+      };
+      if (all) COLS.forEach((k, i) => place(boxes.filter((b) => b.c.classList.contains('k-' + k)), (i * 100) / 3, 100 / 3));
+      else place(boxes, 0, 100);
+      wrap.classList.toggle('multi', multi);
+      const minStart = Math.min(...vis.map((c) => Number(c.dataset.start)));
+      const bottom = Math.max(...boxes.map((b) => b.top + b.h));
+      track.style.height = Math.max(yOf(minStart), bottom) + col.clientHeight * 0.7 + 'px';
+      yrs.forEach((e) => { e.style.height = PX + 'px'; });
+      strip.style.top = TOP + PX - PX + 'px';
+      update();
+    };
+
     const update = () => {
       raf = 0;
-      const r = col.getBoundingClientRect();
-      // the focus line starts on the first card and glides to the middle as you scroll, so TomTom leads
-      const ramp = Math.min(1, col.scrollTop / (r.height / 2 - 70));
-      const mid = r.top + 70 + (r.height / 2 - 70) * ramp;
+      const f = focusY();
+      play.style.top = f + 'px';
+      strip.style.transform = `translateY(${TOP - col.scrollTop}px)`;
+      const t = TO - (col.scrollTop + f - TOP) / PX; // the time under the focus line
       const vis = cards.filter((c) => !c.hidden);
-      const cs = vis.map((c) => { const b = c.getBoundingClientRect(); return b.top + b.height / 2; });
-      // continuous year between the two cards around the centre line
-      let year = Number(vis[0]?.dataset.key ?? 2026.95), best = 0, bestD = Infinity;
-      for (let k = 0; k < vis.length; k++) {
-        const d = Math.abs(cs[k] - mid); if (d < bestD) { bestD = d; best = k; }
-      }
-      for (let k = 0; k < vis.length; k++) {
-        if (cs[k] >= mid) {
-          if (k === 0) { year = Number(vis[0].dataset.key); break; }
-          const t = (mid - cs[k - 1]) / (cs[k] - cs[k - 1]);
-          year = Number(vis[k - 1].dataset.key) + (Number(vis[k].dataset.key) - Number(vis[k - 1].dataset.key)) * t;
-          break;
-        }
-        year = Number(vis[k].dataset.key);
-      }
-      vis.forEach((c, k) => {
-        const a = Math.min(1, Math.abs(cs[k] - mid) / r.height);
-        c.style.setProperty('--o', String(1 - a * 0.75));
-        c.classList.toggle('on', k === best);
-      });
-      // the year strip: one row per year, current year sits on the playhead
-      const row = yrs[1].offsetTop - yrs[0].offsetTop;
-      strip.style.transform = `translateY(${box.clientHeight / 2 - (TO - year + 1) * row}px)`;
-      const yr = String(Math.min(2026, Math.floor(year)));
-      if (yr !== lastYr) { lastYr = yr; yrs.forEach((e) => e.classList.toggle('cur', e.dataset.yr === yr)); }
+      let on = vis.find((c) => Number(c.dataset.start) <= t && t <= Number(c.dataset.end));
+      if (!on) on = vis.reduce((best, c) => {
+        const d = Math.min(Math.abs(Number(c.dataset.start) - t), Math.abs(Number(c.dataset.end) - t));
+        return !best || d < best.d ? { c, d } : best;
+      }, null as null | { c: HTMLElement; d: number })?.c;
+      vis.forEach((c) => c.classList.toggle('on', c === on));
+      const cur = Math.min(TO - 1, Math.floor(t));
+      const s = on ? Math.floor(Number(on.dataset.start)) : cur, e = on ? Math.floor(Math.min(Number(on.dataset.end), TO - 0.01)) : cur;
+      yrs.forEach((el) => { const y = Number(el.dataset.yr); el.classList.toggle('cur', y === cur); el.classList.toggle('in', y >= s && y <= e); });
     };
+
     col.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
-    addEventListener('resize', update);
-    const go = (el?: HTMLElement) => { if (el) col.scrollTo({ top: el.offsetTop - col.clientHeight / 2 + el.offsetHeight / 2, behavior: 'smooth' }); };
+    addEventListener('resize', layout);
+    const go = (c?: HTMLElement) => { if (c) col.scrollTo({ top: Math.max(0, c.offsetTop - focusY() + 8), behavior: 'smooth' }); };
+    cards.forEach((c) => c.addEventListener('click', () => {
+      const btn = c.querySelector<HTMLButtonElement>('.more'), list = c.querySelector<HTMLElement>('.wins');
+      if (btn && list) { const open = list.hidden; list.hidden = !open; btn.setAttribute('aria-expanded', String(open)); c.classList.toggle('open', open); layout(); }
+      go(c);
+    }));
     col.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
       e.preventDefault();
-      const vis = cards.filter((c) => !c.hidden), cur = vis.findIndex((c) => c.classList.contains('on'));
-      go(vis[Math.max(0, Math.min(vis.length - 1, cur + (e.key === 'ArrowDown' ? 1 : -1)))]);
+      const vis = cards.filter((c) => !c.hidden).sort((a, b) => a.offsetTop - b.offsetTop);
+      const i = vis.findIndex((c) => c.classList.contains('on'));
+      go(vis[Math.max(0, Math.min(vis.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))]);
     });
-    cards.forEach((c) => c.addEventListener('click', () => go(c)));
     wrap.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) => b.addEventListener('click', () => {
       wrap.querySelectorAll('[data-filter]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      const k = b.dataset.filter!;
+      const k = b.dataset.filter!; wrap.dataset.filter = k;
       cards.forEach((c) => { c.hidden = k !== 'all' && !c.classList.contains('k-' + k); });
-      col.scrollTop = 0; requestAnimationFrame(update);
+      col.scrollTop = 0; layout();
     }));
-    update();
+    layout();
+    document.fonts?.ready.then(layout);
   });
 </script>
 
 <style>
   .filt { margin-bottom: 1.25rem; }
   .filt .chip { font-size: 0.78rem; }
+  .cp-wrap { --px: 120px; }
   .cp { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 1.2rem; height: 620px; }
 
   /* fixed timeline on the left; the years roll as you scroll */
   .years { position: relative; overflow: hidden; border-right: 2px solid var(--ink);
     -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
-  .strip { position: absolute; left: 0; right: 0; top: 0; transition: transform 0.15s ease-out; will-change: transform; }
-  .yr { display: flex; align-items: center; justify-content: flex-end; height: 64px; padding-right: 0.9rem; font-size: 1rem; font-weight: 600; color: var(--mute);
-    transition: font-size 0.2s, color 0.2s; position: relative; }
-  .yr::after { content: ''; position: absolute; right: -2px; width: 10px; border-top: 2px solid var(--line); }
-  .yr.cur { font-size: 2rem; font-weight: 700; color: var(--ink); letter-spacing: -0.05em; }
+  .strip { position: absolute; left: 0; right: 0; top: 0; will-change: transform; }
+  .yr { display: flex; align-items: center; justify-content: flex-end; padding-right: 0.9rem; font-size: 0.95rem; font-weight: 600; color: var(--mute); position: relative; box-sizing: border-box; transition: color 0.2s; }
+  .yr b { font-weight: inherit; transition: font-size 0.2s; }
+  .yr.in { color: var(--ink); }
+  .yr::after { content: ''; position: absolute; right: -2px; bottom: 0; width: 10px; border-top: 2px solid var(--line); }
+  .yr.in::before { content: ''; position: absolute; right: -2px; top: 0; bottom: 0; border-right: 4px solid var(--ink); }
+  .yr.cur { color: var(--ink); font-weight: 700; letter-spacing: -0.05em; }
+  .yr.cur b { font-size: 1.6rem; }
   .yr.cur::after { width: 18px; border-color: var(--hl); }
-  .play { position: absolute; right: -2px; top: 50%; width: 6px; height: 46px; transform: translateY(-50%); background: var(--hl); border-radius: 3px; }
+  .play { position: absolute; right: -3px; width: 8px; height: 8px; margin-top: -4px; background: var(--hl); border-radius: 50%; box-shadow: 0 0 0 4px var(--paper); transition: top 0.1s; }
 
   /* the cards */
-  .col { position: relative; overflow-y: auto; scroll-snap-type: y proximity; scrollbar-width: none; outline: none;
+  .col { position: relative; overflow-y: auto; scrollbar-width: none; outline: none;
     -webkit-mask-image: linear-gradient(transparent, #000 3%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 3%, #000 86%, transparent); }
   .col::-webkit-scrollbar { display: none; }
   .col:focus-visible { box-shadow: inset 0 0 0 3px var(--hl); border-radius: 14px; }
-  .pad { height: calc(50% - 44px); }
-  .pad.top { height: 24px; }
-  .card { display: grid; grid-template-columns: auto 1fr; gap: 0.95rem; align-items: center; margin: 0 0.6rem 0.75rem 0; padding: 0.9rem 1.1rem;
+  .track { position: relative; }
+  .card { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; gap: 0.5rem; padding: 0.9rem 1.1rem;
     border-radius: 14px; scroll-snap-align: center; cursor: pointer; opacity: var(--o, 1); transition: box-shadow 0.25s, transform 0.25s; }
-  .card.on { box-shadow: 6px 6px 0 var(--hl); transform: translateX(4px); cursor: default; }
+  .card.on { box-shadow: 6px 6px 0 var(--hl); cursor: default; z-index: 1; }
+  .head { position: sticky; top: 12px; display: grid; grid-template-columns: auto 1fr; gap: 0.95rem; align-items: center; }
   .card[hidden] { display: none !important; }
-  .k-industry { background: var(--ink); color: var(--paper); border: 1.5px solid var(--ink); }
+  .k-industry { background: var(--card); color: var(--ink); border: 1.5px solid var(--ink); border-left: 8px solid var(--ink); }
   .k-research { background: var(--paper-2); color: var(--ink); border: 1.5px solid var(--line); border-left: 6px dotted var(--ink-2); }
   .k-teaching { background: var(--hl-soft); color: var(--ink); border: 1.5px solid var(--hl); }
   .k-education { background: var(--card); color: var(--ink); border: 2px dashed var(--ink-2); }
@@ -174,12 +227,31 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
   .k-milestone .star { font-size: 1.25rem; }
   .badge { display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 5px; border-radius: 10px; font-weight: 700; font-size: 0.75rem;
     background: var(--paper); color: var(--ink); border: 1.5px solid currentColor; }
-  .logo { display: grid; place-items: center; width: 96px; height: 44px; padding: 6px 8px; border-radius: 10px; background: #fff; border: 1.5px solid var(--line); }
+  .logo { display: grid; place-items: center; width: 150px; height: 60px; padding: 8px 12px; border-radius: 10px; background: #fff; border: 1.5px solid var(--line); }
   .logo.dark { background: #1a1a1a; border-color: #1a1a1a; }
   .logo img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
   .live .badge { background: var(--hl); color: var(--on-hl); border-color: var(--hl); }
   .star { color: var(--hl); font-size: 1.7rem; line-height: 1; width: 44px; text-align: center; }
-  .wins { grid-column: 1 / -1; list-style: none; margin: 0.1rem 0 0; padding: 0.5rem 0 0; border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); display: grid; gap: 0.2rem; }
+  .more { align-self: flex-start; font-size: 0.72rem; font-weight: 600; padding: 0.25rem 0.65rem; border-radius: 99px; cursor: pointer;
+    background: transparent; color: inherit; border: 1.5px solid var(--hl); }
+  .more::after { content: ' ▾'; }
+  .open .more::after { content: ' ▴'; }
+  .more:hover { background: var(--hl); color: var(--on-hl); }
+  .wins[hidden] { display: none; }
+  .narrow { padding: 0.7rem 0.75rem; }
+  .narrow .head { grid-template-columns: 1fr; gap: 0.45rem; }
+  .narrow .ico { justify-self: start; }
+  .narrow .logo { width: 100%; max-width: 130px; height: 44px; }
+  .narrow h3, .narrow .sub { overflow-wrap: anywhere; }
+  .narrow h3 { font-size: 0.95rem; }
+  .narrow .sub { font-size: 0.72rem; }
+  @media (max-width: 760px) { .multi .narrow .ico, .multi .narrow .wins, .multi .narrow .more, .multi .narrow .sub, .multi .narrow .meta, .multi .narrow h3 { display: none; } .multi .narrow .abbr { display: block; font-size: 0.68rem; line-height: 1.2; overflow-wrap: normal; } .multi .tiny .abbr { writing-mode: vertical-rl; } .multi .narrow { padding: 0.4rem; border-left-width: 4px; } }
+  .short .sub, .short .more, .narrow.short .ico { display: none; }
+  .abbr { display: none; }
+  .tiny h3, .tiny .meta, .tiny .ico, .tiny .sub, .tiny .more { display: none; }
+  .tiny .abbr { display: block; font-size: 0.75rem; }
+  .short { padding-top: 0.6rem; padding-bottom: 0.6rem; }
+  .wins { list-style: none; margin: 0; padding: 0.5rem 0 0; border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); display: grid; gap: 0.2rem; }
   .wins li { font-size: 0.85rem; line-height: 1.35; padding-left: 1.2rem; position: relative; }
   .wins li::before { content: '✦'; position: absolute; left: 0; color: var(--hl); }
   .meta { margin: 0; font-size: 0.72rem; opacity: 0.75; }
@@ -189,12 +261,14 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
 
   @media (max-width: 760px) {
     .cp { grid-template-columns: 70px minmax(0, 1fr); gap: 0.7rem; height: 76vh; }
-    .yr { height: 52px; padding-right: 0.5rem; font-size: 0.8rem; }
-    .yr.cur { font-size: 1.35rem; }
-    .card { padding: 0.75rem 0.85rem; gap: 0.7rem; margin-right: 0.3rem; }
+    .yr { display: flex; align-items: center; justify-content: flex-end; padding-right: 0.9rem; font-size: 0.95rem; font-weight: 600; color: var(--mute); position: relative; box-sizing: border-box; transition: color 0.2s; }
+  .yr b { font-weight: inherit; transition: font-size 0.2s; }
+  .yr.in { color: var(--ink); }
+    .card { padding: 0.75rem 0.85rem; }
+    .head { gap: 0.7rem; }
     .badge, .star { min-width: 36px; width: auto; height: 36px; font-size: 0.65rem; }
     .star { font-size: 1.4rem; width: 36px; }
-    .logo { width: 64px; height: 36px; padding: 4px 5px; }
+    .logo { width: 92px; height: 44px; padding: 5px 7px; }
   }
   @media (prefers-reduced-motion: reduce) { .strip { transition: none; } .card { transition: none; } }
 </style>
