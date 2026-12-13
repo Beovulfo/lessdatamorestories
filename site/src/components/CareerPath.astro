@@ -53,7 +53,7 @@ const span = (s: Step) => ({ left: pct(s.start), width: Math.max(pct(s.end ?? NO
   </div>
 
   <ol class="list">
-    {[...PATH].sort((a, b) => (b.end ?? 9999) - (a.end ?? 9999) || b.start - a.start).map((s) => (
+    {[...PATH].sort((a, b) => (b.end ?? 9999) - (a.end ?? 9999) || LANES.indexOf(a.lane) - LANES.indexOf(b.lane) || b.start - a.start).map((s) => (
       <li class:list={[`w${s.weight}`, { live: s.end === null }]}>
         <span class="mono-badge">{s.mono}</span>
         <div><b>{s.org}</b><span class="role">{s.role}</span><span class="when mono">{s.dates} · {s.lane.toLowerCase()}</span></div>

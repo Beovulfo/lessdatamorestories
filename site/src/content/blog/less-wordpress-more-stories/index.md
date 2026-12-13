@@ -1,15 +1,15 @@
 ---
 title: "Less WordPress, more stories"
 description: "I moved this blog out of WordPress in 52 minutes, mostly from my phone. My part: a few clicks and one strong opinion about logos."
-pubDate: 2026-12-17
+pubDate: 2026-12-13
 categories: ["Writing"]
 tags: ["ai", "claude", "agents"]
 cover: ./before-after.png
 coverAlt: "The old WordPress homepage next to the new Less Data, More Stories homepage"
-draft: true
+draft: false
 ---
 
-Once upon a time (like, this Sunday morning), my blog lived in a WordPress house. Nice house. But it was full of rooms I didn't use anymore: services, success stories, a big "Learn more" button that nobody ever clicked.
+Once upon a time (like, this morning), my blog lived in a WordPress house. Nice house. But it was full of rooms I didn't use anymore: services, success stories, a big "Learn more" button that nobody ever clicked.
 
 So I asked Claude to move me out.
 
