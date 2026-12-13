@@ -29,7 +29,7 @@ For the IE Sustainability Datathon, I gave students a one-page guide on learning
 
 Number six. If a sceptical person asks *"why?"* three times and you can still answer, the other five are probably ticked too. If you can't, no checklist will save you.
 
-This was the last of five posts on **learning with AI**: [check the numbers](/blog/dont-count-on-it/), [ask for hints](/blog/no-spoilers-please/), [explain it back](/blog/explain-it-like-i-have-5-minutes/), [raise the bar](/blog/homework-is-dead/), and now, check, please.
+This was the last of five posts on **learning with AI**: [check the numbers](/blog/dont-count-on-it/), [ask for hints](/blog/no-spoilers-please/), [explain it back](/blog/explain-it-like-i-have-5-minutes/), [raise the bar](/blog/faster-is-the-cheap-part/), and now, check, please.
 
 ### So what?
 

@@ -1,5 +1,5 @@
 ---
-title: "Homework is dead, long live homework"
+title: "Faster is the cheap part"
 description: "Every student (and every colleague) has AI now. I didn't change the exercises. I changed what I expect: one step further, deeper, five approaches instead of one."
 pubDate: 2027-01-07
 categories: ["Data science"]
@@ -44,4 +44,4 @@ If you manage: same move. When the work comes back faster, ask for one step furt
 
 If you learn: do it even when nobody asks. The time AI saves you is for going further, not for finishing earlier.
 
-Homework is dead. Long live (five times more) homework. 📓
+Faster is the cheap part. Better is where AI pays off. 📓
