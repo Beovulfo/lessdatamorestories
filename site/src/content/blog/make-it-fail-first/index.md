@@ -1,5 +1,5 @@
 ---
-title: "Who checks the checker?"
+title: "Make it fail first"
 description: "I don't read every line an AI agent writes. I check the outcome: say what done looks like, watch it go from red to green, and look for the proof."
 pubDate: 2027-01-26
 categories: ["Data science"]
@@ -37,4 +37,4 @@ Remember [the 3,856 ghost buses](/blog/dont-count-on-it/)? With that one line, t
 
 Next time you hand a task to AI, start with one sentence: *"This is done when…"*. Make sure it fails before, and passes after.
 
-Who checks the checker? The one sentence you wrote before it started. 🔍
+Make it fail first. Then make it pass. 🔍
