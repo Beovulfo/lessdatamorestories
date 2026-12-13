@@ -12,7 +12,7 @@ current: true
 
 ## The challenge
 
-Designing a master's that works for people with jobs, families and time zones: **fully online and asynchronous**, without losing the hands-on feel of a good class.
+Designing a master's that works for people with jobs, families and different time zones: **fully online and asynchronous**, without losing the hands-on feel of a good class.
 
 ## What I do
 
@@ -22,4 +22,4 @@ Designing a master's that works for people with jobs, families and time zones: *
 
 ## Why I care
 
-Teaching is where I learn the most. Explaining something simply is the best test that you understand it.
+Teaching is where I learn the most. Explaining something simply is the best test of whether you understand it.

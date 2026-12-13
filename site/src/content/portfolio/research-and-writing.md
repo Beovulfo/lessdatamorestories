@@ -11,16 +11,16 @@ featured: false
 
 ## The engineer
 
-I studied **Aerospace Engineering** at the Universitat Politècnica de València, with my final semester at the **University of Illinois Urbana-Champaign** in the USA (an M.Sc. graded A). Before finishing, I was already doing research: nine months in 2010 at Comet Ingeniería, developing a new methodology for composite bondings with the **finite element method**. It won the Bancaja prize for the best master's thesis.
+After two years of physics at the Universitat de València, I studied **Aerospace Engineering** at the Universitat Politècnica de València, spending my final semester at the **University of Illinois Urbana-Champaign**. My master's thesis was research in industry: nine months in 2010 at Comet Ingeniería (now Comet Aerospace), developing a new methodology for composite bonded joints with the **finite element method**. It won the Bancaja prize for the best master's thesis.
 
 ## The PhD
 
-After almost two years working with flight data at Air Nostrum, I moved from Valencia to Madrid in 2012 to do a **PhD in Fluid Mechanics** at Universidad Carlos III de Madrid. Two papers came out of it, in the *Journal of Fluid Mechanics* and the *Proceedings of the Combustion Institute*, and it was awarded cum laude. Daily battles with data taught me to squeeze value out of numbers and, maybe more importantly, to explain the result to people who didn't spend the night with the simulation.
+After almost two years working with flight data at Air Nostrum, I moved from Valencia to Madrid in 2012 to do a **PhD in Fluid Mechanics** at Universidad Carlos III de Madrid. It produced two papers, in the *Journal of Fluid Mechanics* and the *Proceedings of the Combustion Institute*, and was awarded cum laude. Years of working with large simulations taught me to extract value from numbers and, just as importantly, to explain the results to people who hadn't spent the night with the simulation.
 
 ## The stories
 
-Since I was a kid I've loved stories, so in 2018 I did a master's in Creative Writing (VIU) and spent years performing improv. Both turned out to be data skills in disguise: structure, audience, timing, and knowing what to leave out.
+I've loved stories since I was a kid, so in 2018 I completed a master's in Creative Writing (VIU) and spent years performing improv. Both turned out to be data skills in disguise: structure, audience, timing, and knowing what to leave out.
 
 ## The blog
 
-*Less Data, More Stories* is where those worlds meet: short, practical pills on data storytelling, visualization and, lately, working with AI.
+*Less Data, More Stories* is where those worlds meet: short, practical posts on data storytelling, visualization and, lately, working with AI.
