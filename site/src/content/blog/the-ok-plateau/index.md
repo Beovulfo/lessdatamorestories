@@ -1,7 +1,7 @@
 ---
 title: "The OK plateau"
 description: "AI was summarising my meeting notes and I was happy. That was the problem. A short story about getting stuck at “good enough”, twice."
-pubDate: 2026-12-15
+pubDate: 2026-12-17
 categories: ["Writing"]
 tags: ["ai", "agents", "claude", "productivity"]
 cover: ./cover.png

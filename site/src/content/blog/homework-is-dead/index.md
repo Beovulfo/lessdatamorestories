@@ -1,7 +1,7 @@
 ---
 title: "Homework is dead, long live homework"
 description: "Every student has AI now. I didn't change my exercises. I changed what I expect: go one step further, go deeper, try five approaches instead of one."
-pubDate: 2027-02-02
+pubDate: 2027-01-07
 categories: ["Data science"]
 tags: ["ai", "teaching", "learning"]
 cover: ./cover.png

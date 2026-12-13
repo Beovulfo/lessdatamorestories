@@ -1,7 +1,7 @@
 ---
 title: "No spoilers, please"
 description: "Students who practised with AI answers did better in practice and worse in the exam. Getting answers feels like learning. Here is how to ask for hints instead."
-pubDate: 2026-12-29
+pubDate: 2026-12-24
 categories: ["Data science"]
 tags: ["ai", "learning", "teaching"]
 cover: ./cover.png
@@ -41,7 +41,7 @@ Try first. Then, when you get stuck, steal this prompt:
 
 Too lazy to type that every time? Fair. Turn on **Learning mode** in Claude or **Study mode** in ChatGPT, and they will do it for you.
 
-This is part 2 of four posts on **learning with AI**. Next week: how to make AI quiz you, so the knowledge actually sticks.
+This is part 2 of four posts on **learning with AI**. Next up: how to make AI quiz you, so the knowledge actually sticks.
 
 ### So what?
 

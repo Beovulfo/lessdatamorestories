@@ -1,7 +1,7 @@
 ---
 title: "Explain it like I have 5 minutes"
 description: "Asking AI to explain something simply is a good start. Learning starts when you explain it back. Three prompts that turn AI into your sparring partner."
-pubDate: 2027-01-05
+pubDate: 2026-12-29
 categories: ["Data science"]
 tags: ["ai", "learning", "teaching"]
 cover: ./cover.png
@@ -34,7 +34,7 @@ Explain the idea in your own words, and ask AI to find the gaps. Explaining to y
 
 Testing beats rereading ([Roediger & Karpicke, 2006](https://doi.org/10.1111/j.1467-9280.2006.01693.x)). And spacing beats cramming ([Cepeda et al., 2006](https://pubmed.ncbi.nlm.nih.gov/16719566/)): five minutes today, five minutes on Friday, five minutes next week. Much better than one heroic hour the night before.
 
-This is part 3 of four posts on **learning with AI**. Next week: the checklist I give my students before they hand anything in.
+This is part 3 of four posts on **learning with AI**. Next up: the checklist I give my students before they hand anything in.
 
 ### So what?
 

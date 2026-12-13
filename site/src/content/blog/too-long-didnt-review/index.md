@@ -1,7 +1,7 @@
 ---
 title: "TL;DR: Too long, didn't review"
 description: "I got tired of reading pull requests written by agents. So I stopped. Now I say what must be true at the end, and only check the proof."
-pubDate: 2027-01-26
+pubDate: 2026-12-15
 categories: ["Data science"]
 tags: ["ai", "agents", "quality", "review"]
 cover: ./cover.png
@@ -39,7 +39,7 @@ No code harness needed. Before asking AI to analyse anything, write one line it 
 
 > Before you start: the total number of buses must be close to the official ~2,215. If your result is not, stop and tell me why.
 
-Remember [the 3,856 ghost buses](/blog/dont-count-on-it/)? That one line would have failed them on the spot.
+I learned this one the hard way: an AI once told me Madrid runs 3,856 buses. The real number is about 2,210. That one line would have stopped it on the spot. (Full story next week.)
 
 ### So what?
 
