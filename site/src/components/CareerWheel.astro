@@ -13,7 +13,7 @@ const LOGOS: Record<string, { src: string; dark?: boolean }> = {
   airnostrum: { src: '/logos/airnostrum.svg' }, aug: { src: '/logos/aug.svg', dark: true },
   upv: { src: '/logos/upv.svg' }, viu: { src: '/logos/viu.svg' },
   phd: { src: '/logos/uc3m.png', dark: true }, 'phd-research': { src: '/logos/uc3m.png', dark: true }, 'uc3m-teach': { src: '/logos/uc3m.png', dark: true },
-  'uv-physics': { src: '/logos/uv.svg', dark: true }, uiuc: { src: '/logos/illinois.png' }, 'dasca-cert': { src: '/logos/dasca.png', dark: true },
+  'uv-physics': { src: '/logos/uv.svg', dark: true }, uiuc: { src: '/logos/illinois.png' }, 'dasca-cert': { src: '/logos/dasca.png', dark: true }, thesis: { src: '/logos/comet.png', dark: true },
 };
 const FROM = 2003;
 const TO = 2027;
@@ -149,7 +149,6 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
       if (all) COLS.forEach((k, i) => place(boxes.filter((b) => b.c.classList.contains('k-' + k)), (i * 100) / 3, 100 / 3));
       else place(boxes, 0, 100);
       wrap.classList.toggle('multi', multi);
-      boxes.forEach((b) => b.c.classList.toggle('tall', !allMode && b.h > 260 && !b.c.querySelector('.marks li')));
       // nested chapters (a semester abroad) sit inside their parent box, at their dates
       boxes.forEach((b) => b.c.querySelectorAll<HTMLElement>('.nest').forEach((n) => {
         const head = b.c.querySelector<HTMLElement>('.head')!;
@@ -170,7 +169,6 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
           m.style.top = top + 'px'; last = top + 22;
         });
         b.c.classList.toggle('overfull', last > b.h + 2);
-        b.c.classList.toggle('tall', !allMode && b.h - last > 140);
       });
       const minStart = Math.min(...vis.map((c) => Number(c.dataset.start)));
       const bottom = Math.max(...boxes.map((b) => b.top + b.h));
@@ -304,11 +302,35 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
   .tiny .abbr { display: block; font-size: 0.75rem; }
   .short { padding-top: 0.6rem; padding-bottom: 0.6rem; }
   .named { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .wm { position: absolute; right: 1.4rem; bottom: 1.2rem; width: min(42%, 320px); max-height: 38%; object-fit: contain; object-position: right bottom; opacity: 0.07; filter: grayscale(1); pointer-events: none; display: none; }
-  .tall .wm { display: block; }
-  .wm.inv { filter: grayscale(1) invert(1); opacity: 0.1; }
-  :global([data-theme='dark']) .wm { filter: grayscale(1) invert(1); opacity: 0.08; }
-  :global([data-theme='dark']) .wm.inv { filter: grayscale(1); }
+  /* logo-first boxes: the logo fills the box as a background (cropped is fine);
+     the box in focus, or the one you hover or tap, fades it back and shows the details */
+  .card:has(.wm) { background: #fff; color: #111; }
+  .card:has(.wm.inv) { background: #1b1b1b; color: #f4f2ec; }
+  .wm { position: absolute; left: 50%; top: 50%; width: 118%; height: min(150%, 300px); transform: translate(-50%, -50%); object-fit: contain;
+    pointer-events: none; transition: opacity 0.35s ease, transform 0.5s ease, filter 0.35s; z-index: 0; }
+  .card:has(.wm) .head, .card:has(.wm) .marks, .card:has(.wm) .nest { position: relative; z-index: 1; }
+  .card:has(.wm) .marks { position: absolute; }
+  .card:has(.wm) .nest { position: absolute; }
+  .card:has(.wm) .ico.logo { display: none; }
+  .card:has(.wm) .head { grid-template-columns: 1fr; }
+  .card:has(.wm) .txt, .card:has(.wm) .marks { opacity: 0; transition: opacity 0.3s; }
+  .card:has(.wm) .meta { opacity: 1; }
+  .card:has(.wm) .txt { opacity: 1; }
+  .card:has(.wm) .txt > :not(.meta) { opacity: 0; transition: opacity 0.3s; }
+  .card.short:has(.wm) .meta { display: none; }
+  .card:has(.wm) .meta { display: inline-block; justify-self: start; font-size: 0.7rem; padding: 0.15rem 0.5rem; border-radius: 99px; background: rgba(255,255,255,0.85); color: #111; }
+  .card:has(.wm.inv) .meta { background: rgba(0,0,0,0.55); color: #fff; }
+  .cp-wrap:not([data-filter='all']) .card.on:has(.wm) .wm, .card.open:has(.wm) .wm, .card:hover:has(.wm) .wm { opacity: 0.09; transform: translate(-50%, -50%) scale(1.06); filter: grayscale(1); }
+  .cp-wrap:not([data-filter='all']) .card.on:has(.wm) :is(.txt > *, .marks), .card.open:has(.wm) :is(.txt > *, .marks), .card:hover:has(.wm) :is(.txt > *, .marks) { opacity: 1; }
+  .card:has(.wm) .named { position: static; width: auto; height: auto; clip: auto; overflow: visible; white-space: normal; }
+  .k-teaching:has(.wm) { border: 2px solid var(--hl); }
+  .cp-wrap[data-filter='all'] .card:has(.wm) .meta { display: none !important; }
+  .cp-wrap[data-filter='all'] .card:not(:has(.wm)) .head { height: 100%; place-content: center; text-align: center; }
+  .cp-wrap[data-filter='all'] .card:not(:has(.wm)) :is(.badge, .meta, .sub) { display: none; }
+  .cp-wrap[data-filter='all'] .card:not(:has(.wm)) h3 { display: block !important; font-size: 0.95rem; overflow-wrap: normal; }
+  .cp-wrap[data-filter='all'] .nest { background: #fff; border-color: #ddd; box-shadow: none; padding: 0.3rem; justify-content: center; left: 12%; right: 12%; }
+  .cp-wrap[data-filter='all'] .marks { display: none; }
+  @media (max-width: 760px) { .cp-wrap[data-filter='all'] .card:not(:has(.wm)) h3 { display: none !important; } .multi .card:has(.wm) .abbr { display: none !important; } }
   .nest { position: absolute; right: 0.7rem; width: min(58%, 340px); display: flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.6rem;
     background: var(--card); border: 1.5px solid var(--ink); border-radius: 10px; box-shadow: 3px 3px 0 var(--hl); z-index: 2; font-size: 0.78rem; line-height: 1.25; }
   .nest .nlogo { width: auto; height: 34px; padding: 3px 5px; flex: none; }
@@ -317,26 +339,14 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
   .ntxt b { font-size: 0.68rem; opacity: 0.75; font-weight: 600; }
   .narrow .nest { left: 0.5rem; right: 0.5rem; width: auto; }
   .narrow .ntxt { display: none; }
-  /* 'all': just the logos, filling each box */
-  .cp-wrap[data-filter='all'] .marks, .cp-wrap[data-filter='all'] .meta, .cp-wrap[data-filter='all'] .sub, .cp-wrap[data-filter='all'] .abbr { display: none !important; }
-  .cp-wrap[data-filter='all'] .card:has(.wm) .head { display: none; }
-  .cp-wrap[data-filter='all'] .card:has(.wm) { padding: 0; }
-  .cp-wrap[data-filter='all'] .wm { display: block; position: absolute; inset: 0; margin: auto; right: 0; bottom: 0; width: 78%; height: 78%; max-width: 78%; max-height: min(78%, 110px);
-    object-fit: contain; object-position: center; opacity: 1; filter: none; }
-  .cp-wrap[data-filter='all'] .card:has(.wm:not(.inv)) { background: #fff; }
-  .cp-wrap[data-filter='all'] .card:has(.wm.inv) { background: #1d1d1d; }
-  .cp-wrap[data-filter='all'] .card:not(:has(.wm)) .head { height: 100%; place-content: center; text-align: center; }
-  .cp-wrap[data-filter='all'] .card:not(:has(.wm)) .badge { display: none; }
-  .cp-wrap[data-filter='all'] .card:not(:has(.wm)) h3 { display: block !important; font-size: 0.95rem; overflow-wrap: normal; hyphens: manual; }
-  @media (max-width: 760px) { .cp-wrap[data-filter='all'] .card:not(:has(.wm)) h3 { font-size: 0.66rem; } }
-  .cp-wrap[data-filter='all'] .nest { background: #fff; border-color: #ddd; box-shadow: none; border-width: 1px; padding: 0.3rem; justify-content: center; left: 12%; right: 12%; }
   .marks { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; pointer-events: none; }
   .marks li { position: absolute; left: 1.1rem; right: 0.8rem; display: flex; align-items: center; gap: 0.5rem; height: 20px; font-size: 0.8rem; line-height: 1.2; white-space: nowrap; }
   .marks i { font-style: normal; color: var(--hl); font-size: 0.95rem; flex: none; }
-  .marks span { overflow: hidden; text-overflow: ellipsis; opacity: 0; transform: translateX(-4px); transition: opacity 0.25s, transform 0.25s; }
-  .card.on .marks span, .card.open .marks span, .card:hover .marks span { opacity: 1; transform: none; }
+  .marks span { overflow: hidden; text-overflow: ellipsis; }
+  .card:not(:has(.wm)) .marks span { opacity: 0; transition: opacity 0.25s; }
+  .card:not(:has(.wm)):is(.on, .open, :hover) .marks span { opacity: 1; }
   .card.on.overfull, .card.open.overfull, .card.overfull:hover { overflow: visible; z-index: 4; }
-  .overfull .marks span { background: var(--card); padding: 0 0.35rem; border-radius: 6px; }
+  .overfull .marks span { background: inherit; padding: 0 0.35rem; border-radius: 6px; }
   .narrow .marks li { left: 0.7rem; font-size: 0.72rem; }
   .short .marks, .tiny .marks { display: none; }
   .wins { list-style: none; margin: 0; padding: 0.5rem 0 0; border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); display: grid; gap: 0.2rem; }
