@@ -45,3 +45,12 @@ export const PATH: Step[] = [
   { id: 'viu', short: 'Creative Writing', lane: 'Education', org: 'Universidad Internacional de Valencia', mono: 'VIU', role: 'Master’s in Creative Writing', start: 2017.9, end: 2018.75, dates: '2018', weight: 1,
     line: 'Because stories matter. The other half of “less data, more stories”.' },
 ];
+
+/** Milestones shown as stars on the career wheel. year = decimal year. */
+export interface Milestone { id: string; year: number; when: string; title: string; line: string; link?: string; linkLabel?: string }
+export const MILESTONES: Milestone[] = [
+  { id: 'cumlaude', year: 2017.96, when: 'Dec 2017', title: 'PhD, cum laude', line: 'Doctorate in Fluid Mechanics at Universidad Carlos III de Madrid, awarded cum laude.' },
+  { id: 'jfm', year: 2017.75, when: 'Oct 2017', title: 'Paper in the Journal of Fluid Mechanics', line: '“A numerical study of a variable-density low-speed turbulent mixing layer”, with M. García-Villalba and O. Flores.', link: 'https://doi.org/10.1017/jfm.2017.583', linkLabel: 'read the paper' },
+  { id: 'bancaja', year: 2010.72, when: '2010', title: 'Bancaja award for my master’s thesis', line: 'An award for my finite element method research, before I even had my degree.' },
+  { id: 'fyi', year: 2009.46, when: 'Jun 2009', title: 'Airbus Fly Your Ideas: finalist', line: 'Finalist with the UPV “Big Bang Team” and a windowless cabin concept for a greener aircraft, presented at the Paris Air Show.' },
+];

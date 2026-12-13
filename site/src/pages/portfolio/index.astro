@@ -6,7 +6,7 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import { SOCIAL } from '../../consts';
 import toni from '../../assets/toni.jpeg';
-import CareerPath from '../../components/CareerPath.astro';
+import CareerWheel from '../../components/CareerWheel.astro';
 
 const projects = (await getCollection('portfolio')).sort((a, b) => a.data.order - b.data.order);
 const sectors = [...new Set(projects.map((p) => p.data.sector))];
@@ -55,8 +55,8 @@ const sectors = [...new Set(projects.map((p) => p.data.sector))];
   <section class="wrap section" id="path">
     <span class="kicker">// path</span>
     <h2>From aircraft<br />to <span class="hl">AI agents</span></h2>
-    <p class="path-lede">Aerospace engineer, airline safety data, a PhD on supercomputers, then data science for airlines, streaming and maps. Teaching all along the way.</p>
-    <CareerPath />
+    <p class="path-lede">Aerospace engineer, airline safety data, a PhD on supercomputers, then data science for airlines, streaming and maps. Teaching all along the way. Scroll the wheel.</p>
+    <CareerWheel />
   </section>
 </Base>
 

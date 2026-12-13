@@ -1,0 +1,175 @@
+---
+/**
+ * Career "roulette": a vertical wheel you scroll up and down through Toni's path.
+ * Chapter height grows with the years spent there. Style per kind:
+ * industry = solid ink, research = dotted, teaching = orange tint, education = outline, milestone = star.
+ */
+import { PATH, MILESTONES, LANES, FROM } from '../data/path';
+const NOW = 2026.95;
+type Item = { id: string; kind: string; anchor: number; start: number; end: number; title: string; sub: string; when: string; line: string; mono?: string; link?: string; linkLabel?: string; live?: boolean; h: number };
+const items: Item[] = [
+  ...PATH.map((s) => {
+    const end = s.end ?? NOW, yrs = end - s.start;
+    return { id: s.id, kind: s.lane.toLowerCase(), anchor: end, start: s.start, end, title: s.org, sub: s.role, when: s.dates, line: s.line, mono: s.mono, link: s.link, linkLabel: 'read the case', live: s.end === null, h: Math.round(Math.min(300, Math.max(118, 92 + 36 * yrs))) };
+  }),
+  ...MILESTONES.map((m) => ({ id: m.id, kind: 'milestone', anchor: m.year - 0.001, start: m.year, end: m.year, title: m.title, sub: '', when: m.when, line: m.line, link: m.link, linkLabel: m.linkLabel, h: 96 })),
+].sort((a, b) => b.anchor - a.anchor || LANES.indexOf(a.kind.replace(/^./, (c) => c.toUpperCase()) as any) - LANES.indexOf(b.kind.replace(/^./, (c) => c.toUpperCase()) as any));
+const KIND: Record<string, string> = { industry: 'experience', research: 'research', teaching: 'teaching', education: 'education', milestone: 'milestone' };
+const rail = (y: number) => ((NOW - y) / (NOW - FROM)) * 100; // 0% = now (top), 100% = 2005
+const laneX: Record<string, number> = { industry: 0, research: 1, teaching: 2, education: 3 };
+const fmtY = (y: number) => String(Math.floor(y));
+---
+<div class="cw">
+  <aside class="panel">
+    <p class="kind mono" data-panel="kind">experience</p>
+    <p class="years" data-panel="years">2022 → now</p>
+    <p class="org" data-panel="org">TomTom</p>
+    <div class="rail" aria-label="Timeline overview: click to jump">
+      <span class="ry mono" style="top:0">now</span>
+      {[2020, 2015, 2010, 2005].map((y) => <span class="ry mono" style={`top:${rail(y)}%`}>{y}</span>)}
+      {items.filter((i) => i.kind !== 'milestone').map((i) => (
+        <button type="button" class={`rs k-${i.kind}`} data-go={i.id} aria-label={`${i.title}, ${i.when}`}
+          style={`top:${rail(i.end)}%;height:${Math.max(rail(i.start) - rail(i.end), 1.2)}%;left:calc(2.6rem + ${laneX[i.kind]} * 22px)`} />
+      ))}
+      {items.filter((i) => i.kind === 'milestone').map((i) => (
+        <button type="button" class="rm" data-go={i.id} aria-label={i.title} style={`top:${rail(i.start)}%`}>✦</button>
+      ))}
+    </div>
+    <div class="legend mono">
+      <span><i class="sw k-industry"></i>experience</span><span><i class="sw k-research"></i>research</span>
+      <span><i class="sw k-teaching"></i>teaching</span><span><i class="sw k-education"></i>education</span>
+      <span><b class="star">✦</b>milestone</span>
+    </div>
+    <div class="nav">
+      <button type="button" class="nb mono" data-step="-1" aria-label="Previous">↑ newer</button>
+      <button type="button" class="nb mono" data-step="1" aria-label="Next">older ↓</button>
+    </div>
+  </aside>
+
+  <div class="wheel" tabindex="0" aria-label="Career wheel. Scroll or use the arrow keys.">
+    <div class="pad"></div>
+    {items.map((i) => (
+      <article class={`it k-${i.kind}${i.live ? ' live' : ''}`} data-id={i.id} data-kind={KIND[i.kind]}
+        data-years={i.kind === 'milestone' ? i.when : `${fmtY(i.start)} → ${i.live ? 'now' : fmtY(i.end)}`} data-org={i.title} style={`--h:${i.h}px`}>
+        {i.kind === 'milestone' ? (
+          <div class="ms"><b class="star">✦</b><div><p class="when mono">{i.when}</p><h3>{i.title}</h3><p class="line">{i.line}</p>{i.link && <a class="lk mono" href={i.link} target="_blank" rel="noopener">{i.linkLabel} ↗</a>}</div></div>
+        ) : (
+          <div class="ch">
+            <span class="badge mono">{i.mono}</span>
+            <div class="tx">
+              <p class="when mono">{i.when}{i.live && <b> · now</b>}</p>
+              <h3>{i.title}</h3>
+              <p class="sub mono">{i.sub}</p>
+              <p class="line">{i.line}</p>
+              {i.link && <a class="lk mono" href={i.link}>{i.linkLabel} →</a>}
+            </div>
+          </div>
+        )}
+      </article>
+    ))}
+    <div class="pad"></div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.cw').forEach((cw) => {
+    const wheel = cw.querySelector<HTMLElement>('.wheel')!;
+    const its = [...cw.querySelectorAll<HTMLElement>('.it')];
+    const set = (k: string, v: string) => { const el = cw.querySelector(`[data-panel=${k}]`); if (el) el.textContent = v; };
+    let active = -1, raf = 0;
+    const update = () => {
+      raf = 0;
+      const r = wheel.getBoundingClientRect(), mid = r.top + r.height / 2;
+      let best = 0, bestD = Infinity;
+      its.forEach((el, i) => {
+        const b = el.getBoundingClientRect(), d = (b.top + b.height / 2 - mid) / r.height;
+        const a = Math.abs(d);
+        el.style.setProperty('--s', String(1 - Math.min(0.14, a * 0.22)));
+        el.style.setProperty('--o', String(1 - Math.min(0.7, a * 1.1)));
+        el.style.setProperty('--ry', `${Math.max(-35, Math.min(35, d * 50))}deg`);
+        if (a < bestD) { bestD = a; best = i; }
+      });
+      if (best !== active) {
+        active = best; const el = its[best];
+        its.forEach((x, i) => x.classList.toggle('on', i === best));
+        set('kind', el.dataset.kind!); set('years', el.dataset.years!); set('org', el.dataset.org!);
+        cw.querySelectorAll('[data-go]').forEach((b) => b.classList.toggle('on', (b as HTMLElement).dataset.go === el.dataset.id));
+      }
+    };
+    const go = (i: number) => { const el = its[Math.max(0, Math.min(its.length - 1, i))]; wheel.scrollTo({ top: el.offsetTop - wheel.clientHeight / 2 + el.offsetHeight / 2, behavior: 'smooth' }); };
+    wheel.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    addEventListener('resize', update);
+    wheel.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); go(active + (e.key === 'ArrowDown' ? 1 : -1)); }
+    });
+    cw.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => go(active + Number(b.dataset.step))));
+    cw.querySelectorAll<HTMLElement>('[data-go]').forEach((b) => b.addEventListener('click', () => go(its.findIndex((x) => x.dataset.id === b.dataset.go))));
+    its.forEach((el, i) => el.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('a') && i !== active) go(i); }));
+    update();
+  });
+</script>
+
+<style>
+  .cw { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: stretch; }
+  .panel { position: relative; display: flex; flex-direction: column; border: 2px solid var(--ink); border-radius: 18px; padding: 1.4rem; background: var(--card); box-shadow: 8px 8px 0 var(--ink); min-height: 560px; }
+  .kind { margin: 0; font-size: 0.78rem; color: var(--hl-ink); font-weight: 700; }
+  .kind::before { content: '// '; }
+  .years { margin: 0.3rem 0 0; font: 700 clamp(2rem, 4.2vw, 3.1rem)/1 var(--f-display); letter-spacing: -0.06em; }
+  .org { margin: 0.5rem 0 1rem; font-weight: 600; color: var(--ink-2); min-height: 2.6em; }
+  .rail { position: relative; flex: 1; min-height: 260px; margin: 0.5rem 0 1rem; border-left: 2px solid var(--ink); margin-left: 2.2rem; }
+  .ry { position: absolute; left: -2.6rem; transform: translateY(-50%); font-size: 0.66rem; color: var(--mute); }
+  .rs { position: absolute; width: 16px; padding: 0; border-radius: 4px; cursor: pointer; transform: translateX(-2.3rem); transition: transform 0.2s, box-shadow 0.2s; }
+  .rs.on, .rs:hover { box-shadow: 0 0 0 3px var(--hl); }
+  .rm { position: absolute; left: -0.62rem; transform: translateY(-50%); background: none; border: 0; padding: 0; color: var(--hl); font-size: 1rem; line-height: 1; cursor: pointer; }
+  .rm.on { transform: translateY(-50%) scale(1.5); }
+  .legend { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; font-size: 0.68rem; color: var(--mute); }
+  .legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .sw { display: inline-block; width: 14px; height: 10px; border-radius: 3px; }
+  .nav { display: flex; gap: 0.5rem; margin-top: 0.9rem; }
+  .nb { flex: 1; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); border-radius: 999px; padding: 0.5rem; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+  .nb:hover { background: var(--ink); color: var(--paper); }
+
+  /* kinds: no new colours, only ink, paper, pattern and the one highlight */
+  .k-industry { background: var(--ink); color: var(--paper); border: 1.5px solid var(--ink); }
+  .k-research { background: radial-gradient(var(--mute) 1px, transparent 1.2px) 0 0 / 8px 8px, var(--paper-2); color: var(--ink); border: 1.5px solid var(--line); }
+  .k-teaching { background: var(--hl-soft); color: var(--ink); border: 1.5px solid var(--hl); }
+  .k-education { background: transparent; color: var(--ink); border: 1.5px dashed var(--mute); }
+  .sw.k-education { border-width: 1.5px; }
+
+  .wheel { position: relative; height: 640px; overflow-y: auto; scroll-snap-type: y mandatory; perspective: 900px; scrollbar-width: none; outline: none;
+    -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+  .wheel::-webkit-scrollbar { display: none; }
+  .wheel:focus-visible { box-shadow: inset 0 0 0 3px var(--hl); border-radius: 18px; }
+  .pad { height: calc(50% - 60px); }
+  .it { min-height: var(--h); margin: 0 0.8rem 0.9rem; border-radius: 16px; scroll-snap-align: center; cursor: pointer;
+    transform: rotateX(var(--ry, 0deg)) scale(var(--s, 1)); opacity: var(--o, 1); transition: box-shadow 0.25s; display: flex; }
+  .it.on { box-shadow: 6px 6px 0 var(--hl); cursor: default; }
+  .ch { display: grid; grid-template-columns: auto 1fr; gap: 1rem; padding: 1.2rem 1.3rem; align-items: start; width: 100%; }
+  .badge { display: grid; place-items: center; min-width: 54px; height: 54px; padding: 0 6px; border-radius: 12px; font-weight: 700; font-size: 0.85rem; letter-spacing: -0.03em; background: var(--paper); color: var(--ink); border: 1.5px solid currentColor; }
+  .k-industry .badge { background: var(--paper); color: var(--ink); }
+  .live .badge { background: var(--hl); color: var(--on-hl); border-color: var(--hl); }
+  .when { margin: 0; font-size: 0.74rem; opacity: 0.75; }
+  .when b { color: var(--hl); opacity: 1; }
+  .it h3 { font-size: clamp(1.25rem, 2.4vw, 1.7rem); margin: 0.2rem 0 0.25rem; }
+  .sub { margin: 0; font-size: 0.8rem; font-weight: 600; }
+  .line { margin: 0.55rem 0 0; font-size: 0.98rem; opacity: 0.9; max-width: 52ch; }
+  .lk { display: inline-block; margin-top: 0.6rem; font-size: 0.76rem; font-weight: 700; color: inherit; text-decoration-color: var(--hl); text-underline-offset: 3px; }
+  .k-milestone { background: transparent; border: 0; }
+  .ms { display: grid; grid-template-columns: auto 1fr; gap: 0.9rem; align-items: start; padding: 0.9rem 1.2rem; width: 100%; border-radius: 16px; border: 2px solid var(--hl); background: var(--card); }
+  .star { color: var(--hl); font-size: 1.8rem; line-height: 1; }
+  .legend .star { font-size: 0.9rem; }
+  .ms h3 { font-size: clamp(1.1rem, 2vw, 1.35rem); }
+
+  @media (max-width: 860px) {
+    .cw { grid-template-columns: 1fr; }
+    .panel { min-height: 0; padding: 1rem 1.1rem; box-shadow: 5px 5px 0 var(--ink); }
+    .rail { display: none; }
+    .years { font-size: 2.1rem; }
+    .org { min-height: 0; margin-bottom: 0.6rem; }
+    .wheel { height: 72vh; }
+    .it { margin: 0 0.2rem 0.8rem; }
+    .ch { padding: 1rem; gap: 0.8rem; }
+    .badge { min-width: 44px; height: 44px; font-size: 0.72rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .it { transform: none; } .wheel { scroll-behavior: auto; } }
+</style>
