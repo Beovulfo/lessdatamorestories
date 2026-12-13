@@ -9,6 +9,8 @@ coverAlt: "A blue broom sweeping clutter away from a clean bar chart: 3D text, l
 draft: false
 ---
 
+import Makeover from '../../../components/Makeover.astro';
+
 In [The Viz Diet](/blog/the-viz-diet/) I asked you to put your charts on a diet: fewer colours, honest axes, no pies for dessert. Good advice. But diets are hard. So here is the shortcut: one prompt that does the diet for you.
 
 ### A real one, from my datathon workshop
@@ -17,8 +19,7 @@ For the IE Sustainability Datathon, students worked with EMT Madrid's public fle
 
 The message hiding in it: between 2020 and 2025, Madrid added about **76 zero-emission buses a year**. To have the whole fleet zero-emission by 2030, it needs about **350 a year**. That's 4.6 times faster.
 
-![Before: a stacked bar chart of EMT's fleet by fuel type, 2020 to 2025, in four bright colours with a legend, gridlines and every value labelled. After: one line of zero-emission buses growing from 81 to 462, then two paths to 2030: today's pace reaching about 840, and the needed path reaching all 2,210, in blue. Title: Madrid must go 4.6x faster to go zero-emission by 2030.](./before-after.png)
-*Figure 1. Same data. Left: the default. Right: after the prompt. Source: EMT Madrid open data.*
+<Makeover kind="pace" before="the default" after="after one prompt" illustrative={false} caption="Figure 1. Same data. Click to declutter. Source: EMT Madrid open data, fleet history." />
 
 ### The prompt
 

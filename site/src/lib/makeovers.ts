@@ -4,7 +4,7 @@
  * The same code renders on the server (t = 0) and animates in the browser.
  * Colours come from CSS classes (theme-aware): .ink .mute .line .hl .grid .r0-.r4 (rainbow "before" colours).
  */
-export type Kind = 'pie' | 'axis' | 'line' | 'sowhat' | 'dates' | 'count';
+export type Kind = 'pie' | 'axis' | 'line' | 'sowhat' | 'dates' | 'count' | 'pace';
 export const W = 520;
 export const H = 320;
 
@@ -211,7 +211,55 @@ function count(t: number) {
   return out;
 }
 
+/* ---------- 7. fleet by fuel -> zero-emission pace (real EMT Madrid open data) ---------- */
+const FLEET: [number, number, number, number, number][] = [
+  // year, electric, CNG, diesel, hydrogen (distinct vehicles on 31 Dec)
+  [2020, 81, 1569, 416, 0], [2021, 130, 1656, 309, 0], [2022, 180, 1910, 0, 0],
+  [2023, 265, 1837, 0, 0], [2024, 380, 1765, 0, 0], [2025, 452, 1748, 0, 10],
+];
+function pace(t: number) {
+  let out = titles(t, 'EMT Fleet Composition by Fuel Type 2020-2025', 'Madrid must go <tspan class="em">4.6x faster</tspan> to go zero-emission by 2030',
+    'number of vehicles, by fuel', 'zero-emission buses in the fleet, end of year · EMT open data');
+  const a = 1 - seg(t, 0, 0.45), b = seg(t, 0.45, 1);
+  const y0 = 270;
+  if (a > 0.01) {
+    // the default: stacked rainbow bars, gridlines, legend, every number
+    const sc = 200 / 2300, bw = 44;
+    for (let k = 0; k <= 2000; k += 500) out += `<line x1="40" y1="${f(y0 - k * sc)}" x2="500" y2="${f(y0 - k * sc)}" class="grid" opacity="${f(a)}"/>` + txt(34, y0 - k * sc + 4, String(k), 'tick', a, 'end');
+    FLEET.forEach(([yr, ...v], i) => {
+      const x = 60 + i * 74; let base = y0;
+      v.forEach((n, j) => {
+        if (!n) return; const h = n * sc;
+        out += `<rect x="${x}" y="${f(base - h)}" width="${bw}" height="${f(h)}" class="r${[0, 1, 3, 2][j]}" opacity="${f(a)}"/>`;
+        if (h > 12) out += txt(x + bw / 2, base - h / 2 + 4, String(n), 'tick', a, 'middle');
+        base -= h;
+      });
+      out += txt(x + bw / 2, y0 + 15, String(yr), 'tick', a, 'middle');
+    });
+    ['Electric', 'CNG', 'Diesel', 'Hydrogen'].forEach((n, j) => {
+      out += `<rect x="${60 + j * 100}" y="296" width="10" height="10" class="r${[0, 1, 3, 2][j]}" opacity="${f(a)}"/>` + txt(74 + j * 100, 305, n, 'tick', a);
+    });
+  }
+  if (b > 0.01) {
+    // the message: one line, two futures
+    const X = (y: number) => 40 + (y - 2020) * 30, Y = (v: number) => y0 - v * 0.085;
+    out += `<line x1="40" y1="${y0}" x2="${f(X(2030) + 8)}" y2="${y0}" class="axis" opacity="${f(b)}"/>`;
+    [2020, 2025, 2030].forEach((y) => (out += txt(X(y), y0 + 16, String(y), 'tick', b, 'middle')));
+    const pts = FLEET.map(([yr, el, , , h]) => `${f(X(yr))},${f(Y(el + h))}`).join(' ');
+    out += `<polyline points="${pts}" fill="none" style="stroke:var(--ink)" stroke-width="3" opacity="${f(b)}"/>`;
+    out += txt(X(2025) - 6, Y(462) - 10, '462 today', 'lbl', b, 'end');
+    const c = seg(t, 0.7, 1);
+    const xp = X(2025) + (X(2030) - X(2025)) * c;
+    out += `<line x1="${f(X(2025))}" y1="${f(Y(462))}" x2="${f(xp)}" y2="${f(Y(462 + 380 * c))}" class="pline grey" stroke-dasharray="6 5"/>`;
+    out += `<line x1="${f(X(2025))}" y1="${f(Y(462))}" x2="${f(xp)}" y2="${f(Y(462 + 1748 * c))}" class="pline thick"/>`;
+    out += txt(X(2030) + 10, Y(2210) + 4, 'needed: all 2,210', 'val em', c) + txt(X(2030) + 10, Y(2210) + 20, '~350 new buses a year', 'sub', c);
+    out += txt(X(2030) + 10, Y(842) + 4, "today's pace: ~840", 'val mute', c) + txt(X(2030) + 10, Y(842) + 20, '~76 new buses a year', 'sub', c);
+    out += txt(0, 305, 'assumes the fleet stays at 2,210 buses', 'sub', c);
+  }
+  return out;
+}
+
 export function draw(kind: Kind, t: number): string {
-  const body = kind === 'count' ? count(t) : kind === 'pie' ? pie(t) : kind === 'axis' ? axis(t) : kind === 'line' ? line(t) : kind === 'sowhat' ? sowhat(t) : dates(t);
+  const body = kind === 'pace' ? pace(t) : kind === 'count' ? count(t) : kind === 'pie' ? pie(t) : kind === 'axis' ? axis(t) : kind === 'line' ? line(t) : kind === 'sowhat' ? sowhat(t) : dates(t);
   return body;
 }

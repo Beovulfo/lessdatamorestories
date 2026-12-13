@@ -3,7 +3,7 @@
  * Interactive before/after chart for blog posts (use in .mdx):
  *   import Makeover from '../../../components/Makeover.astro';
  *   <Makeover kind="axis" caption="Figure 1. …" />
- * kinds: pie | axis | line | sowhat | dates (chart speed dating) | count (rows vs distinct)
+ * kinds: pie | axis | line | sowhat | dates (chart speed dating) | count (rows vs distinct) | pace (fleet by fuel -> zero-emission pace)
  */
 import { draw, DATES, W, H, type Kind } from '../lib/makeovers';
 interface Props { kind: Kind; caption?: string; before?: string; after?: string; illustrative?: boolean }
