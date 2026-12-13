@@ -20,8 +20,9 @@ Astro static site: Toni Almagro's **blog + portfolio**. No services pages, ever.
 - Set `draft: false` and a future `pubDate`: the post stays hidden until the daily scheduled deploy (05:17 UTC) on or after that date.
 
 ## Design rules
-- Black & white from the designer's logo + ONE highlight colour (`--hl`). Don't add other colours.
-- Headings: Roboto Mono 700, tight tracking. Body: Source Serif 4. UI labels: mono, lowercase, `<tag />` style.
+- The brand is the **Less Data More Stories theme**: see `THEME.md` (tokens live in `src/styles/global.css`).
+- Pure white / true black from the designer's logo + ONE highlight colour (`--hl`, electric blue #2b3bff). Don't add other colours.
+- Headings: Roboto Mono 700, tight tracking. Body: Inter. UI labels: mono, lowercase, `<tag />` style.
 - Logos come only from `site/public/brand/` / `src/assets/brand.json` (designer files). Don't redraw or restyle the letterforms;
   the only allowed change is colouring the swapped code symbols with `--hl`.
 - The home hero must keep the designer's animated logo (Lottie, GIF fallback).

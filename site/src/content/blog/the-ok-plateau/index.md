@@ -5,13 +5,15 @@ pubDate: 2026-12-15
 categories: ["Writing"]
 tags: ["ai", "agents", "claude", "productivity"]
 cover: ./cover.png
-coverAlt: "Minimal line drawing: a tiny figure naps on a long flat line labelled OK, while an orange staircase at the end rises towards the words what if?"
+coverAlt: "A blackboard with 0 K written in chalk, underlined, with zero killed written below and a small chalk aeroplane"
 draft: false
 ---
 
 Once upon a time (like, a few months ago), I was very proud of myself. I was leading an initiative across my unit at work, and AI was writing my meeting minutes. Paste the notes, get a clean summary, update the wiki page. Done. Next meeting.
 
 Life was **OK**. And that was exactly the problem.
+
+*(Fun fact: a popular, and probably false, story says "OK" comes from "0 killed" in wartime reports. My version was less dramatic: zero progress.)*
 
 ### The OK plateau
 

@@ -1,7 +1,7 @@
 @import '@fontsource-variable/roboto-mono/wght.css';
 @import '@fontsource-variable/roboto-mono/wght-italic.css';
-@import '@fontsource-variable/source-serif-4/opsz.css';
-@import '@fontsource-variable/source-serif-4/opsz-italic.css';
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/inter/wght-italic.css';
 
 /* ------------------------------------------------------------------
    LDMS theme — "grey everything, highlight one thing"
@@ -11,21 +11,21 @@
    decluttered chart.
 ------------------------------------------------------------------- */
 :root {
-  --paper: #f5f4ef;
-  --paper-2: #ebe9e2;
-  --ink: #0b0b0b;
-  --ink-2: #3a3a38;
-  --mute: #6d6c67;
-  --line: #d7d4ca;
-  --hl: #ff5c1a;          /* highlight — only colour in the system */
-  --hl-ink: #c2410c;      /* highlight for text on paper (AA) */
-  --hl-soft: #ffe1d2;
-  --on-hl: #0b0b0b;
+  --paper: #ffffff;
+  --paper-2: #f2f2f2;
+  --ink: #0a0a0a;
+  --ink-2: #333333;
+  --mute: #6b6b6b;
+  --line: #e2e2e2;
+  --hl: #2b3bff;          /* highlight — only colour in the system (electric blue) */
+  --hl-ink: #1f2fe6;      /* highlight for text on paper (AA) */
+  --hl-soft: #e7e9ff;
+  --on-hl: #ffffff;
   --card: #ffffff;
-  --shadow: 0 1px 0 var(--line), 0 12px 32px -18px rgb(0 0 0 / 0.25);
+  --shadow: 0 1px 0 var(--line), 0 12px 32px -18px rgb(0 0 0 / 0.22);
 
   --f-display: 'Roboto Mono Variable', 'Roboto Mono', ui-monospace, monospace;
-  --f-body: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif;
+  --f-body: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --f-mono: 'Roboto Mono Variable', 'Roboto Mono', ui-monospace, monospace;
 
   --wrap: 1180px;
@@ -35,15 +35,16 @@
 }
 
 :root[data-theme='dark'] {
-  --paper: #0b0b0b;
-  --paper-2: #161615;
-  --ink: #f2f1ec;
-  --ink-2: #c9c7bf;
-  --mute: #8f8d86;
-  --line: #2a2a28;
-  --hl-ink: #ff7a45;
-  --hl-soft: #3a1a0c;
-  --card: #121211;
+  --paper: #000000;
+  --paper-2: #101010;
+  --ink: #f5f5f5;
+  --ink-2: #c8c8c8;
+  --mute: #8c8c8c;
+  --line: #262626;
+  --hl: #4d5bff;
+  --hl-ink: #8f99ff;
+  --hl-soft: #121640;
+  --card: #0b0b0b;
   --shadow: 0 1px 0 var(--line), 0 12px 32px -18px rgb(0 0 0 / 0.8);
   color-scheme: dark;
 }
