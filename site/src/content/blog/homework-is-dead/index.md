@@ -21,8 +21,8 @@ I didn't throw my exercises away. I changed the **expectation**. The question ca
 - **Go deeper.** Pick the most surprising thing in the data and dig until you understand why.
 - **Five approaches instead of one.** Don't give me one model. Give me five different ones, compare them, and tell me which one you'd trust, and why.
 
-![Same churn exercise twice: the old expectation is one answer, the new expectation is one step further, one topic deeper, and five approaches compared.](./old-vs-new.png)
-*Figure 1. Same exercise, new expectation.*
+![Two decision trees. Before: one path explored, the rest of the branches untouched in light grey. With AI: every branch explored, and one path highlighted as the one you would trust.](./branches.png)
+*Figure 1. Same question. Before, you had time for one branch. Now you can try them all, and then choose.*
 
 ### Why it works
 
