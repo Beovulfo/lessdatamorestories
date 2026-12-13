@@ -1,5 +1,5 @@
 ---
-title: "Make it fail first"
+title: "TL;DR: Too long, didn't review"
 description: "I got tired of reading pull requests written by agents. So I stopped. Now I say what must be true at the end, and only check the proof."
 pubDate: 2027-01-26
 categories: ["Data science"]
@@ -41,4 +41,4 @@ Remember [the 3,856 ghost buses](/blog/dont-count-on-it/)? That one line would h
 
 Next time you hand a task to AI, start with *"This is done when…"* and a short list. Make sure it fails before, and passes after. Then read the proof, not the novel.
 
-Make it fail first. Then make it pass. And give your eyes a break. 👀
+TL;DR: write the list first, read the proof last. Your eyes will thank you. 👀
