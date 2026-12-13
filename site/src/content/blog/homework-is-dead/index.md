@@ -9,7 +9,7 @@ coverAlt: "A homework notebook wearing a small crown"
 draft: false
 ---
 
-Any student can now paste an exercise into AI and get a correct, average answer in seconds. So the old homework is dead: "build a model to predict churn" takes one prompt.
+Any student can now paste an exercise into AI and have it solved in seconds. So the old homework is dead: "build a model to predict churn" takes one prompt.
 
 Long live homework.
 
@@ -27,8 +27,6 @@ I didn't throw my exercises away. I changed the **expectation**. The question ca
 ### Why it works
 
 AI makes the first answer cheap. So the first answer is no longer the work. The work is everything after it: comparing, questioning, choosing. That's exactly the part AI can't do for you, and exactly the part your future job will pay for.
-
-It also fixes the [average answer problem](/blog/no-spoilers-please/). When ten students hand in one model each, they all look the same. When each of them compares five, every story is different.
 
 This is part 4 of five posts on **learning with AI**. Next up: the checklist to tick before you hand anything in.
 
