@@ -1,247 +1,165 @@
 ---
 /**
- * Career "roulette": a vertical wheel you scroll up and down through Toni's path.
- * Chapter height grows with the years spent there. Style per kind:
- * industry = solid ink, research = dotted, teaching = orange tint, education = outline, milestone = star.
+ * Career path: a vertical timeline fixed on the left + a scrolling column of light cards.
+ * As you scroll, the years on the left roll back in time. Years only, no months.
+ * Order: newest first, by when each chapter ended (ongoing = now), so time only moves backwards.
+ * Card style per kind: experience = solid ink, research = dotted, teaching = orange tint,
+ * education = dashed outline, milestone = star.
  */
-import { PATH, MILESTONES, LANES, FROM } from '../data/path';
+import { PATH, MILESTONES, LANES } from '../data/path';
 const NOW = 2026.95;
-type Item = { id: string; kind: string; anchor: number; start: number; end: number; title: string; sub: string; when: string; line: string; mono?: string; link?: string; linkLabel?: string; live?: boolean; h: number };
+const FROM = 2009;
+const TO = 2027;
+type Item = { id: string; kind: string; key: number; title: string; sub: string; years: string; mono?: string; live?: boolean };
+const y = (v: number) => String(Math.floor(v));
 const items: Item[] = [
-  ...PATH.map((s) => {
-    const end = s.end ?? NOW, yrs = end - s.start;
-    return { id: s.id, kind: s.lane.toLowerCase(), anchor: end, start: s.start, end, title: s.org, sub: s.role, when: s.dates, line: s.line, mono: s.mono, link: s.link, linkLabel: 'read the case', live: s.end === null, h: Math.round(Math.min(300, Math.max(118, 92 + 36 * yrs))) };
-  }),
-  ...MILESTONES.map((m) => ({ id: m.id, kind: 'milestone', anchor: m.year - 0.001, start: m.year, end: m.year, title: m.title, sub: '', when: m.when, line: m.line, link: m.link, linkLabel: m.linkLabel, h: 96 })),
-].sort((a, b) => b.anchor - a.anchor || LANES.indexOf(a.kind.replace(/^./, (c) => c.toUpperCase()) as any) - LANES.indexOf(b.kind.replace(/^./, (c) => c.toUpperCase()) as any));
-const KIND: Record<string, string> = { industry: 'experience', research: 'research', teaching: 'teaching', education: 'education', milestone: 'milestone' };
-const laneX: Record<string, number> = { industry: 0, research: 1, teaching: 2, education: 3 };
-const fmtY = (y: number) => String(Math.floor(y));
-const YEARS = Array.from({ length: 2027 - FROM + 1 }, (_, k) => FROM + k);
+  ...PATH.map((s) => ({
+    id: s.id, kind: s.lane.toLowerCase(), key: s.end ?? NOW, title: s.org, sub: s.role.split(' · ')[0], mono: s.mono, live: s.end === null,
+    years: s.end === null ? `${y(s.start)} – now` : y(s.start) === y(s.end) ? y(s.start) : `${y(s.start)} – ${y(s.end)}`,
+  })),
+  ...MILESTONES.map((m) => ({ id: m.id, kind: 'milestone', key: m.year, title: m.title, sub: '', years: y(m.year) })),
+].sort((a, b) => b.key - a.key || LANES.indexOf((a.kind[0].toUpperCase() + a.kind.slice(1)) as any) - LANES.indexOf((b.kind[0].toUpperCase() + b.kind.slice(1)) as any));
+const YEARS = Array.from({ length: TO - FROM + 1 }, (_, k) => TO - k); // 2027 … 2009
+const LABEL: Record<string, string> = { industry: 'experience', research: 'research', teaching: 'teaching', education: 'education', milestone: '✦ milestone' };
 ---
-<div class="cw-top">
+<div class="cp-wrap">
   <div class="chips filt" role="group" aria-label="Filter the path">
-    {[['all','all'],['industry','experience'],['research','research'],['teaching','teaching'],['education','education'],['milestone','✦ milestones']].map(([k, l]) => (
+    {[['all', 'all'], ['industry', 'experience'], ['research', 'research'], ['teaching', 'teaching'], ['education', 'education'], ['milestone', '✦ milestones']].map(([k, l]) => (
       <button type="button" class="chip" data-filter={k} aria-pressed={k === 'all' ? 'true' : 'false'}>{l}</button>
     ))}
   </div>
-</div>
-<div class="cw">
-  <aside class="panel">
-    <p class="kind mono" data-panel="kind">experience</p>
-    <p class="years" data-panel="years">2022 → now</p>
-    <p class="org" data-panel="org">TomTom</p>
-    <div class="tl" aria-label="Timeline: moves as you scroll the wheel; click to jump">
-      <div class="tl-strip">
-        {YEARS.map((y) => <span class="tk" data-yr={y} style={`--p:${y - FROM}`}><b class="mono">{y}</b></span>)}
-        {items.filter((i) => i.kind !== 'milestone').map((i) => (
-          <button type="button" class={`rs k-${i.kind}`} data-go={i.id} aria-label={`${i.title}, ${i.when}`}
-            style={`--a:${i.start - FROM};--b:${i.end - FROM};--l:${laneX[i.kind]}`} />
-        ))}
-        {items.filter((i) => i.kind === 'milestone').map((i) => (
-          <button type="button" class="rm" data-go={i.id} aria-label={i.title} style={`--p:${i.start - FROM}`}>✦</button>
-        ))}
-      </div>
-      <i class="tl-play" aria-hidden="true"></i>
-      <span class="tl-now mono" aria-hidden="true">2026</span>
-    </div>
-    <div class="legend mono">
-      <span><i class="sw k-industry"></i>experience</span><span><i class="sw k-research"></i>research</span>
-      <span><i class="sw k-teaching"></i>teaching</span><span><i class="sw k-education"></i>education</span>
-      <span><b class="star">✦</b>milestone</span>
-    </div>
-  </aside>
 
-  <div class="wheel" tabindex="0" aria-label="Career wheel. Scroll or use the arrow keys.">
-    <div class="pad"></div>
-    {items.map((i) => (
-      <article class={`it k-${i.kind}${i.live ? ' live' : ''}`} data-id={i.id} data-y={((i.start + i.end) / 2).toFixed(3)} data-kind={KIND[i.kind]}
-        data-years={i.kind === 'milestone' ? i.when : `${fmtY(i.start)} → ${i.live ? 'now' : fmtY(i.end)}`} data-org={i.title} style={`--h:${i.h}px`}>
-        {i.kind === 'milestone' ? (
-          <div class="ms"><b class="star">✦</b><div><p class="when mono">{i.when}</p><h3>{i.title}</h3><p class="line">{i.line}</p>{i.link && <a class="lk mono" href={i.link} target="_blank" rel="noopener">{i.linkLabel} ↗</a>}</div></div>
-        ) : (
-          <div class="ch">
-            <span class="badge mono">{i.mono}</span>
-            <div class="tx">
-              <p class="when mono">{i.when}{i.live && <b> · now</b>}</p>
-              <h3>{i.title}</h3>
-              <p class="sub mono">{i.sub}</p>
-              <p class="line">{i.line}</p>
-              {i.link && <a class="lk mono" href={i.link}>{i.linkLabel} →</a>}
-            </div>
+  <div class="cp">
+    <div class="years" aria-hidden="true">
+      <div class="strip">
+        {YEARS.map((yr) => <span class="yr mono" data-yr={yr} style={`--i:${TO - yr}`}>{yr === 2027 ? '' : yr}</span>)}
+      </div>
+      <i class="play"></i>
+    </div>
+
+    <div class="col" tabindex="0" aria-label="Career path, newest first. Scroll to go back in time.">
+      <div class="pad"></div>
+      {items.map((i) => (
+        <article class={`card k-${i.kind}${i.live ? ' live' : ''}`} data-id={i.id} data-key={i.key.toFixed(3)}>
+          {i.kind === 'milestone' ? <b class="ico star">✦</b> : <span class="ico badge mono">{i.mono}</span>}
+          <div class="txt">
+            <p class="meta mono">{i.years}<span class="kind"> · {LABEL[i.kind]}</span></p>
+            <h3>{i.title}</h3>
+            {i.sub && <p class="sub">{i.sub}</p>}
           </div>
-        )}
-      </article>
-    ))}
-    <div class="pad"></div>
+        </article>
+      ))}
+      <div class="pad"></div>
+    </div>
   </div>
 </div>
 
 <script>
-  document.querySelectorAll<HTMLElement>('.cw').forEach((cw) => {
-    const wheel = cw.querySelector<HTMLElement>('.wheel')!;
-    const its = [...cw.querySelectorAll<HTMLElement>('.it')];
-    const set = (k: string, v: string) => { const el = cw.querySelector(`[data-panel=${k}]`); if (el) el.textContent = v; };
-    let active = -1, raf = 0;
-    const tl = cw.querySelector<HTMLElement>('.tl')!;
-    const strip = cw.querySelector<HTMLElement>('.tl-strip')!;
-    const nowEl = cw.querySelector<HTMLElement>('.tl-now')!;
-    const ticks = [...cw.querySelectorAll<HTMLElement>('.tk')];
-    const FROM = 2005, SPAN = 2027 - 2005;
-    let lastYr = '';
-    const moveTime = (mid: number) => {
-      const vis = its.filter((x) => !x.hidden);
-      const cs = vis.map((x) => { const b = x.getBoundingClientRect(); return b.top + b.height / 2; });
-      let y = Number(vis[0]?.dataset.y ?? 2026);
-      for (let k = 0; k < vis.length; k++) {
-        if (cs[k] >= mid) {
-          if (k === 0) { y = Number(vis[0].dataset.y); break; }
-          const t = (mid - cs[k - 1]) / (cs[k] - cs[k - 1]);
-          y = Number(vis[k - 1].dataset.y) + (Number(vis[k].dataset.y) - Number(vis[k - 1].dataset.y)) * t; break;
-        }
-        y = Number(vis[k].dataset.y);
-      }
-      const vert = !matchMedia('(max-width: 860px)').matches;
-      const len = vert ? strip.offsetHeight : strip.offsetWidth;
-      const pos = vert ? (1 - (y - FROM) / SPAN) * len : ((y - FROM) / SPAN) * len;
-      const box = vert ? tl.clientHeight : tl.clientWidth;
-      strip.style.transform = vert ? `translateY(${box / 2 - pos}px)` : `translateX(${box / 2 - pos}px)`;
-      const yr = String(Math.min(2026, Math.floor(y)));
-      if (yr !== lastYr) { lastYr = yr; nowEl.textContent = yr; ticks.forEach((t) => t.classList.toggle('cur', t.dataset.yr === yr)); }
-    };
+  document.querySelectorAll<HTMLElement>('.cp-wrap').forEach((wrap) => {
+    const col = wrap.querySelector<HTMLElement>('.col')!;
+    const box = wrap.querySelector<HTMLElement>('.years')!;
+    const strip = wrap.querySelector<HTMLElement>('.strip')!;
+    const yrs = [...wrap.querySelectorAll<HTMLElement>('.yr')];
+    const cards = [...wrap.querySelectorAll<HTMLElement>('.card')];
+    const TO = 2027;
+    let raf = 0, lastYr = '';
     const update = () => {
       raf = 0;
-      const r = wheel.getBoundingClientRect(), mid = r.top + r.height / 2;
-      let best = 0, bestD = Infinity;
-      its.forEach((el, i) => {
-        if (el.hidden) return;
-        const b = el.getBoundingClientRect(), d = (b.top + b.height / 2 - mid) / r.height;
-        const a = Math.abs(d);
-        el.style.setProperty('--s', String(1 - Math.min(0.14, a * 0.22)));
-        el.style.setProperty('--o', String(1 - Math.min(0.7, a * 1.1)));
-        el.style.setProperty('--ry', `${Math.max(-35, Math.min(35, d * 50))}deg`);
-        if (a < bestD) { bestD = a; best = i; }
-      });
-      moveTime(mid);
-      if (best !== active) {
-        active = best; const el = its[best];
-        its.forEach((x, i) => x.classList.toggle('on', i === best));
-        const ms = el.dataset.kind === 'milestone';
-        set('kind', el.dataset.kind!);
-        set('years', ms ? el.dataset.org! : el.dataset.years!);
-        set('org', ms ? el.dataset.years! : el.dataset.org!);
-        cw.classList.toggle('is-ms', ms);
-        cw.querySelectorAll('[data-go]').forEach((b) => b.classList.toggle('on', (b as HTMLElement).dataset.go === el.dataset.id));
+      const r = col.getBoundingClientRect(), mid = r.top + r.height / 2;
+      const vis = cards.filter((c) => !c.hidden);
+      const cs = vis.map((c) => { const b = c.getBoundingClientRect(); return b.top + b.height / 2; });
+      // continuous year between the two cards around the centre line
+      let year = Number(vis[0]?.dataset.key ?? 2026.95), best = 0, bestD = Infinity;
+      for (let k = 0; k < vis.length; k++) {
+        const d = Math.abs(cs[k] - mid); if (d < bestD) { bestD = d; best = k; }
       }
+      for (let k = 0; k < vis.length; k++) {
+        if (cs[k] >= mid) {
+          if (k === 0) { year = Number(vis[0].dataset.key); break; }
+          const t = (mid - cs[k - 1]) / (cs[k] - cs[k - 1]);
+          year = Number(vis[k - 1].dataset.key) + (Number(vis[k].dataset.key) - Number(vis[k - 1].dataset.key)) * t;
+          break;
+        }
+        year = Number(vis[k].dataset.key);
+      }
+      vis.forEach((c, k) => {
+        const a = Math.min(1, Math.abs(cs[k] - mid) / r.height);
+        c.style.setProperty('--o', String(1 - a * 0.75));
+        c.classList.toggle('on', k === best);
+      });
+      // the year strip: one row per year, current year sits on the playhead
+      const row = yrs[1].offsetTop - yrs[0].offsetTop;
+      strip.style.transform = `translateY(${box.clientHeight / 2 - (TO - year + 1) * row}px)`;
+      const yr = String(Math.min(2026, Math.floor(year)));
+      if (yr !== lastYr) { lastYr = yr; yrs.forEach((e) => e.classList.toggle('cur', e.dataset.yr === yr)); }
     };
-    const vis = () => its.filter((x) => !x.hidden);
-    const step = (d: number) => { const v = vis(); const cur = v.indexOf(its[active]); const n = v[Math.max(0, Math.min(v.length - 1, cur + d))]; if (n) go(its.indexOf(n)); };
-    const go = (i: number) => { const el = its[Math.max(0, Math.min(its.length - 1, i))]; if (!el || el.hidden) return; wheel.scrollTo({ top: el.offsetTop - wheel.clientHeight / 2 + el.offsetHeight / 2, behavior: 'smooth' }); };
-    wheel.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    col.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
     addEventListener('resize', update);
-    wheel.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); step(e.key === 'ArrowDown' ? 1 : -1); }
+    const go = (el?: HTMLElement) => { if (el) col.scrollTo({ top: el.offsetTop - col.clientHeight / 2 + el.offsetHeight / 2, behavior: 'smooth' }); };
+    col.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      const vis = cards.filter((c) => !c.hidden), cur = vis.findIndex((c) => c.classList.contains('on'));
+      go(vis[Math.max(0, Math.min(vis.length - 1, cur + (e.key === 'ArrowDown' ? 1 : -1)))]);
     });
-    const top = cw.previousElementSibling as HTMLElement | null;
-    const filt = (k: string) => {
-      top?.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === k)));
-      its.forEach((el) => { el.hidden = k !== 'all' && !el.classList.contains('k-' + k); });
-      active = -1; wheel.scrollTop = 0;
-      const first = its.findIndex((el) => !el.hidden); requestAnimationFrame(() => { go(first); update(); });
-    };
-    top?.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((c) => c.addEventListener('click', () => filt(c.dataset.filter!)));
-    const jump = (id: string) => {
-      const i = its.findIndex((x) => x.dataset.id === id);
-      if (its[i]?.hidden) filt('all');
-      requestAnimationFrame(() => go(i));
-    };
-    cw.querySelectorAll<HTMLElement>('[data-go]').forEach((b) => b.addEventListener('click', () => jump(b.dataset.go!)));
-    top?.querySelectorAll<HTMLElement>('[data-go]').forEach((b) => b.addEventListener('click', () => { jump(b.dataset.go!); if (innerWidth < 860) wheel.scrollIntoView({ behavior: 'smooth', block: 'center' }); }));
-    its.forEach((el, i) => el.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('a') && i !== active) go(i); }));
+    cards.forEach((c) => c.addEventListener('click', () => go(c)));
+    wrap.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) => b.addEventListener('click', () => {
+      wrap.querySelectorAll('[data-filter]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const k = b.dataset.filter!;
+      cards.forEach((c) => { c.hidden = k !== 'all' && !c.classList.contains('k-' + k); });
+      col.scrollTop = 0; requestAnimationFrame(update);
+    }));
     update();
   });
 </script>
 
 <style>
-  .cw-top { margin-bottom: 1.6rem; }
+  .filt { margin-bottom: 1.25rem; }
   .filt .chip { font-size: 0.78rem; }
-  .it[hidden] { display: none !important; }
-  .cw { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: stretch; }
-  .panel { position: relative; display: flex; flex-direction: column; border: 2px solid var(--ink); border-radius: 18px; padding: 1.4rem; background: var(--card); box-shadow: 8px 8px 0 var(--ink); min-height: 560px; }
-  .kind { margin: 0; font-size: 0.78rem; color: var(--hl-ink); font-weight: 700; }
-  .kind::before { content: '// '; }
-  .cw.is-ms .years { font-size: clamp(1.4rem, 2.6vw, 2rem); letter-spacing: -0.04em; line-height: 1.1; }
-  .cw.is-ms .org { font-family: var(--f-mono); font-size: 0.85rem; color: var(--mute); }
-  .years { margin: 0.3rem 0 0; font: 700 clamp(2rem, 4.2vw, 3.1rem)/1 var(--f-display); letter-spacing: -0.06em; }
-  .org { margin: 0.5rem 0 1rem; font-weight: 600; color: var(--ink-2); min-height: 2.6em; }
-  /* moving time ruler: vertical on desktop, horizontal on phones */
-  .tl { --px: 58px; position: relative; flex: 1; min-height: 300px; margin: 0.4rem 0 1rem; overflow: hidden; border-radius: 12px; background: var(--paper-2);
-    -webkit-mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent); }
-  .tl-strip { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--px) * 22); transition: transform 0.18s ease-out; will-change: transform; }
-  .tk { position: absolute; left: 0; right: 0; top: calc((22 - var(--p)) * var(--px)); border-top: 1px solid var(--line); }
-  .tk b { position: absolute; left: 0.7rem; top: -0.6em; font-size: 0.78rem; font-weight: 600; color: var(--mute); background: var(--paper-2); padding: 0 0.3rem; transition: color 0.2s, font-size 0.2s; }
-  .tk.cur b { color: var(--ink); font-size: 1rem; }
-  .rs { position: absolute; left: calc(4.6rem + var(--l) * 26px); width: 18px; top: calc((22 - var(--b)) * var(--px)); height: max(8px, calc((var(--b) - var(--a)) * var(--px))); padding: 0; border-radius: 5px; cursor: pointer; }
-  .rs.on, .rs:hover { box-shadow: 0 0 0 3px var(--hl); }
-  .rm { position: absolute; right: 1rem; top: calc((22 - var(--p)) * var(--px)); transform: translateY(-50%); background: none; border: 0; padding: 0; color: var(--hl); font-size: 1.1rem; line-height: 1; cursor: pointer; transition: transform 0.2s; }
-  .rm.on { transform: translateY(-50%) scale(1.7); }
-  .tl-play { position: absolute; left: 0; right: 0; top: 50%; border-top: 2px solid var(--hl); pointer-events: none; }
-  .tl-now { position: absolute; right: 0.6rem; top: 50%; transform: translateY(-50%); background: var(--hl); color: var(--on-hl); font-weight: 700; font-size: 0.85rem; padding: 0.15rem 0.5rem; border-radius: 999px; pointer-events: none; }
-  .legend { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; font-size: 0.68rem; color: var(--mute); }
-  .legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
-  .sw { display: inline-block; width: 14px; height: 10px; border-radius: 3px; }
+  .cp { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 1.2rem; height: 620px; }
 
-  /* kinds: no new colours, only ink, paper, pattern and the one highlight */
+  /* fixed timeline on the left; the years roll as you scroll */
+  .years { position: relative; overflow: hidden; border-right: 2px solid var(--ink);
+    -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
+  .strip { position: absolute; left: 0; right: 0; top: 0; transition: transform 0.15s ease-out; will-change: transform; }
+  .yr { display: flex; align-items: center; justify-content: flex-end; height: 64px; padding-right: 0.9rem; font-size: 1rem; font-weight: 600; color: var(--mute);
+    transition: font-size 0.2s, color 0.2s; position: relative; }
+  .yr::after { content: ''; position: absolute; right: -2px; width: 10px; border-top: 2px solid var(--line); }
+  .yr.cur { font-size: 2rem; font-weight: 700; color: var(--ink); letter-spacing: -0.05em; }
+  .yr.cur::after { width: 18px; border-color: var(--hl); }
+  .play { position: absolute; right: -2px; top: 50%; width: 6px; height: 46px; transform: translateY(-50%); background: var(--hl); border-radius: 3px; }
+
+  /* the cards */
+  .col { position: relative; overflow-y: auto; scroll-snap-type: y proximity; scrollbar-width: none; outline: none;
+    -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
+  .col::-webkit-scrollbar { display: none; }
+  .col:focus-visible { box-shadow: inset 0 0 0 3px var(--hl); border-radius: 14px; }
+  .pad { height: calc(50% - 44px); }
+  .card { display: grid; grid-template-columns: auto 1fr; gap: 0.95rem; align-items: center; margin: 0 0.6rem 0.75rem 0; padding: 0.9rem 1.1rem;
+    border-radius: 14px; scroll-snap-align: center; cursor: pointer; opacity: var(--o, 1); transition: box-shadow 0.25s, transform 0.25s; }
+  .card.on { box-shadow: 6px 6px 0 var(--hl); transform: translateX(4px); cursor: default; }
+  .card[hidden] { display: none !important; }
   .k-industry { background: var(--ink); color: var(--paper); border: 1.5px solid var(--ink); }
-  .k-research { background: radial-gradient(var(--mute) 1px, transparent 1.2px) 0 0 / 8px 8px, var(--paper-2); color: var(--ink); border: 1.5px solid var(--line); }
+  .k-research { background: var(--paper-2); color: var(--ink); border: 1.5px solid var(--line); border-left: 6px dotted var(--ink-2); }
   .k-teaching { background: var(--hl-soft); color: var(--ink); border: 1.5px solid var(--hl); }
-  .k-education { background: transparent; color: var(--ink); border: 1.5px dashed var(--mute); }
-  .sw.k-education { border-width: 1.5px; }
-
-  .wheel { position: relative; height: 640px; overflow-y: auto; scroll-snap-type: y mandatory; perspective: 900px; scrollbar-width: none; outline: none;
-    -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
-  .wheel::-webkit-scrollbar { display: none; }
-  .wheel:focus-visible { box-shadow: inset 0 0 0 3px var(--hl); border-radius: 18px; }
-  .pad { height: calc(50% - 60px); }
-  .it { min-height: var(--h); margin: 0 0.8rem 0.9rem; border-radius: 16px; scroll-snap-align: center; cursor: pointer;
-    transform: rotateX(var(--ry, 0deg)) scale(var(--s, 1)); opacity: var(--o, 1); transition: box-shadow 0.25s; display: flex; }
-  .it.on { box-shadow: 6px 6px 0 var(--hl); cursor: default; }
-  .ch { display: grid; grid-template-columns: auto 1fr; gap: 1rem; padding: 1.2rem 1.3rem; align-items: start; width: 100%; }
-  .badge { display: grid; place-items: center; min-width: 54px; height: 54px; padding: 0 6px; border-radius: 12px; font-weight: 700; font-size: 0.85rem; letter-spacing: -0.03em; background: var(--paper); color: var(--ink); border: 1.5px solid currentColor; }
-  .k-industry .badge { background: var(--paper); color: var(--ink); }
+  .k-education { background: var(--card); color: var(--ink); border: 2px dashed var(--ink-2); }
+  .k-milestone { background: var(--card); color: var(--ink); border: 2px solid var(--hl); }
+  .badge { display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 5px; border-radius: 10px; font-weight: 700; font-size: 0.75rem;
+    background: var(--paper); color: var(--ink); border: 1.5px solid currentColor; }
   .live .badge { background: var(--hl); color: var(--on-hl); border-color: var(--hl); }
-  .when { margin: 0; font-size: 0.74rem; opacity: 0.75; }
-  .when b { color: var(--hl); opacity: 1; }
-  .it h3 { font-size: clamp(1.25rem, 2.4vw, 1.7rem); margin: 0.2rem 0 0.25rem; }
-  .sub { margin: 0; font-size: 0.8rem; font-weight: 600; }
-  .line { margin: 0.55rem 0 0; font-size: 0.98rem; opacity: 0.9; max-width: 52ch; }
-  .lk { display: inline-block; margin-top: 0.6rem; font-size: 0.76rem; font-weight: 700; color: inherit; text-decoration-color: var(--hl); text-underline-offset: 3px; }
-  .k-milestone { background: transparent; border: 0; }
-  .ms { display: grid; grid-template-columns: auto 1fr; gap: 0.9rem; align-items: start; padding: 0.9rem 1.2rem; width: 100%; border-radius: 16px; border: 2px solid var(--hl); background: var(--card); }
-  .star { color: var(--hl); font-size: 1.8rem; line-height: 1; }
-  .legend .star { font-size: 0.9rem; }
-  .ms h3 { font-size: clamp(1.1rem, 2vw, 1.35rem); }
+  .star { color: var(--hl); font-size: 1.7rem; line-height: 1; width: 44px; text-align: center; }
+  .meta { margin: 0; font-size: 0.72rem; opacity: 0.75; }
+  .kind { opacity: 0.8; }
+  .card h3 { font-size: clamp(1.05rem, 2vw, 1.3rem); margin: 0.15rem 0 0; }
+  .sub { margin: 0.2rem 0 0; font-family: var(--f-mono); font-size: 0.8rem; font-weight: 500; opacity: 0.85; }
 
-  @media (max-width: 860px) {
-    .cw { grid-template-columns: 1fr; }
-    .tl { --px: 40px; flex: none; min-height: 0; height: 84px; margin: 0.2rem 0 0.8rem;
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
-    .tl-strip { top: 0; bottom: 0; left: 0; right: auto; height: auto; width: calc(var(--px) * 22); }
-    .tk { top: 0; bottom: 0; right: auto; left: calc(var(--p) * var(--px)); border-top: 0; border-left: 1px solid var(--line); }
-    .tk b { left: 0.25rem; top: 0.3rem; font-size: 0.7rem; padding: 0; }
-    .tk.cur b { font-size: 0.8rem; }
-    .rs { top: calc(1.9rem + var(--l) * 11px); height: 8px; left: calc(var(--a) * var(--px)); width: max(8px, calc((var(--b) - var(--a)) * var(--px))); }
-    .rm { right: auto; top: auto; bottom: 0.25rem; left: calc(var(--p) * var(--px)); transform: translateX(-50%); font-size: 0.9rem; }
-    .rm.on { transform: translateX(-50%) scale(1.6); }
-    .tl-play { top: 0; bottom: 0; right: auto; left: 50%; border-top: 0; border-left: 2px solid var(--hl); }
-    .tl-now { top: auto; bottom: 0.3rem; right: auto; left: 50%; transform: translateX(-50%); font-size: 0.72rem; }
-    .panel { min-height: 0; padding: 1rem 1.1rem; box-shadow: 5px 5px 0 var(--ink); }
-    .years { font-size: 2.1rem; }
-    .org { min-height: 0; margin-bottom: 0.6rem; }
-    .wheel { height: 72vh; }
-    .it { margin: 0 0.2rem 0.8rem; }
-    .ch { padding: 1rem; gap: 0.8rem; }
-    .badge { min-width: 44px; height: 44px; font-size: 0.72rem; }
+  @media (max-width: 760px) {
+    .cp { grid-template-columns: 70px minmax(0, 1fr); gap: 0.7rem; height: 76vh; }
+    .yr { height: 52px; padding-right: 0.5rem; font-size: 0.8rem; }
+    .yr.cur { font-size: 1.35rem; }
+    .card { padding: 0.75rem 0.85rem; gap: 0.7rem; margin-right: 0.3rem; }
+    .badge, .star { min-width: 36px; width: auto; height: 36px; font-size: 0.65rem; }
+    .star { font-size: 1.4rem; width: 36px; }
   }
-  @media (prefers-reduced-motion: reduce) { .it { transform: none; } .wheel { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) { .strip { transition: none; } .card { transition: none; } }
 </style>
