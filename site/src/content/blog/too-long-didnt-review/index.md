@@ -5,7 +5,7 @@ pubDate: 2027-01-26
 categories: ["Data science"]
 tags: ["ai", "agents", "quality", "review"]
 cover: ./cover.png
-coverAlt: "A magnifying glass looking at another magnifying glass"
+coverAlt: "A huge pull request written by an agent, and a reviewer comment where LGTM is crossed out and replaced by TL;DR"
 draft: false
 ---
 
