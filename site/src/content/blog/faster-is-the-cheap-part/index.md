@@ -5,7 +5,7 @@ pubDate: 2027-01-07
 categories: ["Data science"]
 tags: ["ai", "teaching", "learning"]
 cover: ./cover.png
-coverAlt: "A homework notebook wearing a small crown"
+coverAlt: "A decision tree with every branch explored and one path highlighted in blue"
 draft: false
 ---
 
