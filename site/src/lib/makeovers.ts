@@ -218,8 +218,8 @@ const FLEET: [number, number, number, number, number][] = [
   [2023, 265, 1837, 0, 0], [2024, 380, 1765, 0, 0], [2025, 452, 1748, 0, 10],
 ];
 function pace(t: number) {
-  let out = titles(t, 'EMT Fleet Composition by Fuel Type 2020-2025', 'Madrid must go <tspan class="em">4.6x faster</tspan> to go zero-emission by 2030',
-    'number of vehicles, by fuel', 'zero-emission buses in the fleet, end of year · EMT open data');
+  let out = titles(t, 'EMT Fleet Composition by Fuel Type 2020-2025', 'Madrid must go <tspan class="em">4.6x faster</tspan>',
+    'number of vehicles, by fuel', 'to be zero-emission by 2030 · zero-emission buses, end of year');
   const a = 1 - seg(t, 0, 0.45), b = seg(t, 0.45, 1);
   const y0 = 270;
   if (a > 0.01) {
@@ -252,8 +252,8 @@ function pace(t: number) {
     const xp = X(2025) + (X(2030) - X(2025)) * c;
     out += `<line x1="${f(X(2025))}" y1="${f(Y(462))}" x2="${f(xp)}" y2="${f(Y(462 + 380 * c))}" class="pline grey" stroke-dasharray="6 5"/>`;
     out += `<line x1="${f(X(2025))}" y1="${f(Y(462))}" x2="${f(xp)}" y2="${f(Y(462 + 1748 * c))}" class="pline thick"/>`;
-    out += txt(X(2030) + 10, Y(2210) + 4, 'needed: all 2,210', 'val em', c) + txt(X(2030) + 10, Y(2210) + 20, '~350 new buses a year', 'sub', c);
-    out += txt(X(2030) + 10, Y(842) + 4, "today's pace: ~840", 'val mute', c) + txt(X(2030) + 10, Y(842) + 20, '~76 new buses a year', 'sub', c);
+    out += txt(X(2030) + 10, Y(2210) + 4, 'needed: all 2,210', 'val em', c) + txt(X(2030) + 10, Y(2210) + 20, '~350 a year', 'sub', c);
+    out += txt(X(2030) + 10, Y(842) + 4, "today's pace: ~840", 'val mute', c) + txt(X(2030) + 10, Y(842) + 20, '~76 a year', 'sub', c);
     out += txt(0, 305, 'assumes the fleet stays at 2,210 buses', 'sub', c);
   }
   return out;
