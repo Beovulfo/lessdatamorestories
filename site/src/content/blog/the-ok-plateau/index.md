@@ -4,8 +4,8 @@ description: "AI was summarising my meeting notes and I was happy. That was the 
 pubDate: 2027-01-07
 categories: ["Writing"]
 tags: ["ai", "agents", "claude", "productivity"]
-cover: ./plateaus.png
-coverAlt: "A staircase chart: two flat OK plateaus, each followed by a jump, ending in an orange line labelled anyone builds agents beyond coding"
+cover: ./cover.png
+coverAlt: "Cartoon: a person relaxes in a deck chair on a flat plateau signposted OK PLATEAU, while a small robot climbs the stairs next to it holding a what if? sign"
 draft: true
 ---
 
@@ -18,6 +18,10 @@ Life was **OK**. And that was exactly the problem.
 Psychologists call it the **OK plateau**: you get good enough at something and stop getting better. Same typing speed for twenty years. Same way of using AI since the first time it impressed you.
 
 Summarising notes with AI is useful. It's also the AI equivalent of using a Ferrari to go to the bakery.
+
+![Every OK was a plateau, every jump started with what if](./plateaus.png)
+
+*Figure 1. Two plateaus, two jumps. Not to scale, but very much to feel.*
 
 ### Jump #1: from summaries to an agent
 
