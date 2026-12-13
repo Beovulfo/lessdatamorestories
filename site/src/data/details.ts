@@ -113,7 +113,10 @@ export const DETAILS: Record<string, Detail> = {
   uiuc: {
     place: 'University of Illinois Urbana-Champaign, USA',
     role: 'Final semester abroad',
-    points: ['Graduate aerospace coursework during the last semester of my degree.'],
+    points: [
+      'Spent the last semester of my aerospace degree in the USA.',
+      'Graduate courses in orbital mechanics, advanced numerical methods, aeroelasticity and aerodynamics.',
+    ],
   },
   'uv-physics': {
     place: 'Universitat de València',
