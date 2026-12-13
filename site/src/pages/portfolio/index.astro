@@ -11,14 +11,14 @@ import CareerWheel from '../../components/CareerWheel.astro';
 const projects = (await getCollection('portfolio')).sort((a, b) => a.data.order - b.data.order);
 const sectors = [...new Set(projects.map((p) => p.data.sector))];
 ---
-<Base title="Portfolio" description="Toni Almagro — data scientist, engineer, teacher and storyteller. Selected work in mobility, aviation, media, education and AI engineering.">
+<Base title="Portfolio" description="Toni Almagro — hands-on Data Science & AI lead, from research to production. Selected work in mobility, aviation, media, education and AI engineering.">
   <section class="wrap hero">
     <div class="who">
       <span class="kicker">&lt;portfolio /&gt;</span>
       <h1>Hi, I'm Toni.<br />I turn <span class="strike">data</span> <span class="hl">into decisions</span>.</h1>
       <p class="lede">
-        Data scientist and engineer with a PhD, a soft spot for stories and an improv background.
-        I build data and AI products, teach data science, and write about making numbers mean something.
+        Hands-on Data Science &amp; AI lead, from research to production.
+        I build AI products, teach data science, and write about making numbers mean something.
         More of a black swan than a unicorn.
       </p>
       <div class="ctas">
