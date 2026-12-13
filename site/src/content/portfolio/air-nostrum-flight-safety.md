@@ -19,7 +19,8 @@ For almost two years I coordinated the FOQA programme at Air Nostrum:
 
 - Maintained the flight data database and its quality.
 - Built the safety statistics that showed how our operations were performing, and where to look more closely.
-- Reported to the executive board, and automated the reporting so insights arrived much sooner.
+- Automated the monthly safety statistics: what took three days of manual work became one click and about an hour.
+- Reported the results to the executive board.
 
 ## Why it matters
 

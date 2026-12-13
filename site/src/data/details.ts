@@ -50,7 +50,8 @@ export const DETAILS: Record<string, Detail> = {
     points: [
       'My first data job: flight data and safety statistics for a regional airline.',
       'Maintained the flight data database and built the safety statistics.',
-      'Reported to the executive board and automated the reporting.',
+      'Automated the monthly safety statistics: from three days of manual work to one click and about an hour.',
+      'Reported the results to the executive board.',
     ],
     link: '/portfolio/air-nostrum-flight-safety/',
   },
