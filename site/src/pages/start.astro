@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import { getPosts } from '../lib/posts';
+
+// Hand-picked reading path for new readers. Edit the slugs to change it.
+const path = [
+  { slug: 'the-viz-diet', step: 'see it clearly', why: 'The basics of a healthy chart: what to cut, what to keep and which charts to avoid. Start here if you make charts at all.' },
+  { slug: 'sowhat-it', step: 'say the so-what', why: 'Describing a chart is easy. Telling people what it means is the job. The one habit that changes how your analysis lands.' },
+  { slug: 'let-the-agent-cook', step: 'let AI do the trying', why: 'How code agents can test many charts for you, and why you still decide which one tells the story.' },
+];
+const more = ['put-your-money-where-your-mouth-is', 'bam', 'no-data-no-story'];
+
+const posts = await getPosts();
+const bySlug = new Map(posts.map((p) => [p.id, p]));
+const picks = path.map((p) => ({ ...p, post: bySlug.get(p.slug) })).filter((p) => p.post);
+const extra = more.map((s) => bySlug.get(s)).filter((p) => p !== undefined);
+---
+<Base title="Start here" description="New to Less Data, More Stories? Three posts to read first, in order.">
+  <section class="wrap head">
+    <span class="kicker">&lt;start here /&gt;</span>
+    <h1>New here? Read these <span class="hl">three</span> first.</h1>
+    <p class="lede">
+      This blog is about one idea: show less data and tell a clearer story. These three posts are the shortest way in.
+      Each one takes a couple of minutes.
+    </p>
+  </section>
+
+  <section class="wrap steps">
+    {picks.map((p, i) => (
+      <div class="step reveal">
+        <div class="meta">
+          <span class="num mono">{String(i + 1).padStart(2, '0')}</span>
+          <span class="mono name">{p.step}</span>
+          <p class="why">{p.why}</p>
+        </div>
+        <PostCard post={p.post!} />
+      </div>
+    ))}
+  </section>
+
+  <section class="wrap more">
+    <span class="kicker">// then, see it in action</span>
+    <h2>Makeovers &amp; real examples</h2>
+    <div class="grid3">{extra.map((p) => <PostCard post={p} />)}</div>
+    <p class="all mono"><a class="link-more" href="/blog/">or browse all posts →</a></p>
+  </section>
+</Base>
+
+<style>
+  .head { padding-block: clamp(2.5rem, 6vw, 4.5rem) 1.5rem; max-width: 900px; }
+  h1 { font-size: clamp(2.4rem, 6.5vw, 4.6rem); }
+  .lede { font-size: 1.2rem; color: var(--ink-2); max-width: 55ch; margin: 1.25rem 0 0; }
+  .steps { display: grid; gap: 1.5rem; margin-top: 2rem; }
+  .step { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(1.25rem, 4vw, 3rem); align-items: center; padding: 1.5rem 0; border-top: 2px solid var(--ink); }
+  .num { font-size: clamp(3rem, 8vw, 5.5rem); font-weight: 700; line-height: 1; color: var(--hl); letter-spacing: -0.06em; display: block; }
+  .name { display: block; font-weight: 700; font-size: 1rem; margin-top: 0.6rem; }
+  .name::before { content: '// '; color: var(--hl-ink); }
+  .why { color: var(--ink-2); font-size: 1.1rem; margin: 0.6rem 0 0; max-width: 40ch; }
+  .more { margin-top: 4.5rem; }
+  .more h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 1.5rem; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .all { margin-top: 2rem; }
+  @media (max-width: 860px) {
+    .step { grid-template-columns: 1fr; }
+    .grid3 { grid-template-columns: 1fr; }
+  }
+</style>

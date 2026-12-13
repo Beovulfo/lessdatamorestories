@@ -30,6 +30,7 @@ const projects = (await getCollection('portfolio')).filter((p) => p.data.feature
           <a class="btn" href="/blog/">read the blog <span class="arrow">→</span></a>
           <a class="btn ghost" href="/portfolio/">see my work <span class="arrow">→</span></a>
         </div>
+        <a class="start mono" href="/start/">new here? start with 3 posts →</a>
         <ul class="facts mono">
           <li><span>now</span> Senior Staff Data Scientist · TomTom</li>
           <li><span>also</span> Co-Program Director · MS Data Science, AUG</li>
@@ -106,6 +107,8 @@ const projects = (await getCollection('portfolio')).filter((p) => p.data.feature
   .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; margin-top: clamp(1.5rem, 4vw, 3rem); }
   .lede { font-size: clamp(1.2rem, 1.8vw, 1.45rem); line-height: 1.5; margin: 0; color: var(--ink-2); max-width: 34ch; }
   .ctas { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.75rem; }
+  .start { display: inline-block; margin-top: 1.1rem; font-size: 0.85rem; font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--hl); padding-bottom: 2px; }
+  .start:hover { color: var(--hl-ink); }
   .facts { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 0.45rem; font-size: 0.8rem; color: var(--ink-2); }
   .facts li { display: grid; grid-template-columns: 4.5rem 1fr; }
   .facts span { color: var(--hl-ink); font-weight: 600; }
