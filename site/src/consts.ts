@@ -18,7 +18,7 @@ export const NAV = [
   { href: '/start/', label: 'start' },
   { href: '/blog/', label: 'blog' },
   { href: '/portfolio/', label: 'portfolio' },
-  { href: '/path/', label: 'path' },
+  { href: '/about/', label: 'about' },
 ];
 
 // Blog series: name -> number of parts (shown as "part 2 of 5").

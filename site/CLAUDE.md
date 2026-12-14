@@ -16,7 +16,9 @@ Astro static site: Toni Almagro's **blog + portfolio**. No services pages, ever.
 ## Series
 - A post joins a series with `series: "Learning with AI"` and `seriesPart: N` in its frontmatter, plus the shared tag `learning with AI`. The number of parts lives in `SERIES` in `src/consts.ts`. Each post then shows "part N of M" above the title and a series box at the end (published parts link, future ones say "coming soon").
 
-## Path (/path/)
+## About (/about/) and the path
+- /about/ = who Toni is (hero, pillars) + the interactive path timeline (#path). /path/ redirects there. /portfolio/ = case studies only.
+- Logos on the path are single-colour silhouettes (CSS mask, ink colour, flips in dark mode); prefer SVG logos, never small PNGs.
 - Timeline data: `src/data/path.ts` (chapters + milestones). Click-through details: `src/data/details.ts` (public facts only). Logos: `public/logos/`, mapped in `src/components/CareerWheel.astro`.
 
 ## Scheduling posts
@@ -39,6 +41,11 @@ Use it when it fits (about one post a month), not in story or opinion posts.
 - Kinds: `pie`, `axis`, `line`, `sowhat`, `dates`, `count`, `pace`. Add a new kind for a new idea: before = the common mistake,
   after = grey + ONE blue highlight (`--hl`) + a title that states the insight.
 - Posts using it are `.mdx`. Made-up numbers keep the "illustrative data" label.
+
+## Findability (SEO + GEO)
+- Every page has JSON-LD (WebSite + Person; BlogPosting on posts) from `BaseHead.astro`; /about/ adds a ProfilePage.
+- `/llms.txt` and `/llms-full.txt` are generated from published posts and portfolio (src/pages/*.txt.ts); robots.txt welcomes AI crawlers.
+- Keep post descriptions specific: they feed meta tags, RSS and llms.txt.
 
 ## Deploy
 Push to `main` → GitHub Actions (`.github/workflows/deploy.yml` at the repo root) → GitHub Pages (custom domain via `site/public/CNAME`). The site lives in `site/`; run all npm commands there. `notebooks/`, `data/` and `src/` at the repo root are the Python analysis behind the posts: leave them alone unless asked.

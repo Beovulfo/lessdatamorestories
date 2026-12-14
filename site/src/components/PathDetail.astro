@@ -5,10 +5,10 @@ const { id } = Astro.props as { id: string };
 const d = DETAILS[id];
 const step = PATH.find((s) => s.id === id)!;
 const LOGO: Record<string, [string, boolean?]> = {
-  tomtom: ['/logos/tomtom.svg'], primevideo: ['/logos/yougov.svg'], amadeus: ['/logos/amadeus.png'], airnostrum: ['/logos/airnostrum.svg'],
-  aug: ['/logos/aug.svg', true], upv: ['/logos/upv.svg'], phd: ['/logos/uc3m.png', true], 'phd-research': ['/logos/uc3m.png', true],
-  'uc3m-teach': ['/logos/uc3m.png', true], 'uv-physics': ['/logos/uv.svg', true], uiuc: ['/logos/illinois.png'], 'dasca-cert': ['/logos/dasca.png', true],
-  thesis: ['/logos/comet.png', true], kschool: ['/logos/dks.png', true],
+  tomtom: ['/logos/tomtom.svg'], primevideo: ['/logos/yougov.svg'], amadeus: ['/logos/amadeus.svg'], airnostrum: ['/logos/airnostrum.svg'],
+  aug: ['/logos/aug.svg', true], upv: ['/logos/upv.svg'], phd: ['/logos/uc3m.svg', true], 'phd-research': ['/logos/uc3m.svg', true],
+  'uc3m-teach': ['/logos/uc3m.svg', true], 'uv-physics': ['/logos/uv.svg', true], uiuc: ['/logos/illinois.svg'], 'dasca-cert': ['/logos/dasca.png', true],
+  thesis: ['/logos/comet.png', true], kschool: ['/logos/dks.svg', true],
 };
 const PARENT: Record<string, string> = {
   'promo-tt': 'tomtom', pilot: 'tomtom', wth: 'tomtom', patent: 'tomtom', podcast: 'amadeus', 'promo-am': 'amadeus',

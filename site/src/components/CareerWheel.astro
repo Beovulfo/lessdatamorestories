@@ -10,11 +10,11 @@ import Det from './PathDetail.astro';
 const NOW = 2026.95;
 // official logos (from each organisation's own website); dark = needs a dark tile
 const LOGOS: Record<string, { src: string; dark?: boolean }> = {
-  tomtom: { src: '/logos/tomtom.svg' }, primevideo: { src: '/logos/yougov.svg' }, amadeus: { src: '/logos/amadeus.png' },
+  tomtom: { src: '/logos/tomtom.svg' }, primevideo: { src: '/logos/yougov.svg' }, amadeus: { src: '/logos/amadeus.svg' },
   airnostrum: { src: '/logos/airnostrum.svg' }, aug: { src: '/logos/aug.svg', dark: true },
   upv: { src: '/logos/upv.svg' }, viu: { src: '/logos/viu.svg' },
-  phd: { src: '/logos/uc3m.png', dark: true }, 'phd-research': { src: '/logos/uc3m.png', dark: true }, 'uc3m-teach': { src: '/logos/uc3m.png', dark: true },
-  'uv-physics': { src: '/logos/uv.svg', dark: true }, uiuc: { src: '/logos/illinois.png' }, 'dasca-cert': { src: '/logos/dasca.png', dark: true }, thesis: { src: '/logos/comet.png', dark: true }, kschool: { src: '/logos/dks.png', dark: true },
+  phd: { src: '/logos/uc3m.svg', dark: true }, 'phd-research': { src: '/logos/uc3m.svg', dark: true }, 'uc3m-teach': { src: '/logos/uc3m.svg', dark: true },
+  'uv-physics': { src: '/logos/uv.svg', dark: true }, uiuc: { src: '/logos/illinois.svg' }, 'dasca-cert': { src: '/logos/dasca.png', dark: true }, thesis: { src: '/logos/comet.png', dark: true }, kschool: { src: '/logos/dks.svg', dark: true },
 };
 const FROM = 2003;
 const TO = 2027;
@@ -78,7 +78,7 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
                 {i.sub && <p class="sub">{i.sub}</p>}
               </div>
             </div>
-            {LOGOS[i.id] && <img class={`wm${LOGOS[i.id].dark ? ' inv' : ''}`} src={LOGOS[i.id].src} alt="" aria-hidden="true" loading="lazy" />}
+            {LOGOS[i.id] && <span class="wm" style={`--logo:url(${LOGOS[i.id].src})`} aria-hidden="true"></span>}
             {i.wins.length > 0 && <ul class="marks">{i.wins.map((w) => <li data-y={w.y}><i>✦</i><span>{w.t}</span></li>)}</ul>}
             <template class="det" data-for={i.id}>
               <Det id={i.id} />
@@ -86,7 +86,7 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
             {items.filter((c) => NEST[c.id] === i.id).map((c) => (
               <div class="nest" data-start={c.start.toFixed(3)} data-end={c.key.toFixed(3)} data-det={c.id}>
                 <template class="det" data-for={c.id}><Det id={c.id} /></template>
-                {LOGOS[c.id] ? <span class="logo nlogo"><img src={LOGOS[c.id].src} alt={c.title} loading="lazy" /></span> : <span class="badge mono">{c.mono}</span>}
+                {LOGOS[c.id] ? <span class="nlogo" style={`--logo:url(${LOGOS[c.id].src})`} role="img" aria-label={c.title}></span> : <span class="badge mono">{c.mono}</span>}
                 <span class="ntxt"><b class="mono">{c.years}</b>{c.sub}</span>
               </div>
             ))}
@@ -330,10 +330,13 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
   .named { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   /* logo-first boxes: the logo fills the box as a background (cropped is fine);
      the box in focus, or the one you hover or tap, fades it back and shows the details */
-  .card:has(.wm) { background: #fff; color: #111; }
-  .card:has(.wm.inv) { background: #1b1b1b; color: #f4f2ec; }
-  .wm { position: absolute; left: 50%; top: 50%; width: 118%; height: min(150%, 220px); transform: translate(-50%, -50%); object-fit: contain;
-    pointer-events: none; transition: opacity 0.35s ease, transform 0.5s ease, filter 0.35s; z-index: 0; }
+  /* one treatment for every logo: a single-colour silhouette (ink on paper, flips in dark mode),
+     big and cropped, so raster or vector, red or blue, they all look like one family */
+  .card:has(.wm) { background: var(--paper); color: var(--ink); }
+  .wm { position: absolute; left: 50%; top: 50%; width: 118%; height: min(150%, 220px); transform: translate(-50%, -50%);
+    background: var(--ink); -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat;
+    opacity: 0.92; pointer-events: none; transition: opacity 0.35s ease, transform 0.5s ease, background 0.35s; z-index: 0; }
+  .card:hover:has(.wm) .wm { background: var(--hl); }
   .card:has(.wm) .head, .card:has(.wm) .marks, .card:has(.wm) .nest { position: relative; z-index: 1; }
   .card:has(.wm) .marks { position: absolute; }
   .card:has(.wm) .nest { position: absolute; }
@@ -344,9 +347,8 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
   .card:has(.wm) .txt { opacity: 1; }
   .card:has(.wm) .txt > :not(.meta) { opacity: 0; transition: opacity 0.3s; }
   .card.short:has(.wm) .meta { display: none; }
-  .card:has(.wm) .meta { display: inline-block; justify-self: start; font-size: 0.7rem; padding: 0.15rem 0.5rem; border-radius: 99px; background: rgba(255,255,255,0.85); color: #111; }
-  .card:has(.wm.inv) .meta { background: rgba(0,0,0,0.55); color: #fff; }
-  .cp-wrap:not([data-filter='all']) .card.on:has(.wm) .wm, .card.open:has(.wm) .wm, .card:hover:has(.wm) .wm { opacity: 0.09; transform: translate(-50%, -50%) scale(1.06); filter: grayscale(1); }
+  .card:has(.wm) .meta { display: inline-block; justify-self: start; font-size: 0.7rem; padding: 0.15rem 0.5rem; border-radius: 99px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); }
+  .cp-wrap:not([data-filter='all']) .card.on:has(.wm) .wm, .card.open:has(.wm) .wm, .card:hover:has(.wm) .wm { opacity: 0.07; transform: translate(-50%, -50%) scale(1.06); background: var(--ink); }
   .cp-wrap:not([data-filter='all']) .card.on:has(.wm) :is(.txt > *, .marks), .card.open:has(.wm) :is(.txt > *, .marks), .card:hover:has(.wm) :is(.txt > *, .marks) { opacity: 1; }
   .card:has(.wm) .named { position: static; width: auto; height: auto; clip: auto; overflow: visible; white-space: normal; }
   .k-teaching:has(.wm) { border: 2px solid var(--hl); }
@@ -354,13 +356,12 @@ const LABEL: Record<string, string> = { industry: 'experience', research: 'resea
   .cp-wrap[data-filter='all'] .card:not(:has(.wm)) .head { height: 100%; place-content: center; text-align: center; }
   .cp-wrap[data-filter='all'] .card:not(:has(.wm)) :is(.badge, .meta, .sub) { display: none; }
   .cp-wrap[data-filter='all'] .card:not(:has(.wm)) h3 { display: block !important; font-size: 0.95rem; overflow-wrap: normal; }
-  .cp-wrap[data-filter='all'] .nest { background: #fff; border-color: #ddd; box-shadow: none; padding: 0.3rem; justify-content: center; left: 12%; right: 12%; }
+  .cp-wrap[data-filter='all'] .nest { border-color: var(--line); box-shadow: none; padding: 0.3rem; justify-content: center; left: 12%; right: 12%; }
   .cp-wrap[data-filter='all'] .marks { display: none; }
   @media (max-width: 760px) { .cp-wrap[data-filter='all'] .card:not(:has(.wm)) h3 { display: none !important; } .multi .card:has(.wm) .abbr { display: none !important; } }
-  .nest { position: absolute; left: 0.7rem; right: 0.7rem; overflow: hidden; color: #111 !important; background: #fff !important; display: flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.6rem;
+  .nest { position: absolute; left: 0.7rem; right: 0.7rem; overflow: hidden; color: var(--ink) !important; background: var(--paper) !important; display: flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.6rem;
     background: var(--card); border: 1.5px solid var(--ink); border-radius: 10px; box-shadow: 3px 3px 0 var(--hl); z-index: 2; font-size: 0.78rem; line-height: 1.25; }
-  .nest .nlogo { width: auto; height: min(80%, 96px); aspect-ratio: 1; padding: 6px; flex: none; border: 0; background: transparent; }
-  .nest .nlogo img { max-height: 100%; width: auto; }
+  .nest .nlogo { height: min(80%, 96px); aspect-ratio: 0.75; flex: none; background: var(--hl); -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
   .ntxt { display: grid; gap: 0.1rem; min-width: 0; }
   .ntxt b { font-size: 0.7rem; opacity: 0.75; font-weight: 600; }
   .ntxt { font-size: 1rem; font-weight: 600; }

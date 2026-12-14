@@ -16,6 +16,18 @@ const fullTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} — Toni 
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImg = image ? (await getImage({ src: image, width: 1200, format: 'jpg' })).src : '/og-default.png';
 const ogUrl = new URL(ogImg, Astro.site);
+// structured data, so search engines and AI assistants know who wrote what
+const personId = new URL('/about/#toni', Astro.site).href;
+const graph: Record<string, unknown>[] = [
+  { '@type': 'WebSite', '@id': new URL('/#site', Astro.site).href, url: Astro.site?.href, name: SITE.title, description: SITE.description, inLanguage: 'en', publisher: { '@id': personId } },
+  { '@type': 'Person', '@id': personId, name: 'Toni Almagro', url: new URL('/about/', Astro.site).href, jobTitle: 'Senior Staff Engineer, Data Science', sameAs: ['https://www.linkedin.com/in/toni-almagro/', 'https://github.com/Beovulfo', 'https://twitter.com/AlmagroDS'] },
+];
+if (type === 'article') graph.push({
+  '@type': 'BlogPosting', '@id': canonical.href + '#post', mainEntityOfPage: canonical.href, url: canonical.href, headline: title, description,
+  image: ogUrl.href, datePublished: published?.toISOString(), inLanguage: 'en',
+  author: { '@id': personId }, publisher: { '@id': personId }, isPartOf: { '@id': new URL('/#site', Astro.site).href },
+});
+const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 ---
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -27,6 +39,7 @@ const ogUrl = new URL(ogImg, Astro.site);
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="alternate" type="application/rss+xml" title={SITE.title} href={new URL('rss.xml', Astro.site)} />
 <link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="alternate" type="text/plain" title="LLM-friendly summary" href="/llms.txt" />
 <meta name="theme-color" content="#0b0b0b" />
 <meta name="author" content={SITE.author} />
 
@@ -39,6 +52,7 @@ const ogUrl = new URL(ogImg, Astro.site);
 {published && <meta property="article:published_time" content={published.toISOString()} />}
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content="@AlmagroDS" />
+<script type="application/ld+json" set:html={jsonld} />
 
 <script is:inline>
   // theme before paint (no flash)
