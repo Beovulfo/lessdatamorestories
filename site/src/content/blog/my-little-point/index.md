@@ -1,6 +1,6 @@
 ---
 title: "My Little POINT"
-description: "What: a data point may be the best visual you need. Why: sometimes a single number or row from your table may highlight an important event more effectively than a graph. On the…"
+description: "Sometimes one number or one row tells the story better than a chart. When and how to show a single data point."
 pubDate: 2024-01-13
 categories: ["Visualization"]
 tags: ["storytelling", "tips"]

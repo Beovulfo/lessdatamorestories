@@ -1,6 +1,6 @@
 ---
 title: "KISS (II)"
-description: "The post discusses a revised graph replacing a synthetic original. It highlights underpayment in the creative field compared to technical and management roles. The author…"
+description: "The KISS makeover: the same earnings data, grouped and redrawn as a simple bar chart with one clear message."
 pubDate: 2024-02-10
 categories: ["Data storytelling", "Visualization"]
 tags: ["storytelling", "viz"]

@@ -1,6 +1,6 @@
 ---
 title: "Too much precision will kill you"
-description: "What: round-up wisely all the numbers written in your documents, slides or charts. Why: including long numbers in your documents or slides is a very bad idea. It is adding…"
+description: "Round your numbers. Long decimals add clutter and hurt your credibility; match the precision to how sure you really are."
 pubDate: 2024-01-14
 categories: ["Writing"]
 tags: []

@@ -2,7 +2,7 @@ export const SITE = {
   title: 'Less Data, More Stories',
   short: 'LDMS',
   description:
-    'Notes on data storytelling, visualization and AI-augmented engineering by Toni Almagro.',
+    'Data storytelling and AI: how to turn data into short stories that move people to act. By Toni Almagro.',
   author: 'Toni Almagro',
   url: 'https://lessdatamorestories.com',
   locale: 'en',

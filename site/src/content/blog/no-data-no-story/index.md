@@ -1,6 +1,6 @@
 ---
 title: "No data, no story"
-description: "In the world of data analysis, don’t overlook the little “po-ints” of wisdom! While fancy graphs are cool, backing up insights with real examples makes a world of difference.…"
+description: "Fancy charts can hide the details. Show real examples of the data underneath so your audience can trust, or challenge, your insights."
 pubDate: 2024-07-07
 categories: ["Data storytelling"]
 tags: ["storytelling", "tips"]

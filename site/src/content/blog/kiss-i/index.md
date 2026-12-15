@@ -1,6 +1,6 @@
 ---
 title: "KISS (I)"
-description: "I often want to use this acronym but I am always scared of insulting anyone… Keep it Simple, Stupid KISS Very often I have this on my mind whenever I am listening an…"
+description: "Keep It Simple, Stupid. A busy chart about earnings, age and experience shows how too much information hides the story."
 pubDate: 2024-02-06
 categories: ["Data storytelling", "Visualization"]
 tags: ["storytelling", "viz"]

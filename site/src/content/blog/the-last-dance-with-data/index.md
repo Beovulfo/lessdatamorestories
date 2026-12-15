@@ -1,6 +1,6 @@
 ---
 title: "The Last Dance with Data"
-description: "A Real Story From My Past Once upon a time, I had to convince a really important customer to sign a partnership contract with us. We’d been talking and doing trial runs for a…"
+description: "A real story: to win over a hesitant customer, I dropped the slides and explored the data live with them. Transparency beats polish."
 pubDate: 2024-03-31
 categories: ["Data science", "Data storytelling"]
 tags: ["data science"]

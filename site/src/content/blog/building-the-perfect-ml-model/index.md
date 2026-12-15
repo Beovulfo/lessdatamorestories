@@ -1,6 +1,6 @@
 ---
 title: "Building the perfect ML model"
-description: "Now that I have your attention, lets get down to business: perfection must be out of the scope when dealing with Machine Learning (ML). I am sorry, but you can not train a 100%…"
+description: "There is no 100% accurate model. Too-good-to-be-true results usually mean overfitting or data leakage, and here is how to spot them."
 pubDate: 2024-01-12
 categories: ["Data science"]
 tags: ["data science", "machine learning"]

@@ -1,6 +1,6 @@
 ---
 title: "BAM!"
-description: "BAM = Before and After Makeover I saw with my little eye one graph that could benefit from a makeover using some of the templates I previously created. Therefore, as a very…"
+description: "BAM = Before and After Makeover. I redraw a real chart about women and family size in Hungary so the story jumps out, and explain each change."
 pubDate: 2024-04-05
 categories: ["Data storytelling", "Visualization"]
 tags: []

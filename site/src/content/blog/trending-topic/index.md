@@ -1,6 +1,6 @@
 ---
 title: "Trending topic"
-description: "The data analysis challenge presented by Storytelling with Data involves interpreting the percentage of Auto-Pay from 2020 to 2023. The analysis focuses on understanding the…"
+description: "A Storytelling with Data makeover challenge: auto-pay rates from 2020 to 2023, and how to find the one line that matters."
 pubDate: 2024-02-24
 categories: ["Data storytelling", "Visualization"]
 tags: ["storytelling", "viz"]

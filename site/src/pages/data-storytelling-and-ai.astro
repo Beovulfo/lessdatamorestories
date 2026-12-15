@@ -1,0 +1,180 @@
+---
+import Base from '../layouts/Base.astro';
+import Makeover from '../components/Makeover.astro';
+import { getPosts } from '../lib/posts';
+
+// Hub page: data storytelling and AI. Links only show for posts that are already published.
+const posts = await getPosts();
+const pub = new Map(posts.map((p) => [p.id, p.data.title]));
+const links = (slugs: string[]) => slugs.filter((s) => pub.has(s)).map((s) => ({ href: `/blog/${s}/`, title: pub.get(s)! }));
+
+const recipe = [
+  { n: '01', h: 'Write the message first', p: 'One sentence with a verb and a number: "Sign-ups fell a third after the price change." If you can\'t write it, you don\'t have a story yet, only data.', posts: ['sowhat-it', 'let-it-go'] },
+  { n: '02', h: 'Know who is listening', p: 'Engineers want the how, leaders want the why, everybody wants it short. Same data, different story.', posts: ['you-talkin-to-me', 'you-talkin-to-me-ai-edition'] },
+  { n: '03', h: 'Cut until it hurts', p: 'Remove the 3D, the legend nobody reads, the decimals nobody needs. Every element must earn its place.', posts: ['the-viz-diet', 'kiss-i', 'too-much-precision-will-kill-you'] },
+  { n: '04', h: 'Say the so what', p: 'A chart without an interpretation is homework for your audience. Tell them what it means and what to do next.', posts: ['sowhat-it', 'the-last-dance-with-data'] },
+];
+
+const ai = [
+  { h: 'Trying is now cheap', p: 'An agent can draw ten versions of the same chart while you get a coffee. Use it to explore more options, not to ship the first one.', posts: ['let-the-agent-cook', 'declutter-in-one-prompt'] },
+  { h: 'Short is more important than ever', p: 'AI made writing free and reading expensive. Everyone is tired of long AI text, so the short version wins.', posts: ['kiss-iii', 'you-talkin-to-me-ai-edition'] },
+  { h: 'Check the proof, not the prose', p: 'AI can count wrong and sound sure. Ask for the numbers behind the claim, and check them before you tell the story.', posts: ['dont-count-on-it', 'check-please', 'too-long-didnt-review'] },
+  { h: 'The story is still your job', p: 'AI gives you the average answer fast. Knowing the audience and choosing the one message that matters is where you add value.', posts: ['faster-is-the-cheap-part', 'the-ok-plateau', 'too-much-power-will-kill-you'] },
+];
+
+const frameworks = [
+  { h: 'The Viz Diet', p: 'Ten rules for healthier charts: no sweet desserts (pies and 3D), plenty of protein bars, a clean kitchen and no bananas.', href: '/blog/the-viz-diet/' },
+  { h: 'BAM: Before and After Makeover', p: 'Take a real chart, redraw it around one message, and show both. The fastest way to learn (and teach) what works.', href: '/blog/bam/' },
+  { h: 'The so-what test', p: 'Every chart ends with what it means and what to do next. Better wrong but clear than saying nothing.', href: '/blog/sowhat-it/' },
+  { h: 'KISS: Keep It Simple and Short', p: 'Simple was always the rule. With AI writing everything, short is the new simple.', href: '/blog/kiss-i/' },
+];
+
+const mistakes = [
+  ['Showing all your exploration', 'let-it-go'],
+  ['Too many decimals', 'too-much-precision-will-kill-you'],
+  ['Charts without a name or description', 'no-name-no-game'],
+  ['No example of the real data', 'no-data-no-story'],
+  ['Presenting what you don\'t understand', 'dont-talk-through-your-hat'],
+  ['Trusting AI numbers without checking', 'dont-count-on-it'],
+].map(([t, s]) => ({ t, href: pub.has(s) ? `/blog/${s}/` : null }));
+
+const faq = [
+  { q: 'What is data storytelling?', a: 'Data storytelling is turning data into a short, clear message that convinces people and moves them to act. It combines three things: the right data, a simple visual and a narrative with a "so what". A data story that changes no decision is just a nice picture.' },
+  { q: 'How is AI changing data storytelling?', a: 'AI makes charts, summaries and drafts almost free, so trying many versions is now cheap. What gets more valuable is the human part: choosing the one message, knowing the audience, keeping it short and checking that the numbers are right.' },
+  { q: 'Can AI do data storytelling for me?', a: 'AI can explore a dataset, try many charts and draft the text. It still gets numbers wrong with confidence and tends to give the average answer. Use it to go further and faster, then decide the message and check the proof yourself.' },
+  { q: 'What makes a good data story?', a: 'One message you can say in a sentence, a visual with nothing extra, an audience you designed it for, and a clear "so what?" at the end: what it means and what to do next.' },
+  { q: 'What is the Viz Diet?', a: 'The Viz Diet is a set of ten rules for healthier charts by Toni Almagro: avoid pies and 3D, prefer bars, do not play with the axis, remove clutter, stay consistent with colours, label everything and avoid overly complex "banana" charts.' },
+  { q: 'Who writes Less Data, More Stories?', a: 'Toni Almagro, a hands-on Data Science and AI lead based in Madrid. He builds AI products, teaches data science (co-director of an MS in Data Science) and gives talks and workshops on data storytelling and AI.' },
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const pageLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Data storytelling and AI: a practical guide',
+  about: ['Data storytelling', 'Artificial intelligence', 'Data visualization'],
+  author: { '@id': new URL('/about/#toni', Astro.site).href },
+  url: new URL('/data-storytelling-and-ai/', Astro.site).href,
+  inLanguage: 'en',
+};
+---
+<Base title="Data storytelling and AI: a practical guide" description="What data storytelling is, a simple four-step recipe, the most common mistakes, and how AI changes the job. A guide by Toni Almagro.">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqLd)} />
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(pageLd)} />
+
+  <section class="wrap head">
+    <span class="kicker">&lt;guide /&gt;</span>
+    <h1>Data storytelling <span class="hl">and AI</span></h1>
+    <p class="def">
+      <strong>Data storytelling</strong> is turning data into a short, clear message that convinces people and moves them to act.
+      AI makes the charts cheap. <em>The story is still your job.</em>
+    </p>
+    <p class="lede">This page puts together what I've learned building data products, teaching data science and giving workshops: a simple recipe, the usual mistakes, and what changes now that AI can draw any chart in seconds.</p>
+  </section>
+
+  <section class="wrap demo">
+    <Makeover kind="sowhat" caption="Figure 1. The same data, before and after the so-what. Click to fix it." />
+  </section>
+
+  <section class="wrap section">
+    <span class="kicker">// the recipe</span>
+    <h2>Four steps to a data story</h2>
+    <ol class="cards">
+      {recipe.map((r) => (
+        <li class="card reveal">
+          <span class="num mono">{r.n}</span>
+          <h3>{r.h}</h3>
+          <p>{r.p}</p>
+          {links(r.posts).length > 0 && <p class="reads mono">read: {links(r.posts).map((l, i) => <>{i > 0 && ' · '}<a href={l.href}>{l.title}</a></>)}</p>}
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap section">
+    <span class="kicker">// what AI changes</span>
+    <h2>Data storytelling in the age of AI</h2>
+    <div class="cards two">
+      {ai.map((r) => (
+        <div class="card reveal">
+          <h3>{r.h}</h3>
+          <p>{r.p}</p>
+          {links(r.posts).length > 0 && <p class="reads mono">read: {links(r.posts).map((l, i) => <>{i > 0 && ' · '}<a href={l.href}>{l.title}</a></>)}</p>}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <span class="kicker">// named frameworks</span>
+    <h2>Tools you can reuse</h2>
+    <div class="cards two">
+      {frameworks.map((f) => (
+        <a class="card link reveal" href={f.href}>
+          <h3>{f.h} <span class="arrow">→</span></h3>
+          <p>{f.p}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <span class="kicker">// common mistakes</span>
+    <h2>Six ways to kill a good story</h2>
+    <ul class="mistakes">
+      {mistakes.map((m) => <li>{m.href ? <a href={m.href}>{m.t}</a> : m.t}</li>)}
+    </ul>
+  </section>
+
+  <section class="wrap section faq">
+    <span class="kicker">// faq</span>
+    <h2>Quick answers</h2>
+    {faq.map((f) => (
+      <details>
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+  </section>
+
+  <section class="wrap section more">
+    <a class="btn" href="/start/">start reading <span class="arrow">→</span></a>
+    <a class="btn ghost" href="/talks/">talks &amp; workshops <span class="arrow">→</span></a>
+    <a class="btn ghost" href="/about/">about Toni <span class="arrow">→</span></a>
+  </section>
+</Base>
+
+<style>
+  .head { padding-block: clamp(2.5rem, 6vw, 4.5rem) 1rem; max-width: 900px; }
+  h1 { font-size: clamp(2.4rem, 6.5vw, 4.6rem); }
+  .def { font-size: clamp(1.3rem, 2.6vw, 1.65rem); line-height: 1.4; margin: 1.5rem 0 0; max-width: 40ch; }
+  .def strong { background: linear-gradient(transparent 70%, var(--hl) 70%, var(--hl) 96%, transparent 96%); }
+  .def em { font-style: normal; color: var(--hl-ink); font-weight: 600; }
+  .lede { font-size: 1.1rem; color: var(--ink-2); max-width: 58ch; margin: 1.25rem 0 0; }
+  .demo { max-width: 760px; margin-top: 2rem; }
+  .section h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 1.5rem; }
+  .cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+  .cards.two { grid-template-columns: repeat(2, 1fr); }
+  .card { border: 2px solid var(--ink); border-radius: 16px; padding: 1.4rem; background: var(--paper); display: flex; flex-direction: column; }
+  .card h3 { font-size: 1.2rem; margin: 0.3rem 0 0.6rem; }
+  .card p { margin: 0; color: var(--ink-2); }
+  .card.link { text-decoration: none; color: inherit; transition: transform 0.2s, box-shadow 0.2s; }
+  .card.link:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--hl); }
+  .num { font-size: 2.4rem; font-weight: 700; color: var(--hl); letter-spacing: -0.06em; line-height: 1; }
+  .reads { font-size: 0.8rem; margin-top: auto !important; padding-top: 1rem; color: var(--mute); }
+  .reads a { color: var(--hl-ink); }
+  .mistakes { columns: 2; gap: 2rem; padding-left: 1.2rem; font-size: 1.1rem; }
+  .mistakes li { margin-bottom: 0.6rem; break-inside: avoid; }
+  .mistakes li::marker { content: '✕  '; color: var(--hl); font-weight: 700; }
+  .faq details { border-top: 1px solid var(--line); padding: 1rem 0; max-width: 760px; }
+  .faq details:last-of-type { border-bottom: 1px solid var(--line); }
+  .faq summary { cursor: pointer; font-weight: 700; font-size: 1.1rem; }
+  .faq details p { color: var(--ink-2); margin: 0.75rem 0 0; }
+  .more { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  @media (max-width: 960px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .cards, .cards.two { grid-template-columns: 1fr; } .mistakes { columns: 1; } }
+</style>

@@ -12,7 +12,7 @@ interface Props {
   published?: Date;
 }
 const { title, description = SITE.description, image, type = 'website', published } = Astro.props;
-const fullTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} — Toni Almagro`;
+const fullTitle = title ? `${title} · ${SITE.title}` : `${SITE.title}: data storytelling and AI by Toni Almagro`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImg = image ? (await getImage({ src: image, width: 1200, format: 'jpg' })).src : '/og-default.png';
 const ogUrl = new URL(ogImg, Astro.site);

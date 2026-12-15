@@ -1,6 +1,6 @@
 ---
 title: "Put your money where your mouth is"
-description: "The post discusses a data analysis project focusing on salary distributions for popular job description words in the US. The author modified the code and generated a poem…"
+description: "Which words in US job descriptions come with the highest salaries? A playful chart of salary distributions by keyword."
 pubDate: 2024-03-29
 categories: ["Data storytelling"]
 tags: ["data science", "viz"]

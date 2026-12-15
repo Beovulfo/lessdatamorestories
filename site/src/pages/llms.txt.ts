@@ -18,6 +18,8 @@ export const GET: APIRoute = async ({ site }) => {
     '## About',
     `- [About Toni Almagro](${u('/about/')}): who he is, what he does, and his full path (research, industry, teaching) on one timeline.`,
     `- [Start here](${u('/start/')}): the idea behind the blog: data storytelling is about convincing people and changing decisions.`,
+    `- [Data storytelling and AI: a practical guide](${u('/data-storytelling-and-ai/')}): definition, a four-step recipe, common mistakes, named frameworks (Viz Diet, BAM, so-what test, KISS) and how AI changes data storytelling.`,
+    `- [Talks and workshops](${u('/talks/')}): talks, workshops, teaching and media appearances on data storytelling and AI.`,
     '',
     '## Portfolio',
     ...work.map((p) => `- [${p.data.title}](${u(`/portfolio/${p.id}/`)}): ${p.data.summary}`),

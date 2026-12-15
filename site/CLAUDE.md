@@ -46,6 +46,7 @@ Use it when it fits (about one post a month), not in story or opinion posts.
 - Every page has JSON-LD (WebSite + Person; BlogPosting on posts) from `BaseHead.astro`; /about/ adds a ProfilePage.
 - `/llms.txt` and `/llms-full.txt` are generated from published posts and portfolio (src/pages/*.txt.ts); robots.txt welcomes AI crawlers.
 - Keep post descriptions specific: they feed meta tags, RSS and llms.txt.
+- Positioning: **data storytelling and AI**. The hub is /data-storytelling-and-ai/ (FAQPage JSON-LD; links only to published posts). Talks live in /talks/ (public facts only). Link new posts from the hub when they fit.
 
 ## Deploy
 Push to `main` → GitHub Actions (`.github/workflows/deploy.yml` at the repo root) → GitHub Pages (custom domain via `site/public/CNAME`). The site lives in `site/`; run all npm commands there. `notebooks/`, `data/` and `src/` at the repo root are the Python analysis behind the posts: leave them alone unless asked.

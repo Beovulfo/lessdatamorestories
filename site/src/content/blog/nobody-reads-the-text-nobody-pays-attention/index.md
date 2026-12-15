@@ -1,6 +1,6 @@
 ---
 title: "Nobody reads, nobody listens"
-description: "What: your figures should be self-contained (a CLEAR description should be included after the name). Where: in documents and docuslides, recommended for your slides ONLY IF…"
+description: "Most people skim. Make every figure self-contained, with a clear description under its name."
 pubDate: 2024-01-12
 categories: ["Writing"]
 tags: ["tips", "writing"]

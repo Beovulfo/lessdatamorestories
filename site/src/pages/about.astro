@@ -17,8 +17,8 @@ const person = {
     url: new URL('/about/', Astro.site).href,
     jobTitle: 'Senior Staff Engineer, Data Science',
     worksFor: { '@type': 'Organization', name: 'TomTom' },
-    description: 'Hands-on Data Science & AI lead, from research to production. Builds AI products, teaches data science and writes about data storytelling.',
-    knowsAbout: ['Data science', 'Machine learning', 'AI agents', 'Data storytelling', 'Data visualization', 'Geospatial analytics', 'Fluid mechanics'],
+    description: 'Hands-on Data Science & AI lead, from research to production. Builds AI products, teaches data science, and speaks and writes about data storytelling and AI.',
+    knowsAbout: ['Data science', 'Machine learning', 'AI agents', 'Data storytelling', 'Data storytelling with AI', 'Data visualization', 'Geospatial analytics', 'Fluid mechanics'],
     alumniOf: [
       { '@type': 'CollegeOrUniversity', name: 'Universidad Carlos III de Madrid' },
       { '@type': 'CollegeOrUniversity', name: 'Universitat Politècnica de València' },
@@ -28,7 +28,7 @@ const person = {
   },
 };
 ---
-<Base title="About" description="About Toni Almagro: hands-on Data Science & AI lead, from research to production. Researcher, engineer, teacher and builder, with his full path on one interactive timeline.">
+<Base title="About Toni Almagro: data storytelling and AI" description="About Toni Almagro: hands-on Data Science & AI lead, from research to production, who teaches and writes about data storytelling and AI. Researcher, engineer, teacher and builder, with his full path on one interactive timeline.">
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(person)} />
   <section class="wrap hero">
     <div class="who">
@@ -36,7 +36,7 @@ const person = {
       <h1>Hi, I'm Toni.<br />I turn <span class="strike">data</span> <span class="hl">into decisions</span>.</h1>
       <p class="lede">
         Hands-on Data Science &amp; AI lead, from research to production.
-        I build AI products, teach data science, and write about making numbers mean something.
+        I build AI products, teach data science, and speak and write about <strong>data storytelling and AI</strong>: making numbers mean something.
       </p>
       <div class="ctas">
         <a class="btn" href={SOCIAL.linkedin} target="_blank" rel="noopener me">linkedin <span class="arrow">↗</span></a>
@@ -65,6 +65,8 @@ const person = {
 
   <section class="wrap section more reveal">
     <a class="btn" href="/portfolio/">see the work <span class="arrow">→</span></a>
+    <a class="btn ghost" href="/data-storytelling-and-ai/">data storytelling and AI <span class="arrow">→</span></a>
+    <a class="btn ghost" href="/talks/">talks <span class="arrow">→</span></a>
     <a class="btn ghost" href="/blog/">read the blog <span class="arrow">→</span></a>
   </section>
 </Base>
@@ -74,6 +76,7 @@ const person = {
   h1 { font-size: clamp(2.4rem, 5.6vw, 4.4rem); }
   .strike { color: var(--mute); text-decoration: line-through; text-decoration-color: var(--hl); text-decoration-thickness: 0.12em; }
   .lede { font-size: 1.2rem; color: var(--ink-2); max-width: 50ch; margin: 1.5rem 0 1.75rem; }
+  .lede strong { color: var(--ink); }
   .ctas, .more { display: flex; gap: 0.75rem; flex-wrap: wrap; }
   .photo { position: relative; margin: 0; justify-self: center; max-width: 380px; }
   .photo :global(img) { border-radius: 22px; border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); aspect-ratio: 4/5; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: filter 0.4s; }

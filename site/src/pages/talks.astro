@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Public talks, workshops, teaching and media. Public facts only.
+const groups = [
+  {
+    k: 'data storytelling & AI',
+    h: 'Talks and workshops',
+    items: [
+      { t: 'IE University', d: 'Recurring speaker. Hands-on data storytelling workshops for students, including the IE Sustainability Datathon.', href: '/portfolio/teaching-kschool-ie/' },
+      { t: 'Lingokids', d: 'Data storytelling talk.' },
+      { t: 'Madrid Puerta de Innovación', d: 'Data storytelling talk.' },
+      { t: 'Merck', d: 'Data storytelling talk.' },
+      { t: 'TomTom', d: 'Data storytelling and AI sessions for engineering and product teams.' },
+    ],
+  },
+  {
+    k: 'conferences',
+    h: 'Conferences',
+    items: [
+      { t: 'Conferencia Esri España 2026', d: 'IFEMA Madrid, Sep–Oct 2026. Talk on geospatial AI, presenting for TomTom.' },
+      { t: 'PyData', d: 'Speaker at the PyData community.' },
+      { t: 'International research conferences', d: 'During my PhD in fluid mechanics I presented at many international conferences, such as the American Physical Society (APS) fluid dynamics meetings and the European Turbulence Conference.' },
+    ],
+  },
+  {
+    k: 'teaching',
+    h: 'Teaching',
+    items: [
+      { t: 'MS in Data Science, American University of Greece', d: 'Co-Program Director of a fully online master\'s programme.' },
+      { t: 'KSchool (now DKS)', d: 'Five years teaching in the Data Science master\'s: machine learning, Python, shell and Spark.', href: '/portfolio/teaching-kschool-ie/' },
+      { t: 'Universidad Carlos III de Madrid', d: 'Fluid mechanics classes during my PhD.' },
+    ],
+  },
+  {
+    k: 'media',
+    h: 'Radio and podcast',
+    items: [
+      { t: 'Radio interview', d: 'About my career and education.', href: 'https://youtu.be/efk7ZK_JFPM', ext: true },
+      { t: 'Data Ex Machina podcast', d: 'Co-created and hosted a data science podcast during the pandemic.' },
+    ],
+  },
+];
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Talks and workshops by Toni Almagro',
+  about: ['Data storytelling', 'Artificial intelligence', 'Geospatial AI'],
+  url: new URL('/talks/', Astro.site).href,
+  mainEntity: { '@id': new URL('/about/#toni', Astro.site).href },
+};
+---
+<Base title="Talks and workshops on data storytelling and AI" description="Talks, workshops and teaching by Toni Almagro on data storytelling and AI: IE University, Lingokids, Merck, TomTom, Conferencia Esri España, PyData and more.">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+  <section class="wrap head">
+    <span class="kicker">&lt;talks /&gt;</span>
+    <h1>Talks &amp; <span class="hl">workshops</span></h1>
+    <p class="lede">I talk about data storytelling and AI: how to turn data into a short story that changes a decision, and what changes now that AI can draw any chart in seconds. Workshops are hands-on: real charts, before and after.</p>
+    <p class="lede">Want a talk or workshop for your team or event? <a href="https://www.linkedin.com/in/toni-almagro/" target="_blank" rel="noopener">Write to me on LinkedIn ↗</a></p>
+  </section>
+
+  {groups.map((g) => (
+    <section class="wrap section">
+      <span class="kicker">// {g.k}</span>
+      <h2>{g.h}</h2>
+      <ul class="list">
+        {g.items.map((i) => (
+          <li class="reveal">
+            <h3>{i.href ? <a href={i.href} target={i.ext ? '_blank' : undefined} rel={i.ext ? 'noopener' : undefined}>{i.t}{i.ext ? ' ↗' : ' →'}</a> : i.t}</h3>
+            <p>{i.d}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <section class="wrap section more">
+    <a class="btn" href="/data-storytelling-and-ai/">data storytelling and AI <span class="arrow">→</span></a>
+    <a class="btn ghost" href="/about/">about Toni <span class="arrow">→</span></a>
+  </section>
+</Base>
+
+<style>
+  .head { padding-block: clamp(2.5rem, 6vw, 4.5rem) 1rem; max-width: 900px; }
+  h1 { font-size: clamp(2.4rem, 6.5vw, 4.6rem); }
+  .lede { font-size: 1.15rem; color: var(--ink-2); max-width: 58ch; margin: 1.25rem 0 0; }
+  .lede a { color: var(--hl-ink); }
+  .section h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 1.25rem; }
+  .list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 2.5rem; }
+  .list li { border-top: 2px solid var(--ink); padding: 1rem 0 1.25rem; }
+  .list h3 { font-size: 1.15rem; margin: 0 0 0.4rem; }
+  .list h3 a { color: inherit; text-decoration: none; }
+  .list h3 a:hover { color: var(--hl-ink); }
+  .list p { margin: 0; color: var(--ink-2); }
+  .more { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  @media (max-width: 760px) { .list { grid-template-columns: 1fr; } }
+</style>

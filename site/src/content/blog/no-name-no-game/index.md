@@ -1,6 +1,6 @@
 ---
 title: "No name, no game"
-description: "What: all your plots and tables should be named. Where: in documents and docuslides, recommended for slides. Why: it makes easier for your audience to ask about a particular…"
+description: "Name every chart and table (Figure 1, Table 1) so your audience can point at exactly what they want to ask about."
 pubDate: 2024-01-12
 categories: ["Writing"]
 tags: ["tips", "writing"]

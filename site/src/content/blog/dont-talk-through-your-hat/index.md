@@ -1,6 +1,6 @@
 ---
 title: "Don’t talk through your hat"
-description: "What: don’t talk about things that you don’t really understand (by the way, that’s the meaning of the idiom in the title… I learned it today). Why: because you will get caught…"
+description: "Don't present what you don't understand. Do your research before, and be humble with the question you can't answer."
 pubDate: 2024-01-18
 categories: ["Data storytelling"]
 tags: ["storytelling"]
