@@ -4,7 +4,7 @@ description: "Fancy charts can hide the details. Show real examples of the data 
 pubDate: 2024-07-07
 categories: ["Data storytelling"]
 tags: ["storytelling", "tips"]
-cover: ./cover.jpg
+cover: ./cover-ldms.png
 coverAlt: "No data, no story"
 legacyUrl: "/2024/07/07/no-data-no-story/"
 ---

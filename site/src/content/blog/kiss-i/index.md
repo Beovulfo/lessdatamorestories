@@ -4,7 +4,7 @@ description: "Keep It Simple, Stupid. A busy chart about earnings, age and exper
 pubDate: 2024-02-06
 categories: ["Data storytelling", "Visualization"]
 tags: ["storytelling", "viz"]
-cover: ./cover.jpg
+cover: ./cover-ldms.png
 coverAlt: "KISS (I)"
 legacyUrl: "/2024/02/06/kiss-i/"
 ---

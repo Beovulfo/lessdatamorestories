@@ -4,7 +4,7 @@ description: "Knowing your audience is key for an effective communication"
 pubDate: 2024-01-16
 categories: ["Data storytelling"]
 tags: ["storytelling", "tips"]
-cover: ./cover.jpg
+cover: ./cover-ldms.png
 coverAlt: "You talkin’ to me?"
 legacyUrl: "/2024/01/16/you-talkin-to-me/"
 ---

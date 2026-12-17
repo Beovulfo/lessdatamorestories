@@ -4,7 +4,7 @@ description: "90% of your Exploratory analysis should never be shown"
 pubDate: 2024-01-15
 categories: ["Visualization", "Writing"]
 tags: []
-cover: ./cover.jpg
+cover: ./cover-ldms.png
 coverAlt: "Let it go"
 legacyUrl: "/2024/01/15/let-it-go/"
 ---

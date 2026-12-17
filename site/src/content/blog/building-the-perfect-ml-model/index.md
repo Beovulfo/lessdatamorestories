@@ -4,7 +4,7 @@ description: "There is no 100% accurate model. Too-good-to-be-true results usual
 pubDate: 2024-01-12
 categories: ["Data science"]
 tags: ["data science", "machine learning"]
-cover: ./cover.jpeg
+cover: ./cover-ldms.png
 coverAlt: "Building the perfect ML model"
 legacyUrl: "/2024/01/12/building-the-perfect-ml-model/"
 ---

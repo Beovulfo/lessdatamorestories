@@ -4,7 +4,7 @@ description: "Don't present what you don't understand. Do your research before, 
 pubDate: 2024-01-18
 categories: ["Data storytelling"]
 tags: ["storytelling"]
-cover: ./cover.jpg
+cover: ./cover-ldms.png
 coverAlt: "Don’t talk through your hat"
 legacyUrl: "/2024/01/18/dont-talk-through-your-hat/"
 ---

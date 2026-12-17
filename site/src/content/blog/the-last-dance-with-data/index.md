@@ -4,7 +4,7 @@ description: "A real story: to win over a hesitant customer, I dropped the slide
 pubDate: 2024-03-31
 categories: ["Data science", "Data storytelling"]
 tags: ["data science"]
-cover: ./cover.jpeg
+cover: ./cover-ldms.png
 coverAlt: "The Last Dance with Data"
 legacyUrl: "/2024/03/31/the-last-dance-with-data/"
 ---

@@ -4,7 +4,7 @@ description: "Name every chart and table (Figure 1, Table 1) so your audience ca
 pubDate: 2024-01-12
 categories: ["Writing"]
 tags: ["tips", "writing"]
-cover: ./cover.jpeg
+cover: ./cover-ldms.png
 coverAlt: "No name, no game"
 legacyUrl: "/2024/01/12/no-name-no-game/"
 ---

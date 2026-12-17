@@ -4,7 +4,7 @@ description: "Which words in US job descriptions come with the highest salaries?
 pubDate: 2024-03-29
 categories: ["Data storytelling"]
 tags: ["data science", "viz"]
-cover: ./cover.png
+cover: ./cover-ldms.png
 coverAlt: "Put your money where your mouth is"
 legacyUrl: "/2024/03/29/put-your-money-where-your-mouth-is/"
 ---

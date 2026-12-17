@@ -4,7 +4,7 @@ description: "A Storytelling with Data makeover challenge: auto-pay rates from 2
 pubDate: 2024-02-24
 categories: ["Data storytelling", "Visualization"]
 tags: ["storytelling", "viz"]
-cover: ./cover.jpg
+cover: ./cover-ldms.png
 coverAlt: "Trending topic"
 legacyUrl: "/2024/02/24/trending-topic/"
 ---

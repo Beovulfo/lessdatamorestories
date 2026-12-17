@@ -4,7 +4,7 @@ description: "Learning from others’ mistakes and extracting visualization less
 pubDate: 2024-01-17
 categories: ["Visualization"]
 tags: ["viz"]
-cover: ./cover.jpg
+cover: ./cover-ldms.png
 coverAlt: "To fail or not to fail (I)"
 legacyUrl: "/2024/01/17/learning-from-fail-graphs-i/"
 ---

@@ -4,7 +4,7 @@ description: "Sometimes one number or one row tells the story better than a char
 pubDate: 2024-01-13
 categories: ["Visualization"]
 tags: ["storytelling", "tips"]
-cover: ./cover.png
+cover: ./cover-ldms.png
 coverAlt: "My Little POINT"
 legacyUrl: "/2024/01/13/my-little-point/"
 ---

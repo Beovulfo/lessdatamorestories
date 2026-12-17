@@ -4,7 +4,7 @@ description: "Most people skim. Make every figure self-contained, with a clear d
 pubDate: 2024-01-12
 categories: ["Writing"]
 tags: ["tips", "writing"]
-cover: ./cover.jpeg
+cover: ./cover-ldms.png
 coverAlt: "Nobody reads, nobody listens"
 legacyUrl: "/2024/01/12/nobody-reads-the-text-nobody-pays-attention/"
 ---
