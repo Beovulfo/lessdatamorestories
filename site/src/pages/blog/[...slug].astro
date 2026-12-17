@@ -29,7 +29,7 @@ const related = all
   .slice(0, 3)
   .map((x) => x.p);
 ---
-<Base title={title} description={description} image={cover} type="article" published={pubDate}>
+<Base title={title} description={description} image={cover} ogImage={cover ? `/og/${post.id}.jpg` : undefined} type="article" published={pubDate}>
   <div class="progress" aria-hidden="true"><span></span></div>
   <article class="post" data-pagefind-body>
     <header class="wrap ph">

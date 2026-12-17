@@ -6,7 +6,9 @@ on:
     paths: ['site/**', '.github/workflows/deploy.yml']
   workflow_dispatch:
   schedule:
-    - cron: '17 5 * * *' # daily rebuild so future-dated posts go live on their day (~06:17 Madrid)
+    - cron: '17 5 * * *' # daily rebuild (extra runs below because GitHub sometimes skips or delays scheduled runs)
+    - cron: '47 6 * * *'
+    - cron: '23 7 * * *'
 
 permissions:
   contents: read
