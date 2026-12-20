@@ -15,8 +15,33 @@ function legacyRedirects() {
     const file = ['index.md', 'index.mdx'].map((f) => path.join(dir, slug, f)).find(fs.existsSync);
     if (!file) continue;
     const m = fs.readFileSync(file, 'utf8').match(/^legacyUrl:\s*"?([^"\n]+)"?/m);
-    if (m) out[m[1].replace(/\/$/, '')] = `/blog/${slug}/`;
+    if (m) {
+      const old = m[1].replace(/\/$/, '');
+      out[old] = `/blog/${slug}/`;
+      // WordPress variants of the same post
+      out[`${old}/amp`] = `/blog/${slug}/`;
+      out[`${old}/feed`] = `/blog/${slug}/`;
+      // WordPress date archives: /YYYY/, /YYYY/MM/, /YYYY/MM/DD/
+      const d = old.match(/^\/(\d{4})\/(\d{2})\/(\d{2})\//);
+      if (d) for (const a of [`/${d[1]}`, `/${d[1]}/${d[2]}`, `/${d[1]}/${d[2]}/${d[3]}`]) out[a] = '/blog/';
+    }
+    // WordPress category and tag archives
+    const fm = fs.readFileSync(file, 'utf8');
+    for (const key of ['categories', 'tags']) {
+      const list = fm.match(new RegExp(`^${key}:\\s*\\[(.*)\\]`, 'm'));
+      if (!list) continue;
+      for (const raw of list[1].split(',')) {
+        const s = raw.replace(/["']/g, '').trim().toLowerCase().replace(/\s+/g, '-');
+        if (s) out[`/${key === 'tags' ? 'tag' : 'category'}/${s}`] = '/blog/';
+      }
+    }
   }
+  // other WordPress leftovers
+  out['/feed'] = '/rss.xml';
+  out['/comments/feed'] = '/rss.xml';
+  out['/blog/feed'] = '/rss.xml';
+  for (const n of [2, 3, 4, 5]) { out[`/page/${n}`] = '/blog/'; out[`/blog/page/${n}`] = '/blog/'; }
+  for (const a of ['/author/tonialmagro', '/author/toni', '/author/antonio', '/contact', '/contacto', '/home', '/sample-page']) out[a] = a.startsWith('/author') ? '/about/' : '/';
   return out;
 }
 
