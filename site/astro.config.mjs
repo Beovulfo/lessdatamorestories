@@ -32,7 +32,11 @@ function legacyRedirects() {
       if (!list) continue;
       for (const raw of list[1].split(',')) {
         const s = raw.replace(/["']/g, '').trim().toLowerCase().replace(/\s+/g, '-');
-        if (s) out[`/${key === 'tags' ? 'tag' : 'category'}/${s}`] = '/blog/';
+        if (s) {
+          const base = `/${key === 'tags' ? 'tag' : 'category'}/${s}`;
+          out[base] = '/blog/';
+          out[`${base}/feed`] = '/rss.xml';
+        }
       }
     }
   }
