@@ -56,6 +56,26 @@ const person = {
   </section>
 
 
+  <section class="wrap section lectern reveal" id="lectern">
+    <span class="kicker">// now building</span>
+    <h2>Lectern: your walk is now a <span class="hl">lecture hall</span></h2>
+    <div class="lectern-body">
+      <p>
+        AI study podcasts are a great way to learn on the go. But a player only plays: the moment you think <em>"wait, I didn't get that"</em> or <em>"quiz me on this"</em>, it's gone.
+      </p>
+      <p>
+        So I built <strong>Lectern</strong>, an iPhone app for learning any topic with your AI, by voice.
+        While you listen, you speak. Lectern keeps every word next to the moment you said it, and hands it to
+        ChatGPT, Claude or any AI with the transcript and a prompt ready. Your AI then works on <em>your</em> gaps,
+        not the whole subject again. It also comes with an MCP server, so Claude and Codex can manage your playlists for you.
+      </p>
+    </div>
+    <div class="ctas">
+      <a class="btn" href="https://github.com/Beovulfo/lectern" target="_blank" rel="noopener">lectern on github <span class="arrow">↗</span></a>
+      <a class="btn ghost" href="https://testflight.apple.com/join/MbDAnbtj" target="_blank" rel="noopener">join the beta <span class="arrow">↗</span></a>
+    </div>
+  </section>
+
   <section class="wrap section path-page" id="path">
     <span class="kicker">// path</span>
     <h2>Researcher, engineer,<br />teacher, <span class="hl">builder</span></h2>
@@ -88,6 +108,11 @@ const person = {
   .pillars h3 { font-size: 1.8rem; margin: 0.4rem 0 0.6rem; }
   .pillars p { margin: 0; color: var(--ink-2); }
   .n { color: var(--hl-ink); font-weight: 700; }
+  .lectern { border-bottom: 2px solid var(--ink); }
+  .lectern h2 { font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1.02; letter-spacing: -0.05em; }
+  .lectern-body { max-width: 62ch; margin: 1rem 0 1.75rem; }
+  .lectern-body p { font-size: 1.15rem; color: var(--ink-2); margin: 0 0 0.9rem; }
+  .lectern-body strong { color: var(--ink); }
   #path h2 { font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1.02; letter-spacing: -0.05em; }
   .path-lede { font-size: 1.15rem; color: var(--ink-2); max-width: 60ch; margin: 1rem 0 2rem; }
   @media (max-width: 760px) {
